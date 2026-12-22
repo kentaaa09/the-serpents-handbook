@@ -563,32 +563,6 @@
   });
 
 
-  document.addEventListener('click', event => {
-    const menuTrigger = event.target.closest('#menuButton');
-    if (menuTrigger) {
-      const nav = document.getElementById('siteNav');
-      if (nav) {
-        const open = nav.classList.toggle('open');
-        menuTrigger.setAttribute('aria-expanded', String(open));
-      }
-      return;
-    }
-    const pageButton = event.target.closest('[data-page]');
-    if (pageButton) {
-      if (pageButton.dataset.page === 'prev') studyPage--;
-      if (pageButton.dataset.page === 'next') studyPage++;
-      updateQuestionList();
-      return;
-    }
-    const link = event.target.closest('a[href]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
-    const href = link.getAttribute('href');
-    if (!href || !/\.html(?:[?#].*)?$/i.test(href)) return;
-    const target = new URL(href, location.href);
-    if (target.origin !== location.origin) return;
-    event.preventDefault();
-    navigateTo(target.href, true);
-  });
 
   document.addEventListener('input', event => {
     if (event.target.id === 'studySearch') { studyPage = 1; updateQuestionList(); }

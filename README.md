@@ -247,3 +247,23 @@ Design direction: realistic book-cover and chapter-turn moments, with fast, rest
 - Checked local `.html` links across the project; no missing local page targets found.
 - Verified SPA cache/prefetch hooks, page-arrival animation, welcome-letter interaction, chapter divider, and video soundtrack resume listeners.
 - Browser/device testing is still required after deployment for actual playback, responsiveness, and animation feel.
+
+
+## V25 — Interaction Bugfix & Source Audit
+
+### Critical interaction fix
+- Removed a duplicate delegated `document.click` handler from `app.js`.
+- The previous duplicate handler toggled the mobile/desktop menu a second time, making the menu appear to immediately close.
+- The duplicate handler also advanced/rewound study pagination a second time, causing Next/Previous to skip an extra page.
+- The primary delegated click handler remains responsible for menu, study pagination, internal SPA navigation, reading rail, and cover actions.
+
+### Source checks
+- `node --check app.js`: passed.
+- `node --check study-data.js`: passed.
+- Stylesheet parser: no top-level CSS parse errors.
+- All 17 HTML files checked for duplicate element IDs: none found.
+- All local HTML, script, stylesheet, image, and CSS URL references checked: no missing local targets found.
+- Verified one delegated menu handler and one delegated study-pagination handler remain.
+
+### Testing limitation
+The live Vercel deployment was inspected for page structure and routes. The web text inspection does not execute the site's browser JavaScript. A full browser runtime test against the live deployment and browser console inspection could not be completed in this environment. Deploy this V25 build and verify menu, study pagination, SPA page turns, and audio/video behavior in a real browser.
