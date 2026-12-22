@@ -1,65 +1,234 @@
-const menuButton=document.getElementById('menuButton');const siteNav=document.getElementById('siteNav');if(menuButton&&siteNav){menuButton.addEventListener('click',()=>{const open=siteNav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});siteNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{siteNav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));}
-
-// Shared background music. Browsers may block sound until the visitor interacts.
 (() => {
   const audio = document.getElementById('handbookMusic');
   const player = document.getElementById('musicPlayer');
   const playButton = document.getElementById('musicToggle');
   const muteButton = document.getElementById('musicMute');
   const state = document.getElementById('musicState');
-  if (!audio || !player || !playButton || !muteButton || !state) return;
+  const menuButton = document.getElementById('menuButton');
+  const siteNav = document.getElementById('siteNav');
+  let studyPage = 1;
+  const PAGE_SIZE = 10;
 
-  const savedMute = localStorage.getItem('serpentsHandbookMuted');
-  audio.muted = savedMute === 'true';
-  audio.volume = 0.38;
-
-  const paint = () => {
-    const playing = !audio.paused;
-    player.classList.toggle('is-playing', playing);
-    playButton.textContent = playing ? 'Ⅱ' : '▶';
-    playButton.setAttribute('aria-label', playing ? 'Jeda musik' : 'Putar musik');
-    playButton.title = playing ? 'Jeda musik' : 'Putar musik';
-    muteButton.textContent = audio.muted ? '×' : '♫';
-    muteButton.setAttribute('aria-label', audio.muted ? 'Aktifkan suara musik' : 'Mute musik');
-    muteButton.title = audio.muted ? 'Aktifkan suara musik' : 'Mute musik';
-    state.textContent = audio.muted ? 'MUSIC MUTED' : playing ? 'NOW PLAYING' : 'MUSIC PAUSED';
-  };
-
-  const start = async () => {
-    try {
-      await audio.play();
-      localStorage.setItem('serpentsHandbookMusicStarted', 'true');
-    } catch (_) {
-      state.textContent = 'PRESS PLAY TO LISTEN';
-    }
-    paint();
-  };
-
-  playButton.addEventListener('click', async () => {
-    if (audio.paused) await start();
-    else { audio.pause(); paint(); }
-  });
-
-  muteButton.addEventListener('click', () => {
-    audio.muted = !audio.muted;
-    localStorage.setItem('serpentsHandbookMuted', String(audio.muted));
-    paint();
-  });
-
-  audio.addEventListener('play', paint);
-  audio.addEventListener('pause', paint);
-  audio.addEventListener('volumechange', paint);
-
-  // Once the visitor has started the soundtrack, try to continue it on other pages.
-  if (localStorage.getItem('serpentsHandbookMusicStarted') === 'true') start();
-  else {
-    const firstGesture = () => {
-      document.removeEventListener('pointerdown', firstGesture);
-      document.removeEventListener('keydown', firstGesture);
-      start();
+  // The audio element is deliberately kept outside <main>. Internal page changes
+  // use fetch + History API so this exact audio element is never destroyed.
+  if (audio && player && playButton && muteButton && state) {
+    audio.volume = 0.38;
+    audio.muted = localStorage.getItem('serpentsHandbookMuted') === 'true';
+    const paintMusic = () => {
+      const playing = !audio.paused;
+      player.classList.toggle('is-playing', playing);
+      playButton.textContent = playing ? 'Ⅱ' : '▶';
+      playButton.setAttribute('aria-label', playing ? 'Jeda musik' : 'Putar musik');
+      muteButton.textContent = audio.muted ? '×' : '♫';
+      muteButton.setAttribute('aria-label', audio.muted ? 'Aktifkan suara musik' : 'Mute musik');
+      state.textContent = audio.muted ? 'MUSIC MUTED' : playing ? 'NOW PLAYING' : 'MUSIC PAUSED';
     };
-    document.addEventListener('pointerdown', firstGesture, { once: true });
-    document.addEventListener('keydown', firstGesture, { once: true });
+    const startMusic = async () => {
+      try {
+        await audio.play();
+        localStorage.setItem('serpentsHandbookMusicStarted', 'true');
+      } catch (error) {
+        state.textContent = 'PRESS PLAY TO LISTEN';
+      }
+      paintMusic();
+    };
+    playButton.addEventListener('click', () => audio.paused ? startMusic() : audio.pause());
+    muteButton.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      localStorage.setItem('serpentsHandbookMuted', String(audio.muted));
+      paintMusic();
+    });
+    audio.addEventListener('play', paintMusic);
+    audio.addEventListener('pause', paintMusic);
+    audio.addEventListener('volumechange', paintMusic);
+    // A deliberate first interaction starts the soundtrack; no forced autoplay.
+    document.addEventListener('pointerdown', function firstGesture() {
+      if (audio.paused && localStorage.getItem('serpentsHandbookMusicStarted') !== 'true') startMusic();
+    }, { once: true });
+    document.addEventListener('keydown', function firstKey() {
+      if (audio.paused && localStorage.getItem('serpentsHandbookMusicStarted') !== 'true') startMusic();
+    }, { once: true });
+    paintMusic();
   }
-  paint();
+
+  function toggleMenu() {
+    if (!menuButton || !siteNav) return;
+    const open = siteNav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(open));
+  }
+
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[ch]));
+  }
+
+  function renderStudy() {
+    const root = document.getElementById('subjectStudy');
+    const db = window.SERPENT_STUDY_DATA;
+    if (!root || !db) return;
+    const slug = root.dataset.subject;
+    const subject = db.subjects && db.subjects[slug];
+    if (!subject) return;
+    const notes = subject.notes.split(/\n+/).map(line => line.trim()).filter(Boolean);
+    const noteHTML = notes.map(line => {
+      const safe = escapeHTML(line);
+      if (/^[A-G]\.\s/.test(line)) return `<h4 class="study-note-heading">${safe}</h4>`;
+      if (/^(Tanaman|Planet|Rumpun Mantra|Lokasi|Bahan|Jenis|Makhluk|Tahap|Cabang)\s/.test(line)) return `<p class="study-note-tableline">${safe}</p>`;
+      return `<p>${safe}</p>`;
+    }).join('');
+    root.innerHTML = `
+      <div class="study-title-row"><div><p class="eyebrow">FIELD NOTES · ${escapeHTML(subject.name.toUpperCase())}</p>
+      <h2>Lesson <em>Notes.</em></h2><p class="study-lede">Baca rangkuman inti, lalu uji pemahamanmu melalui latihan di bab yang sama.</p></div>
+      <div class="study-seal">✦ <span>90<br>QUESTIONS</span></div></div>
+      <details class="study-notes"><summary><span>✧</span> Buka catatan materi lengkap <small>Rangkuman kisi-kisi pelajaran</small></summary><div class="study-notes-content">${noteHTML}</div></details>
+      <div class="question-section-head"><div><p class="eyebrow">PRACTICE & RECALL</p><h3>Question <em>Book.</em></h3><p>90 pertanyaan dan kunci jawaban untuk mata pelajaran ini.</p></div><span class="question-total">90 Q&A</span></div>
+      <div class="study-tools"><label class="study-search"><span>⌕</span><input id="studySearch" type="search" placeholder="Cari pertanyaan atau jawaban…" autocomplete="off"></label>
+      <select id="studyRange" aria-label="Pilih rentang soal"><option value="all">Semua soal</option><option value="1">Soal 1–30</option><option value="2">Soal 31–60</option><option value="3">Soal 61–90</option></select></div>
+      <div id="questionList" class="question-list"></div>
+      <div id="questionPagination" class="question-pagination"></div>`;
+    updateQuestionList();
+  }
+
+  function updateQuestionList() {
+    const root = document.getElementById('subjectStudy');
+    if (!root) return;
+    const subject = window.SERPENT_STUDY_DATA?.subjects?.[root.dataset.subject];
+    if (!subject) return;
+    const search = (document.getElementById('studySearch')?.value || '').trim().toLocaleLowerCase('id');
+    const range = document.getElementById('studyRange')?.value || 'all';
+    let rows = subject.questions.map((item, index) => ({...item, number:index+1}));
+    if (range !== 'all') {
+      const n = Number(range);
+      rows = rows.filter(item => item.number > (n-1)*30 && item.number <= n*30);
+    }
+    if (search) rows = rows.filter(item => `${item.q} ${item.a}`.toLocaleLowerCase('id').includes(search));
+    const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    studyPage = Math.min(studyPage, pages);
+    const shown = rows.slice((studyPage-1)*PAGE_SIZE, studyPage*PAGE_SIZE);
+    const list = document.getElementById('questionList');
+    const pager = document.getElementById('questionPagination');
+    if (!list || !pager) return;
+    list.innerHTML = shown.length ? shown.map(item => `
+      <details class="question-card"><summary><span class="question-number">${String(item.number).padStart(2,'0')}</span><span class="question-prompt">${escapeHTML(item.q)}</span><span class="question-chevron">⌄</span></summary>
+      <div class="question-answer"><span>ANSWER / KUNCI JAWABAN</span><p>${escapeHTML(item.a)}</p></div></details>`).join('') :
+      '<div class="question-empty">Tidak ada pertanyaan yang cocok. Coba kata kunci lain.</div>';
+    const first = rows.length ? (studyPage-1)*PAGE_SIZE+1 : 0;
+    const last = Math.min(studyPage*PAGE_SIZE, rows.length);
+    pager.innerHTML = `<span class="pagination-count">MENAMPILKAN ${first}–${last} DARI ${rows.length} SOAL</span>
+      <div class="pagination-actions"><button type="button" data-page="prev" ${studyPage<=1?'disabled':''}>← Sebelumnya</button><span>${studyPage} / ${pages}</span><button type="button" data-page="next" ${studyPage>=pages?'disabled':''}>Berikutnya →</button></div>`;
+  }
+
+  function showPageTurn() {
+    let overlay = document.getElementById('pageTurn');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'pageTurn';
+      overlay.className = 'page-turn';
+      overlay.innerHTML = '<span>✦</span>';
+      document.body.appendChild(overlay);
+    }
+    overlay.classList.add('is-turning');
+    window.setTimeout(() => overlay.classList.remove('is-turning'), 520);
+  }
+
+  async function navigateTo(url, push=true, force=false) {
+    const target = new URL(url, window.location.href);
+    if (target.origin !== window.location.origin) return;
+    if (!force && target.pathname === window.location.pathname && target.search === window.location.search) return;
+    try {
+      const response = await fetch(target.href, {headers:{'X-Requested-With':'SerpentBook'}});
+      if (!response.ok) throw new Error('Page request failed');
+      const html = await response.text();
+      const parsed = new DOMParser().parseFromString(html, 'text/html');
+      const nextMain = parsed.querySelector('main');
+      const currentMain = document.querySelector('main');
+      if (!nextMain || !currentMain) { window.location.href = target.href; return; }
+      showPageTurn();
+      await new Promise(resolve => window.setTimeout(resolve, 160));
+      currentMain.innerHTML = nextMain.innerHTML;
+      const nextHeader = parsed.querySelector('header');
+      const currentHeader = document.querySelector('header');
+      if (nextHeader && currentHeader) currentHeader.replaceWith(nextHeader.cloneNode(true));
+      const nextFooter = parsed.querySelector('footer');
+      const currentFooter = document.querySelector('footer');
+      if (nextFooter && currentFooter) currentFooter.replaceWith(nextFooter.cloneNode(true));
+      document.getElementById('houseIntro')?.remove();
+      document.title = parsed.title || document.title;
+      document.body.className = parsed.body.className;
+      if (push) history.pushState({}, '', target.href);
+      const nav = document.getElementById('siteNav');
+      if (nav) nav.querySelectorAll('a').forEach(a => {
+        a.removeAttribute('aria-current');
+        if (new URL(a.href, location.href).pathname === target.pathname) a.setAttribute('aria-current','page');
+      });
+      window.scrollTo(0,0);
+      studyPage = 1;
+      renderStudy();
+    } catch (error) {
+      window.location.href = target.href;
+    }
+  }
+  window.navigateSerpentTo = navigateTo;
+
+  document.addEventListener('click', event => {
+    const menuTrigger = event.target.closest('#menuButton');
+    if (menuTrigger) {
+      const nav = document.getElementById('siteNav');
+      if (nav) {
+        const open = nav.classList.toggle('open');
+        menuTrigger.setAttribute('aria-expanded', String(open));
+      }
+      return;
+    }
+    const pageButton = event.target.closest('[data-page]');
+    if (pageButton) {
+      if (pageButton.dataset.page === 'prev') studyPage--;
+      if (pageButton.dataset.page === 'next') studyPage++;
+      updateQuestionList();
+      return;
+    }
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
+    const href = link.getAttribute('href');
+    if (!href || !/\.html(?:[?#].*)?$/i.test(href)) return;
+    const target = new URL(href, location.href);
+    if (target.origin !== location.origin) return;
+    event.preventDefault();
+    navigateTo(target.href, true);
+  });
+
+  document.addEventListener('input', event => {
+    if (event.target.id === 'studySearch') { studyPage = 1; updateQuestionList(); }
+  });
+  document.addEventListener('change', event => {
+    if (event.target.id === 'studyRange') { studyPage = 1; updateQuestionList(); }
+    if (event.target.id === 'lessonJump' && event.target.value) navigateTo(event.target.value, true);
+  });
+  window.addEventListener('popstate', () => navigateTo(location.href, false, true));
+
+  // First-load book opening: click the serpent/book to animate the cover and curtains.
+  const intro = document.getElementById('bookIntro');
+  const openBook = document.getElementById('openBook');
+  const skipIntro = document.getElementById('skipIntro');
+  let introOpened = false;
+  function revealLanding() {
+    if (introOpened || !intro) return;
+    introOpened = true;
+    intro.classList.add('is-opening');
+    if (audio && audio.paused) {
+      audio.play().then(() => localStorage.setItem('serpentsHandbookMusicStarted','true')).catch(() => {});
+    }
+    window.setTimeout(() => {
+      intro.classList.add('is-hidden');
+      window.setTimeout(() => intro.remove(), 700);
+    }, 1450);
+  }
+  openBook?.addEventListener('click', revealLanding);
+  skipIntro?.addEventListener('click', revealLanding);
+  document.getElementById('enterHandbook')?.addEventListener('click', () => navigateTo('home.html', true));
+  document.getElementById('discoverHouse')?.addEventListener('click', () => document.getElementById('houseIntro')?.scrollIntoView({behavior:'smooth'}));
+
+  renderStudy();
 })();

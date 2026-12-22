@@ -95,3 +95,101 @@
 @media(max-width:640px){.landing-topbar{height:72px;padding:0 18px}.landing-brand img{width:34px;height:40px}.landing-brand b{font-size:8px;letter-spacing:1px}.landing-brand small{font-size:7px;letter-spacing:1.2px}.topbar-right{gap:8px;font-size:7px}.topbar-line{width:18px}.landing-main{min-height:auto;padding:28px 22px 22px}.landing-layout{display:flex;flex-direction:column-reverse;gap:0}.landing-emblem-wrap{height:320px;min-height:0;width:100%;margin:0 auto -5px}.landing-emblem{width:min(73%,275px)}.emblem-ring{width:70%}.emblem-caption{bottom:0}.emblem-coordinate{top:12%;right:7%}.landing-copy{padding:15px 0 25px;text-align:center}.landing-copy .landing-eyebrow{justify-content:center;font-size:8px;letter-spacing:1.5px}.landing-overline{margin:20px 0 6px;font-size:8px;letter-spacing:3px}.landing-copy h1{font-size:clamp(49px,14vw,76px)}.landing-rule{justify-content:center;font-size:7px;letter-spacing:1px;gap:8px;margin:18px 0}.landing-rule i{width:17px}.landing-description{font-size:18px;margin:auto;max-width:440px}.landing-actions{justify-content:center;gap:15px;margin-top:25px}.landing-enter{padding:15px 17px;gap:24px}.landing-motto{justify-content:center;margin:30px auto 0;text-align:left;max-width:350px}.landing-bottom{margin-top:14px;justify-content:center;flex-wrap:wrap;font-size:7px;letter-spacing:1px}.bottom-scroll,.bottom-index{display:none}.landing-intro{padding:75px 22px}.intro-values{gap:16px;font-size:8px;flex-wrap:wrap}.landing-footer{justify-content:center;text-align:center;gap:10px;padding:20px}.landing-footer span{width:100%}}
 
 .brand img{width:34px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 5px #0008)}.brand span{display:inline-block}
+
+
+/* ===== Slytherin interactive book experience ===== */
+.book-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#183e2d 0,#081b14 48%,#030a07 100%);transition:opacity .65s ease,visibility .65s ease}
+.book-intro.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;background:repeating-linear-gradient(90deg,#071a13 0,#0d2b1d 8%,#123b29 13%,#092116 20%,#06170f 27%);box-shadow:inset 0 0 45px #000b,0 0 35px #0008;transition:transform 1.45s cubic-bezier(.72,0,.2,1)}
+.intro-curtain:after{content:"";position:absolute;top:0;bottom:0;width:8px;background:linear-gradient(90deg,#b49a5b,#ead69a,#7a6337);opacity:.6}
+.intro-curtain-left{left:0;border-right:1px solid #b49a5b44}.intro-curtain-left:after{right:0}
+.intro-curtain-right{right:0;border-left:1px solid #b49a5b44}.intro-curtain-right:after{left:0}
+.book-intro.is-opening .intro-curtain-left{transform:translateX(-102%)}
+.book-intro.is-opening .intro-curtain-right{transform:translateX(102%)}
+.book-intro-content{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:22px;width:min(100%,620px);transition:opacity .5s ease .9s}
+.intro-kicker,.intro-subline{font:10px Cinzel,serif;letter-spacing:3px;color:#c1d0c4;text-transform:uppercase}
+.intro-subline{font:italic 16px 'Crimson Text',serif;letter-spacing:1px;text-transform:none;color:#91aa98;margin:0}
+.book-stage{position:relative;width:min(82vw,440px);height:min(66vh,470px);min-height:350px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;isolation:isolate}
+.book-object{position:relative;width:245px;height:330px;perspective:1300px;filter:drop-shadow(0 28px 24px #000a);transform:rotate(-4deg);z-index:2}
+.book-back{position:absolute;inset:5px -12px -5px 8px;border-radius:8px 13px 13px 8px;background:linear-gradient(90deg,#17271d,#07120d 20%,#233c2b 85%,#070e0a);border:2px solid #9c8148}
+.book-pages{position:absolute;inset:8px -5px 3px 15px;border-radius:4px 8px 8px 4px;background:repeating-linear-gradient(0deg,#d9cda9 0 2px,#a99b78 2px 3px);box-shadow:inset -7px 0 10px #56452d}
+.book-front{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;border-radius:8px 13px 13px 8px;border:3px solid #b49a5c;background:radial-gradient(ellipse at 50% 45%,#17442f,#0b281b 62%,#06160f);box-shadow:inset 0 0 0 5px #b49a5c2b,inset 0 0 38px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1.35s cubic-bezier(.2,.75,.15,1),box-shadow 1s}
+.book-front:before{content:"";position:absolute;inset:12px;border:1px solid #c2a66b88;border-radius:4px}
+.book-cover-label,.book-cover-foot{font:8px Cinzel,serif;letter-spacing:2px;color:#c9b47c;z-index:1}
+.book-crest{width:112px;height:135px;object-fit:contain;filter:drop-shadow(0 6px 8px #000b);z-index:1;margin:8px 0}
+.book-cover-title{font:600 18px Cinzel,serif;letter-spacing:2px;line-height:1.5;color:#e4d6b2;z-index:1;text-shadow:0 2px 8px #000}
+.book-cover-rule{height:1px;width:65%;background:linear-gradient(90deg,transparent,#c3a96b,transparent);margin:12px 0}
+.book-corner{position:absolute;width:22px;height:22px;border-color:#c7ad72;border-style:solid;opacity:.8}
+.corner-tl{top:18px;left:18px;border-width:1px 0 0 1px}.corner-tr{top:18px;right:18px;border-width:1px 1px 0 0}.corner-bl{bottom:18px;left:18px;border-width:0 0 1px 1px}.corner-br{bottom:18px;right:18px;border-width:0 1px 1px 0}
+.intro-serpent{position:absolute;z-index:3;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #a4c6ad55);animation:serpentOrbit 13s linear infinite;pointer-events:none}
+@keyframes serpentOrbit{to{transform:rotate(360deg)}}
+.book-touch-hint{position:absolute;bottom:0;font:9px Cinzel,serif;letter-spacing:2px;color:#e0d0a4;animation:hintPulse 1.8s ease-in-out infinite}
+@keyframes hintPulse{50%{opacity:.35;letter-spacing:3px}}
+.book-intro.is-opening .book-front{transform:rotateY(-145deg);box-shadow:inset 0 0 0 5px #c4a76a55,0 0 35px #b9d0bc22}
+.book-intro.is-opening .intro-serpent{animation-duration:1s;transform:rotate(720deg) scale(1.12);opacity:0;transition:opacity .8s}
+.book-intro.is-opening .book-intro-content{opacity:0}
+.intro-skip{border:0;background:transparent;color:#829d8b;font:9px Cinzel,serif;letter-spacing:2px;padding:12px;cursor:pointer}
+.intro-skip:hover{color:#e5d4a4}
+.landing-topbar,.landing-main,.landing-intro,.landing-footer{animation:landIn .8s ease both}
+@keyframes landIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.landing-emblem{object-fit:contain}
+.landing-emblem-wrap{animation:emblemFloat 6s ease-in-out infinite}
+@keyframes emblemFloat{50%{transform:translateY(-9px)}}
+
+/* Shared seamless page turns and book-like study cards */
+.page-turn{position:fixed;inset:0;z-index:999;pointer-events:none;display:grid;place-items:center;opacity:0;background:linear-gradient(100deg,#06160fdd,#b7a47a22,#06160fdd);transition:opacity .22s}
+.page-turn span{font-size:26px;color:#d4c18f;text-shadow:0 0 18px #c6b17b}
+.page-turn.is-turning{opacity:1;animation:pageFlip .52s ease both}
+@keyframes pageFlip{0%{clip-path:inset(0 100% 0 0)}50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%);opacity:0}}
+.study-integration{padding-top:10px}
+.study-title-row,.question-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:10px 0 24px}
+.study-title-row h2,.question-section-head h3{font-size:clamp(28px,4vw,42px);margin:0;color:#e8eee9}
+.study-lede,.question-section-head p{color:#aab8ae;max-width:600px;margin:8px 0 0}
+.study-seal{width:78px;height:78px;flex:none;border:1px solid #b9a47788;border-radius:50%;display:grid;place-content:center;text-align:center;color:#c8b27e;font:12px Cinzel,serif}
+.study-seal span{font-size:8px;line-height:1.6;letter-spacing:1px}
+.study-notes{border:1px solid #b9a47755;background:linear-gradient(135deg,#14291f,#0b1a13);border-radius:5px;margin:20px 0 44px;overflow:hidden}
+.study-notes summary{list-style:none;cursor:pointer;padding:18px 22px;color:#e5e9e4;font:13px Cinzel,serif;letter-spacing:.5px;display:flex;align-items:center;gap:12px}
+.study-notes summary::-webkit-details-marker{display:none}.study-notes summary>span{color:#c7aa6b;font-size:20px}.study-notes summary small{margin-left:auto;color:#8fa394;font:12px 'Crimson Text',serif}
+.study-notes[open] summary{border-bottom:1px solid #b9a47733}
+.study-notes-content{padding:22px 26px 28px;background:#e8e0ca;color:#29372e;font:17px/1.65 'Crimson Text',serif}
+.study-notes-content p{margin:0 0 10px}.study-notes-content .study-note-heading{font:600 15px Cinzel,serif;color:#31543d;margin:20px 0 8px;border-bottom:1px solid #9a8c6c;padding-bottom:6px}
+.study-notes-content .study-note-tableline{font-weight:600;color:#405a46}
+.question-section-head{margin-bottom:18px}.question-section-head h3{font-size:clamp(24px,3vw,34px)}.question-total{border:1px solid #b9a47766;color:#c9b47d;padding:8px 12px;font:10px Cinzel,serif;letter-spacing:1px;white-space:nowrap}
+.study-tools{display:flex;gap:12px;margin-bottom:16px}
+.study-search{flex:1;display:flex;align-items:center;gap:10px;border:1px solid #ffffff2b;background:#0c1c14;padding:0 14px;min-height:48px;border-radius:4px;color:#c4ad75}
+.study-search span{font-size:24px}.study-search input{width:100%;border:0;outline:0;background:transparent;color:#eef2ed;font:16px 'Crimson Text',serif}
+.study-search input::placeholder{color:#829388}
+.study-tools select{min-width:155px;border:1px solid #ffffff2b;border-radius:4px;background:#0c1c14;color:#dce6dd;padding:0 12px;font:13px 'Crimson Text',serif}
+.question-list{display:grid;gap:9px}
+.question-card{border:1px solid #ffffff20;border-radius:4px;background:linear-gradient(100deg,#10251a,#0b1912);transition:border-color .2s,transform .2s}
+.question-card:hover{border-color:#b9a47788;transform:translateY(-1px)}
+.question-card summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:15px 17px}
+.question-card summary::-webkit-details-marker{display:none}
+.question-number{font:11px Cinzel,serif;color:#b9a477;min-width:28px}
+.question-prompt{flex:1;color:#e0e8e1;font-size:17px;line-height:1.45}
+.question-chevron{color:#b9a477;font-size:19px;transition:transform .2s}
+.question-card[open] .question-chevron{transform:rotate(180deg)}
+.question-answer{padding:2px 22px 18px 59px;color:#d8e2d9}
+.question-answer span{font:9px Cinzel,serif;letter-spacing:1.5px;color:#b9a477}
+.question-answer p{font-size:17px;line-height:1.55;margin:7px 0 0}
+.question-empty{padding:28px;text-align:center;color:#aab8ae;border:1px dashed #ffffff33}
+.question-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.pagination-count{font:9px Cinzel,serif;letter-spacing:1px;color:#87998d}
+.pagination-actions{display:flex;align-items:center;gap:12px;color:#aab8ae;font:12px Cinzel,serif}
+.pagination-actions button{border:1px solid #b9a47755;background:#10251b;color:#dce5dd;border-radius:3px;padding:9px 12px;cursor:pointer;font:11px Cinzel,serif}
+.pagination-actions button:disabled{opacity:.35;cursor:not-allowed}
+.study-subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.study-subject-card{position:relative;display:flex;flex-direction:column;gap:7px;padding:22px;border:1px solid #ffffff20;background:linear-gradient(120deg,#132b20,#0b1912);text-decoration:none;min-height:130px;transition:transform .25s,border-color .25s,background .25s}
+.study-subject-card:hover{transform:translateY(-4px);border-color:#b9a47799;background:linear-gradient(120deg,#1b3a2a,#102318)}
+.study-subject-card span{font:10px Cinzel,serif;color:#b9a477}.study-subject-card b{font:16px Cinzel,serif;color:#e7ede8}.study-subject-card small{font:14px 'Crimson Text',serif;color:#9fb1a3}
+.study-count-note{display:flex;flex-direction:column;gap:5px;border-left:2px solid #b9a477;padding:10px 16px;margin-top:28px;color:#aab8ae}
+.study-count-note strong{font:12px Cinzel,serif;color:#d8c18a}.study-count-note span{font-size:15px}
+@media(max-width:700px){
+ .book-stage{height:410px;min-height:340px}.book-object{transform:scale(.86) rotate(-4deg)}.intro-kicker{font-size:8px}
+ .study-title-row,.question-section-head{align-items:flex-start}.study-seal{width:62px;height:62px}
+ .study-notes summary{flex-wrap:wrap}.study-notes summary small{width:100%;margin-left:32px}
+ .study-tools{flex-direction:column}.study-tools select{min-height:44px}
+ .study-subject-grid{grid-template-columns:1fr}.question-card summary{padding:13px 12px;gap:9px}.question-answer{padding-left:48px}
+ .question-pagination{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.intro-serpent,.book-touch-hint,.landing-emblem-wrap{animation:none!important}.book-intro *{transition-duration:.01ms!important}}

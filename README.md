@@ -1,23 +1,20 @@
-# The Serpent's Handbook — V5
+# The Serpent's Handbook — Interactive Study Edition
 
-Website panduan digital Slytherin.
+## Fitur utama
+- Intro pembukaan buku: ular melingkari cover, berputar, cover membuka, dan tirai hijau terbuka.
+- Menggunakan lambang Slytherin yang diberikan sebagai logo/crest.
+- Audio player persisten saat berpindah halaman internal: navigasi halaman memakai fetch + History API sehingga elemen audio tidak dihancurkan saat pindah bab.
+- Audio mulai setelah interaksi pertama pengguna untuk mematuhi kebijakan autoplay browser.
+- Tujuh bab mata pelajaran, masing-masing berisi catatan materi dan 90 pertanyaan beserta jawaban (630 total).
+- Pencarian pertanyaan, filter rentang 1–30/31–60/61–90, jawaban buka-tutup, dan pagination.
+- Study Archive menjadi indeks ke seluruh materi. Tidak ada PDF eksternal yang perlu dibuka.
+- Desain responsif dan animasi halaman ringan.
 
-## Struktur
-- `index.html` — pembuka dan animasi buku.
-- `home.html` — beranda.
-- `herbology.html`, `transfiguration.html`, `creatures.html`, `defence.html`, `potions.html`, `history.html`, `astronomy.html` — halaman pelajaran dengan pemilih pelajaran cepat.
-- `ooc-rules.html` — 34 aturan OOC dan roleplay yang diberikan pemilik website, dilengkapi pencarian.
-- `question-bank.html` — halaman arsip soal terintegrasi (menunggu dokumen sumber agar pertanyaan dan kunci jawaban tidak direka).
-- `styles.css` dan `app.js` — gaya dan interaksi.
+## Jalankan lokal
+Buka `index.html` melalui local development server (disarankan), bukan `file://`, karena perpindahan halaman menggunakan `fetch`.
+Contoh:
+`python -m http.server 8000`
+Lalu buka `http://localhost:8000`.
 
-## Menjalankan
-Buka `index.html` atau deploy seluruh isi folder ini ke GitHub Pages/Vercel.
-
-## Catatan materi
-Konten soal, jawaban, kisi-kisi, dan lokasi spesifik Hogwarts belum diisi karena PDF sumber belum tersedia untuk diperiksa pada sesi penyusunan ini. Unggah dokumen sumber untuk proses pemindahan isi secara akurat ke website.
-
-## Musik latar
-- File musik: `assets/the-serpents-handbook.mp3`.
-- Pemutar musik tersedia di seluruh halaman dengan tombol putar/jeda dan mute/unmute.
-- Musik mulai setelah interaksi pertama pengunjung (atau mencoba melanjutkan jika sebelumnya sudah dimulai), mengikuti pembatasan autoplay browser.
-- Status mute disimpan di browser pengunjung.
+## Deploy Vercel
+Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan build command atau framework.
