@@ -1,52 +1,65 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome | The Serpent's Handbook</title><link rel="stylesheet" href="styles.css"></head><body>
-<main class="opening"><div class="opening-inner">
-<section class="opening-stage active">
-<p class="opening-kicker">A PRIVATE GUIDE TO THE HOUSE OF THE SERPENT</p>
-<div class="crest" style="margin:25px auto"><svg viewBox="0 0 120 145" role="img" aria-label="Lambang ular"><path d="M60 5 108 22v43c0 34-20 57-48 70C32 122 12 99 12 65V22Z" fill="#0d2118" stroke="#bdc9c0" stroke-width="2"/><path d="M60 14 99 28v36c0 28-16 48-39 60C37 112 21 92 21 64V28Z" fill="none" stroke="#587c66"/><path d="M78 34c-18-10-37 5-31 20 4 10 20 7 21 18 1 9-11 14-19 8-5-4-4-12 2-15 5-2 10 2 8 7-1 3-5 4-7 1" fill="none" stroke="#c3d0c6" stroke-width="5" stroke-linecap="round"/><path d="m72 33 12-3-6 10" fill="#c3d0c6"/><circle cx="76" cy="34" r="2" fill="#10251a"/><path d="m58 91-5 8 7-2 7 2-5-8" fill="#b9a477"/><text x="60" y="119" text-anchor="middle" font-family="serif" font-size="9" letter-spacing="2" fill="#c6d1c9">S</text></svg></div>
-<h1>WELCOME TO<br><em>SLYTHERIN</em></h1>
-<p class="opening-copy">Selamat datang, penyihir muda. Sebelum membuka halaman-halaman panduan ini, kenali terlebih dahulu rumah yang akan menjadi bagian dari perjalananmu.</p>
-<div class="opening-actions"><button class="button" data-next>BEGIN YOUR JOURNEY ↗</button></div>
-</section>
-<section class="opening-stage">
-<p class="opening-kicker">THE HOUSE OF AMBITION</p><h1>MORE THAN<br><em>A HOUSE.</em></h1>
-<p class="opening-copy">Slytherin menghargai <strong>ambisi</strong> untuk menetapkan tujuan, <strong>kecerdikan</strong> untuk membaca keadaan, dan <strong>tekad</strong> untuk terus melangkah. Di sini, kemampuan harus berjalan bersama tanggung jawab.</p>
-<div class="opening-actions"><button class="button" data-next>CONTINUE ↗</button></div>
-</section>
-<section class="opening-stage">
-<p class="opening-kicker">AMBITION · CUNNING · DETERMINATION</p><h1>YOUR STORY<br><em>BEGINS HERE.</em></h1>
-<p class="opening-copy">Jadikan pengetahuan sebagai kekuatan, gunakan kecerdikan dengan bijak, dan bangun warisan melalui pilihanmu sendiri. Buku ini akan menjadi teman untuk menjelajahi pelajaran dan kehidupan di Hogwarts.</p>
-<div class="opening-actions"><button class="button" data-open-book>UNSEAL THE HANDBOOK ✦</button></div>
-</section>
-<section class="opening-stage">
-<p class="opening-kicker">THE SERPENT'S HANDBOOK</p>
-<div class="book-scene"><div class="magic-book" id="magicBook"><div class="book-pages"></div><div class="book-cover"><div class="book-cover-inner"><h2>THE SERPENT'S<br>HANDBOOK</h2><p>SLYTHERIN HOUSE</p></div></div></div></div>
-<h1><em>THE BOOK IS OPEN.</em></h1><p class="opening-copy">Setiap halaman menyimpan pengetahuan. Pilih tujuanmu, lalu mulailah membaca.</p>
-<div class="opening-actions"><a class="button" href="home.html">ENTER THE HANDBOOK ↗</a></div>
-</section>
-<div class="creator-credit"><span class="creator-label">WEBSITE CREATED BY</span><strong>Sebastian Goldwyn - Kenta</strong></div>
-</div></main>
-<script>
-let stage=0;
-const stages=[...document.querySelectorAll('.opening-stage')];
-function showStage(n){stages[stage].classList.remove('active');stage=n;stages[stage].classList.add('active');}
-document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showStage(stage+1)));
-document.querySelector('[data-open-book]').addEventListener('click',()=>{showStage(3);setTimeout(()=>document.getElementById('magicBook').classList.add('opening-book'),250);});
-</script>
-
-<div class="music-player" id="musicPlayer" aria-label="Pemutar musik latar">
-  <audio id="handbookMusic" preload="metadata" loop>
-    <source src="assets/the-serpents-handbook.mp3" type="audio/mpeg">
-  </audio>
-  <span class="music-mark" aria-hidden="true">♫</span>
-  <div class="music-info">
-    <span class="music-overline">AMBIENCE · HOGWARTS</span>
-    <span class="music-track">Let the Mystery Unfold</span>
-    <span class="music-state" id="musicState">MUSIC PAUSED</span>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061a16">
+<meta name="description" content="The Serpent's Handbook — arsip dan panduan Slytherin.">
+<title>The Serpent's Handbook | Slytherin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="slytherin-landing">
+<div class="landing-grain" aria-hidden="true"></div>
+<header class="landing-topbar">
+  <a class="landing-brand" href="index.html"><img src="assets/slytherin-crest.png" alt="Lambang Slytherin"><span><b>THE SERPENT'S HANDBOOK</b><small>AN ARCHIVE OF AMBITION</small></span></a>
+  <div class="topbar-right"><span class="topbar-seal">HOUSE OF SLYTHERIN</span><span class="topbar-line"></span><span class="topbar-year">EST. 990</span></div>
+</header>
+<main class="landing-main">
+  <div class="landing-orbit orbit-one"></div><div class="landing-orbit orbit-two"></div>
+  <section class="landing-layout">
+    <div class="landing-copy">
+      <p class="landing-eyebrow"><span></span> THE DUNGEONS · HOGWARTS CASTLE</p>
+      <p class="landing-overline">WELCOME TO THE HOUSE OF</p>
+      <h1>SLYTHERIN<span>.</span></h1>
+      <div class="landing-rule"><i></i><span>AMBITION · CUNNING · DETERMINATION</span><i></i></div>
+      <p class="landing-description">Di balik batu-batu tua dan cahaya hijau yang tenang, pengetahuan menjadi kekuatan. Temukan ruang belajarmu, asah kecerdikanmu, dan tentukan warisan yang ingin kau tinggalkan.</p>
+      <div class="landing-actions">
+        <button class="landing-enter" id="enterHandbook" type="button"><span>OPEN THE HANDBOOK</span><b>↗</b></button>
+        <button class="landing-discover" id="discoverHouse" type="button">DISCOVER YOUR HOUSE <span>↓</span></button>
+      </div>
+      <div class="landing-motto"><span class="motto-mark">“</span><p>Greatness inspires envy, envy engenders spite, spite spawns lies.</p></div>
+    </div>
+    <div class="landing-emblem-wrap">
+      <div class="emblem-halo"></div><div class="emblem-ring"></div>
+      <img class="landing-emblem" src="assets/slytherin-crest.png" alt="Lambang resmi asrama Slytherin">
+      <span class="emblem-caption">THE HOUSE CREST</span>
+      <span class="emblem-coordinate">51°45′ N · 1°15′ W</span>
+    </div>
+  </section>
+  <div class="landing-bottom">
+    <div class="bottom-note"><span class="status-dot"></span> THE ARCHIVE IS OPEN <span class="bottom-divider">/</span> YOUR STORY STARTS HERE</div>
+    <div class="bottom-scroll">SCROLL TO EXPLORE <span>⌄</span></div>
+    <div class="bottom-index">VOL. I — THE STUDENT EDITION</div>
   </div>
+</main>
+<section class="landing-intro" id="houseIntro">
+  <div class="intro-symbol">✦</div><p class="landing-eyebrow">THE HOUSE OF THE SERPENT</p>
+  <h2>Not born to follow.<br><em>Born to become.</em></h2>
+  <p>Slytherin bukan sekadar nama atau lambang. Ia adalah pilihan untuk berpikir lebih jauh, bergerak dengan tujuan, dan menggunakan kemampuan dengan tanggung jawab.</p>
+  <div class="intro-values"><span><b>01</b> AMBITION</span><span><b>02</b> INGENUITY</span><span><b>03</b> RESOLVE</span></div>
+  <a class="intro-continue" href="home.html">ENTER THE STUDENT ARCHIVE <span>↗</span></a>
+</section>
+<footer class="landing-footer"><span>THE SERPENT'S HANDBOOK</span><span>SLYTHERIN HOUSE · HOGWARTS</span><span>WEBSITE CREATED BY SEBASTIAN GOLDWYN — KENTA</span></footer>
+<div class="music-player" id="musicPlayer" aria-label="Pemutar musik latar">
+  <audio id="handbookMusic" preload="metadata" loop><source src="assets/the-serpents-handbook.mp3" type="audio/mpeg"></audio>
+  <span class="music-mark" aria-hidden="true">♫</span><div class="music-info"><span class="music-overline">AMBIENCE · THE DUNGEONS</span><span class="music-track">Let the Mystery Unfold</span><span class="music-state" id="musicState">MUSIC PAUSED</span></div>
   <button class="music-control" id="musicToggle" type="button" aria-label="Putar musik" title="Putar musik">▶</button>
   <button class="music-control music-mute" id="musicMute" type="button" aria-label="Mute musik" title="Mute musik">♫</button>
 </div>
-
-
+<script>
+document.getElementById('enterHandbook').addEventListener('click',()=>{window.location.href='home.html';});
+document.getElementById('discoverHouse').addEventListener('click',()=>document.getElementById('houseIntro').scrollIntoView({behavior:'smooth'}));
+</script>
 <script src="app.js"></script>
 </body></html>
