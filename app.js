@@ -11,19 +11,18 @@
 
   function animateCredits(scope = document) {
     scope.querySelectorAll?.('.credit-signature, .creator-credit strong').forEach(node => {
-      if (node.dataset.wordAnimated === 'true') return;
-      const words = node.textContent.trim().split(/\s+/);
-      if (!words.length) return;
-      node.dataset.wordAnimated = 'true';
-      node.setAttribute('aria-label', words.join(' '));
-      node.textContent = '';
-      words.forEach((word, index) => {
+      const words = node.getAttribute('aria-label') || node.textContent.trim();
+      const parts = words.split(/\s+/).filter(Boolean);
+      if (!parts.length) return;
+      node.setAttribute('aria-label', parts.join(' '));
+      node.replaceChildren();
+      parts.forEach((word, index) => {
         const span = document.createElement('span');
         span.className = 'credit-word';
         span.textContent = word;
-        span.style.setProperty('--word-delay', `${index * 0.34}s`);
+        span.style.setProperty('--word-delay', `${index * 0.42}s`);
         node.appendChild(span);
-        if (index < words.length - 1) node.appendChild(document.createTextNode(' '));
+        if (index < parts.length - 1) node.appendChild(document.createTextNode(' '));
       });
     });
   }
@@ -291,23 +290,21 @@
     if (introOpened || !intro) return;
     introOpened = true;
     if (audio && audio.paused) {
-      audio.play().then(() => localStorage.setItem('serpentsHandbookMusicStarted','true')).catch(() => {});
+      audio.play().catch(() => {});
     }
+    const proceedToWelcome = () => navigateTo('welcome.html', true);
     if (skipAnimation) {
       intro.classList.add('is-hidden');
-      window.setTimeout(() => intro.remove(), 700);
+      window.setTimeout(proceedToWelcome, 260);
       return;
     }
     intro.classList.add('is-opening');
-    // The serpent loosens its coil, then the leather cover opens and curtains part.
-    window.setTimeout(() => {
-      intro.classList.add('is-hidden');
-      window.setTimeout(() => intro.remove(), 700);
-    }, 2350);
+    // The serpent releases the cover; once the book opens, the first readable page is the welcome letter.
+    window.setTimeout(proceedToWelcome, 2350);
   }
   openBook?.addEventListener('click', () => revealLanding(false));
   skipIntro?.addEventListener('click', () => revealLanding(true));
-  document.getElementById('continueToWelcome')?.addEventListener('click', () => navigateTo('welcome.html', true));
+
   document.getElementById('enterHandbook')?.addEventListener('click', () => navigateTo('home.html', true));
   document.getElementById('discoverHouse')?.addEventListener('click', () => document.getElementById('houseIntro')?.scrollIntoView({behavior:'smooth'}));
 

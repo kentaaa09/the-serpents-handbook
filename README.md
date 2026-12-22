@@ -94,3 +94,14 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Welcome letter links directly to OOC/RP rules; the rules page ends with a clear entry into the handbook.
 - Creator credits animate word by word like ink being written, including after internal page navigation.
 - Content pages are constrained to a centered book-sheet width with dark outer gutters and fine side borders.
+
+
+## V10 — Corrected onboarding and simplified navigation
+- Corrected the opening order: serpent-bound book cover → Welcome Letter → one combined House Film & OOC/RP Rules page → main handbook.
+- Removed the cinematic video from the post-cover landing step; it now lives only on the dedicated combined page.
+- Added `cinematic-rules.html` combining the JUGGERF4DE video and the complete OOC/RP rules content.
+- Simplified the top navigation across the site to two destinations only: Handbook and House Film & Rules. Learning chapters remain accessible from the handbook itself.
+- Replaced remaining small inline serpent footer emblems with the supplied official Slytherin crest asset.
+- Reworked creator attribution so “Sebastian Goldwyn - Kenta” is revealed word by word with a slower ink-writing animation. Animation is reinitialized after internal page navigation.
+- Kept the music player outside the page-turning content so internal navigation does not destroy its audio element.
+- JavaScript syntax, navigation destinations, and logo replacement coverage checked. Automated browser navigation test was blocked by the local browser environment.
