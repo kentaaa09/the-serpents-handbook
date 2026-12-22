@@ -31,6 +31,27 @@
     return await pageCache.get(url);
   }
 
+  // Scripts inserted through DOMParser do not execute. Load lesson data explicitly
+  // the first time SPA navigation enters a subject page.
+  let studyDataPromise = null;
+  function ensureStudyData(pageUrl = window.location.href) {
+    if (window.SERPENT_STUDY_DATA) return Promise.resolve(true);
+    if (studyDataPromise) return studyDataPromise;
+    const dataUrl = new URL('study-data.js', pageUrl).href;
+    studyDataPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = dataUrl;
+      script.async = true;
+      script.onload = () => window.SERPENT_STUDY_DATA ? resolve(true) : reject(new Error('Study data did not initialize'));
+      script.onerror = () => reject(new Error('Could not load lesson data'));
+      document.head.appendChild(script);
+    }).catch(error => {
+      studyDataPromise = null;
+      throw error;
+    });
+    return studyDataPromise;
+  }
+
   function animateCredits(scope = document) {
     scope.querySelectorAll?.('.credit-signature, .creator-credit strong').forEach(node => {
       const words = node.getAttribute('aria-label') || node.textContent.trim();
@@ -238,7 +259,11 @@
       if (!nextMain || !currentMain) { window.location.href = target.href; return; }
       const pageTurn = showPageTurn();
       await new Promise(resolve => window.setTimeout(resolve, 235));
-      currentMain.innerHTML = nextMain.innerHTML;
+      // Replace the whole <main>, not just its innerHTML. The cover page has
+      // landing-specific classes on <main>; retaining them made Welcome inherit
+      // the cover layout until a full browser refresh.
+      const replacementMain = nextMain.cloneNode(true);
+      currentMain.replaceWith(replacementMain);
       const nextHeader = parsed.querySelector('header');
       const currentHeader = document.querySelector('header');
       if (nextHeader && currentHeader) currentHeader.replaceWith(nextHeader.cloneNode(true));
@@ -257,6 +282,11 @@
       });
       window.scrollTo(0,0);
       studyPage = 1;
+      const lessonRoot = document.getElementById('subjectStudy');
+      if (lessonRoot) {
+        lessonRoot.innerHTML = '<p class="study-loading" role="status">Memuat catatan dan bank soal…</p>';
+        await ensureStudyData(target.href);
+      }
       renderStudy();
       await pageTurn;
     } catch (error) {

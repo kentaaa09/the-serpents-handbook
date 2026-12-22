@@ -881,3 +881,8 @@ body:has(.paper) .site-footer .crest{width:42px!important;height:50px!important;
 @media(prefers-reduced-motion:reduce){
  .page-turn.is-turning{animation:none;opacity:0}
 }
+
+.study-loading{min-height:180px;display:grid;place-items:center;color:#b7c7bb;font:12px Cinzel,Georgia,serif;letter-spacing:1.5px;text-align:center}
+.study-loading:before{content:"";width:24px;height:24px;border:1px solid #b9a47755;border-top-color:#d8c58e;border-radius:50%;animation:studyLoadSpin .8s linear infinite;margin-bottom:14px}
+@keyframes studyLoadSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.study-loading:before{animation:none}}

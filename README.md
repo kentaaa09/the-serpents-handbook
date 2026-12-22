@@ -117,3 +117,18 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Reduced sticky-header blur and heavy welcome-paper/footer shadows.
 - Added a clear Welcome Letter progress marker and shortened the next-step call to action.
 - JavaScript syntax and page-level asset/script loading were checked. Automated browser testing was blocked by the local browser environment.
+
+
+## V12 — Fix Welcome page requiring refresh
+- Fixed SPA navigation replacing only the contents of `<main>` while retaining the previous page's root classes.
+- Navigation now replaces the entire `<main>` element with a clone of the destination page's `<main>`, preserving destination classes, IDs, and layout attributes.
+- This specifically fixes the Welcome Letter inheriting the cover page's `landing-main opening-transition` layout, which caused the page to look wrong until a manual refresh.
+- JavaScript syntax checked successfully.
+
+
+## V13 — SPA page initialization fix
+- Fixed subject pages opened through internal navigation: `study-data.js` is now explicitly loaded on demand because scripts inserted through DOMParser do not execute.
+- Lesson notes and the question bank render only after the shared study dataset has loaded.
+- Added a small loading indicator while lesson data is fetched.
+- If lesson data fails to load, navigation falls back to a normal page request instead of leaving a blank lesson.
+- Kept study-data off Welcome, Handbook, and House Film & Rules pages.
