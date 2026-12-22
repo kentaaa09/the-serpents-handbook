@@ -140,3 +140,14 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Back/forward navigation now uses the browser's native history lifecycle.
 - Added explicit document-flow visibility/layout rules for regular content pages so they cannot inherit the cover's centered/hidden layout.
 - Cover opening now navigates directly to Welcome after the opening animation.
+
+
+## V15 — Music continuity and clearer lesson navigation
+- Music playback state is saved per browser tab before document navigation: playing/paused, current playback position, mute state, and volume.
+- On the next page, the player restores the track position and attempts to resume automatically. If browser autoplay policy blocks audio, the player visibly indicates “TAP PLAY TO RESUME”; one click resumes from the saved position. This is a browser security restriction, so uninterrupted autoplay cannot be guaranteed across full document loads.
+- Every subject lesson now has a prominent “Back to Class Selection” button and a “Next Lesson” action near the top and bottom of the page.
+- Added a consistent lesson sequence across all seven classes.
+- Increased Welcome and page continuation button size, contrast, spacing, and hit area.
+- Added a return-to-handbook action on the class selection page.
+- Ensured creator credit remains present on every page, including the opening cover; existing footer credits are retained.
+- JavaScript syntax and all 17 page-level music/credit/navigation elements checked.

@@ -76,6 +76,45 @@
   if (audio && player && playButton && muteButton && state) {
     audio.volume = 0.38;
     audio.muted = localStorage.getItem('serpentsHandbookMuted') === 'true';
+    // Native page navigation destroys the current audio element. Persist playback
+    // position and intent, then restore them on the next document in this tab.
+    const musicSessionKey = 'serpentsHandbookPlayback';
+    let savedMusic = null;
+    try { savedMusic = JSON.parse(sessionStorage.getItem(musicSessionKey) || 'null'); } catch (_) {}
+    const persistMusic = () => {
+      try {
+        sessionStorage.setItem(musicSessionKey, JSON.stringify({
+          playing: !audio.paused,
+          time: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
+          muted: audio.muted,
+          volume: audio.volume
+        }));
+      } catch (_) {}
+    };
+    window.addEventListener('pagehide', persistMusic);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') persistMusic();
+    });
+    if (savedMusic) {
+      audio.muted = Boolean(savedMusic.muted);
+      audio.volume = Number.isFinite(savedMusic.volume) ? savedMusic.volume : 0.38;
+      const restorePosition = () => {
+        if (Number.isFinite(savedMusic.time) && savedMusic.time > 0) {
+          try { audio.currentTime = savedMusic.time; } catch (_) {}
+        }
+        if (savedMusic.playing) {
+          audio.play().then(() => {
+            sessionStorage.setItem(musicSessionKey, JSON.stringify({...savedMusic, playing:true}));
+            paintMusic();
+          }).catch(() => {
+            state.textContent = 'TAP PLAY TO RESUME';
+            player.classList.add('needs-resume');
+          });
+        }
+      };
+      if (audio.readyState >= 1) restorePosition();
+      else audio.addEventListener('loadedmetadata', restorePosition, {once:true});
+    }
     const paintMusic = () => {
       const playing = !audio.paused;
       player.classList.toggle('is-playing', playing);
@@ -89,6 +128,8 @@
       try {
         await audio.play();
         localStorage.setItem('serpentsHandbookMusicStarted', 'true');
+        player.classList.remove('needs-resume');
+        try { sessionStorage.setItem('serpentsHandbookPlayback', JSON.stringify({playing:true,time:audio.currentTime,muted:audio.muted,volume:audio.volume})); } catch (_) {}
       } catch (error) {
         state.textContent = 'PRESS PLAY TO LISTEN';
       }
@@ -103,6 +144,7 @@
     muteButton.addEventListener('click', () => {
       audio.muted = !audio.muted;
       localStorage.setItem('serpentsHandbookMuted', String(audio.muted));
+      persistMusic();
       paintMusic();
     });
     audio.addEventListener('play', paintMusic);

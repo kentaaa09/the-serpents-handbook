@@ -903,3 +903,48 @@ body:not(.slytherin-landing) .onboarding-next,
 body:not(.slytherin-landing) > .site-footer{
   visibility:visible;opacity:1;
 }
+
+/* ===== V15: persistent soundtrack recovery + clear lesson navigation ===== */
+.intro-continue{
+  min-height:58px!important;padding:17px 30px!important;min-width:min(420px,100%);
+  font-size:11px!important;letter-spacing:1.8px!important;
+  border:1px solid #d0c39a!important;box-shadow:0 8px 24px #0003;
+}
+.intro-continue span{font-size:18px;margin-left:14px}
+.onboarding-next{padding:38px clamp(22px,5vw,58px)!important}
+.lesson-nav-strip{padding:12px 0 26px;background:linear-gradient(180deg,#0d211800,#07140f66)}
+.lesson-nav-bottom{padding:36px 0 52px;border-top:1px solid #b9a47733;margin-top:30px}
+.lesson-actions{display:flex;align-items:stretch;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lesson-action{
+  min-height:58px;display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  padding:16px 24px;border:1px solid #b9a4779c;text-decoration:none;
+  background:linear-gradient(135deg,#173b29,#0b1b13);color:#e5eee6;
+  font:600 10px/1.5 Cinzel,Georgia,serif;letter-spacing:1.5px;
+  box-shadow:0 8px 24px #0003;transition:background .2s,border-color .2s,transform .2s;
+}
+.lesson-action:hover{background:#214a34;border-color:#d4c18e;transform:translateY(-2px)}
+.lesson-action span{font-size:19px;color:#c9bb8e}
+.lesson-back{background:transparent;color:#c0cfc4}
+.lesson-next{margin-left:auto;background:#e2e8dd;color:#10251a;border-color:#e2e8dd}
+.lesson-next span{color:#31553e}
+.lesson-next:hover{background:#f1f3e9;color:#10251a}
+.lesson-actions-top{margin:20px 0 8px}
+.lesson-nav-bottom .eyebrow{margin-bottom:15px}
+.lesson-switch select{min-height:48px;padding:10px 16px;font-size:14px}
+.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #0003;border-color:#b9a477}
+.music-player.needs-resume .music-mark,
+.music-player.needs-resume .music-control{border-color:#d6c18b;color:#f0dfaa}
+.music-player.needs-resume .music-state{color:#f0dfaa}
+.creator-credit{max-width:680px}
+.creator-credit strong,.credit-signature{letter-spacing:1.2px}
+.site-footer{padding-top:30px;padding-bottom:28px}
+.site-footer .creator-credit{margin:18px auto}
+.landing-footer .credit-signature{font-family:"Crimson Text",Georgia,serif;font-style:italic;color:#d7c99f}
+@media(max-width:700px){
+ .lesson-actions{display:grid;grid-template-columns:1fr}
+ .lesson-action{width:100%;box-sizing:border-box;min-height:56px}
+ .lesson-next{margin-left:0}
+ .intro-continue{min-width:0;width:100%;box-sizing:border-box}
+ .lesson-nav-bottom{padding:28px 0 38px}
+}
