@@ -162,3 +162,19 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Added a discreet fixed “SCROLL TO CONTINUE” reading cue on non-cover pages. Clicking it scrolls smoothly to the next relevant section; it hides near the bottom of the page.
 - Kept the book page-turn transition and creator-credit word animation.
 - JavaScript syntax and all 17 HTML pages' audio elements were checked. Automated browser navigation testing was blocked by the local environment.
+
+
+## V17 — Explicit audio initialization and side navigation
+- Reworked the soundtrack initialization to set a canonical root-relative MP3 URL directly on the persistent audio element, set preload=auto, and bind clear play/pause/mute/error state updates.
+- Playback is started directly from a user gesture (pointer/keyboard) and from the music Play button; failed autoplay now expands the player and clearly exposes “CLICK PLAY TO START” instead of silently failing.
+- Kept one exact audio element alive during same-origin in-app navigation; internal page changes replace reading content, not the audio node.
+- Replaced the bottom “scroll to continue” chip with a fixed, high-contrast right-side vertical navigation rail containing “SEBELUMNYA” (up) and “BERIKUTNYA” (down) controls.
+- Side controls scroll to previous/next visible section, stay fixed while reading, and remain accessible on narrow screens.
+- Verified app.js syntax and MP3 asset validity with ffprobe (125.57 seconds). Browser automation remains blocked by the local environment, so the deployed site still needs a real browser check.
+
+
+## V18 — Top/bottom page jump controls
+- Corrected the fixed side navigation behavior per requested interaction.
+- Up arrow now smoothly jumps to the absolute top of the current page.
+- Down arrow now smoothly jumps to the absolute bottom of the current page.
+- Labels now explicitly read “KE ATAS” and “KE BAWAH”; no intermediate-section navigation.

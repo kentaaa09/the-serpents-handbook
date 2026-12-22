@@ -71,90 +71,70 @@
   }
   animateCredits();
 
-  // The audio element is deliberately kept outside <main>. Internal page changes
-  // use fetch + History API so this exact audio element is never destroyed.
+  // One persistent audio element is retained while the reading surface changes.
+  // Resolve the MP3 from the site root so its URL never changes with page navigation.
   if (audio && player && playButton && muteButton && state) {
-    audio.volume = 0.38;
+    const soundtrackURL = new URL('/assets/the-serpents-handbook.mp3', window.location.origin).href;
+    const source = audio.querySelector('source');
+    if (source && source.getAttribute('src') !== soundtrackURL) source.src = soundtrackURL;
+    audio.src = soundtrackURL;
+    audio.preload = 'auto';
+    audio.loop = true;
+    audio.volume = Number(localStorage.getItem('serpentsHandbookVolume') || 0.38);
     audio.muted = localStorage.getItem('serpentsHandbookMuted') === 'true';
-    // Native page navigation destroys the current audio element. Persist playback
-    // position and intent, then restore them on the next document in this tab.
-    const musicSessionKey = 'serpentsHandbookPlayback';
-    let savedMusic = null;
-    try { savedMusic = JSON.parse(sessionStorage.getItem(musicSessionKey) || 'null'); } catch (_) {}
-    const persistMusic = () => {
-      try {
-        sessionStorage.setItem(musicSessionKey, JSON.stringify({
-          playing: !audio.paused,
-          time: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
-          muted: audio.muted,
-          volume: audio.volume
-        }));
-      } catch (_) {}
-    };
-    window.addEventListener('pagehide', persistMusic);
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') persistMusic();
-    });
-    if (savedMusic) {
-      audio.muted = Boolean(savedMusic.muted);
-      audio.volume = Number.isFinite(savedMusic.volume) ? savedMusic.volume : 0.38;
-      const restorePosition = () => {
-        if (Number.isFinite(savedMusic.time) && savedMusic.time > 0) {
-          try { audio.currentTime = savedMusic.time; } catch (_) {}
-        }
-        if (savedMusic.playing) {
-          audio.play().then(() => {
-            sessionStorage.setItem(musicSessionKey, JSON.stringify({...savedMusic, playing:true}));
-            paintMusic();
-          }).catch(() => {
-            state.textContent = 'TAP PLAY TO RESUME';
-            player.classList.add('needs-resume');
-          });
-        }
-      };
-      if (audio.readyState >= 1) restorePosition();
-      else audio.addEventListener('loadedmetadata', restorePosition, {once:true});
-    }
+
     const paintMusic = () => {
-      const playing = !audio.paused;
+      const playing = !audio.paused && !audio.ended;
       player.classList.toggle('is-playing', playing);
+      player.classList.toggle('is-error', audio.error !== null);
       playButton.textContent = playing ? 'Ⅱ' : '▶';
       playButton.setAttribute('aria-label', playing ? 'Jeda musik' : 'Putar musik');
       muteButton.textContent = audio.muted ? '×' : '♫';
-      muteButton.setAttribute('aria-label', audio.muted ? 'Aktifkan suara musik' : 'Mute musik');
-      state.textContent = audio.muted ? 'MUSIC MUTED' : playing ? 'NOW PLAYING' : 'MUSIC PAUSED';
+      muteButton.setAttribute('aria-label', audio.muted ? 'Aktifkan suara musik' : 'Matikan suara musik');
+      state.textContent = audio.error ? 'AUDIO FILE ERROR' : audio.muted ? 'MUSIC MUTED' : playing ? 'NOW PLAYING' : 'PRESS PLAY TO LISTEN';
     };
-    const startMusic = async () => {
-      try {
-        await audio.play();
-        localStorage.setItem('serpentsHandbookMusicStarted', 'true');
-        player.classList.remove('needs-resume');
-        try { sessionStorage.setItem('serpentsHandbookPlayback', JSON.stringify({playing:true,time:audio.currentTime,muted:audio.muted,volume:audio.volume})); } catch (_) {}
-      } catch (error) {
-        state.textContent = 'PRESS PLAY TO LISTEN';
+    const startMusic = () => {
+      // Call play() directly in the click/gesture stack; do not await fetch or animation first.
+      audio.muted = localStorage.getItem('serpentsHandbookMuted') === 'true';
+      const promise = audio.play();
+      if (promise && typeof promise.then === 'function') {
+        promise.then(() => {
+          player.classList.remove('needs-resume');
+          localStorage.setItem('serpentsHandbookMusicStarted', 'true');
+          paintMusic();
+        }).catch(error => {
+          console.warn('[Serpent Handbook] Audio playback blocked:', error);
+          player.classList.add('needs-resume', 'is-expanded');
+          const reveal = document.getElementById('musicReveal');
+          reveal?.setAttribute('aria-expanded', 'true');
+          state.textContent = 'CLICK PLAY TO START';
+          paintMusic();
+        });
       }
-      paintMusic();
     };
     const musicReveal = document.getElementById('musicReveal');
     musicReveal?.addEventListener('click', () => {
       const expanded = player.classList.toggle('is-expanded');
       musicReveal.setAttribute('aria-expanded', String(expanded));
     });
-    playButton.addEventListener('click', () => audio.paused ? startMusic() : audio.pause());
+    playButton.addEventListener('click', () => {
+      if (audio.paused) startMusic();
+      else audio.pause();
+    });
     muteButton.addEventListener('click', () => {
       audio.muted = !audio.muted;
       localStorage.setItem('serpentsHandbookMuted', String(audio.muted));
-      persistMusic();
       paintMusic();
     });
     audio.addEventListener('play', paintMusic);
     audio.addEventListener('pause', paintMusic);
     audio.addEventListener('volumechange', paintMusic);
-    // A deliberate first interaction starts the soundtrack; no forced autoplay.
-    document.addEventListener('pointerdown', function firstGesture() {
+    audio.addEventListener('error', paintMusic);
+    // Opening the book is a user gesture: start audio from this direct gesture.
+    document.addEventListener('pointerdown', function startOnFirstGesture() {
       if (audio.paused && localStorage.getItem('serpentsHandbookMusicStarted') !== 'true') startMusic();
     }, { once: true });
-    document.addEventListener('keydown', function firstKey() {
+    document.addEventListener('keydown', function startOnFirstKey() {
       if (audio.paused && localStorage.getItem('serpentsHandbookMusicStarted') !== 'true') startMusic();
     }, { once: true });
     paintMusic();
@@ -334,36 +314,54 @@
   }
   window.navigateSerpentTo = navigateTo;
 
+  function getReadingSections() {
+    return [...document.querySelectorAll('main > section, main .onboarding-next, main .study-integration, main .lesson-nav-bottom')]
+      .filter(node => node.getClientRects().length > 0);
+  }
   function installReadingCue() {
-    document.getElementById('readingCue')?.remove();
+    document.getElementById('readingRail')?.remove();
     if (document.body.classList.contains('slytherin-landing')) return;
-    const cue = document.createElement('button');
-    cue.type = 'button';
-    cue.id = 'readingCue';
-    cue.className = 'reading-cue';
-    cue.innerHTML = '<span class="reading-cue-arrow">↓</span><span>SCROLL TO CONTINUE</span>';
-    cue.setAttribute('aria-label', 'Scroll ke bagian berikutnya');
-    document.body.appendChild(cue);
-    updateReadingCue();
+    const rail = document.createElement('nav');
+    rail.id = 'readingRail';
+    rail.className = 'reading-rail';
+    rail.setAttribute('aria-label', 'Navigasi halaman');
+    rail.innerHTML = `
+      <button type="button" class="reading-rail-btn" data-reading-dir="prev" aria-label="Ke bagian paling atas halaman" title="Ke bagian paling atas halaman">
+        <span class="reading-rail-arrow">↑</span><span class="reading-rail-label">KE ATAS</span>
+      </button>
+      <span class="reading-rail-divider"></span>
+      <button type="button" class="reading-rail-btn" data-reading-dir="next" aria-label="Ke bagian paling bawah halaman" title="Ke bagian paling bawah halaman">
+        <span class="reading-rail-arrow">↓</span><span class="reading-rail-label">KE BAWAH</span>
+      </button>`;
+    document.body.appendChild(rail);
+    updateReadingRail();
   }
-  function updateReadingCue() {
-    const cue = document.getElementById('readingCue');
-    if (!cue) return;
-    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 100;
-    cue.classList.toggle('is-hidden', atBottom);
+  function updateReadingRail() {
+    const rail = document.getElementById('readingRail');
+    if (!rail) return;
+    const sections = getReadingSections();
+    const current = sections.reduce((best, section, index) => {
+      const top = section.getBoundingClientRect().top;
+      return top <= 150 ? index : best;
+    }, 0);
+    const prev = rail.querySelector('[data-reading-dir="prev"]');
+    const next = rail.querySelector('[data-reading-dir="next"]');
+    if (prev) prev.disabled = window.scrollY < 80;
+    if (next) next.disabled = current >= sections.length - 1 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 100;
   }
-  window.addEventListener('scroll', updateReadingCue, { passive: true });
-  installReadingCue();
-
+  window.addEventListener('scroll', updateReadingRail, { passive: true });
   window.addEventListener('popstate', () => navigateTo(location.href, false, false, true));
 
   document.addEventListener('click', event => {
-    const cue = event.target.closest('#readingCue');
-    if (cue) {
-      const candidates = [...document.querySelectorAll('.onboarding-next, .study-integration, .lesson-nav-bottom, .site-footer, main > section')];
-      const next = candidates.find(node => node.getBoundingClientRect().top > 110);
-      if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      else window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
+    const railButton = event.target.closest('[data-reading-dir]');
+    if (railButton) {
+      if (railButton.dataset.readingDir === 'next') {
+        // Down control always jumps to the absolute bottom of the current page.
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+      } else {
+        // Up control always returns to the absolute top of the current page.
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       return;
     }
     const openCover = event.target.closest('#openBook, #skipIntro');

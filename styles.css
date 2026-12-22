@@ -969,3 +969,37 @@ body.slytherin-landing .reading-cue{display:none}
  .reading-cue{bottom:12px;min-height:46px;padding:10px 16px;font-size:8px;letter-spacing:1.4px}
 }
 @media(prefers-reduced-motion:reduce){.reading-cue-arrow{animation:none}}
+
+/* ===== V17: always-visible side reading navigation ===== */
+.reading-rail{
+  position:fixed;z-index:70;right:16px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;
+  width:58px;padding:8px 5px;border:1px solid #b9a477a8;
+  background:rgba(5,18,13,.96);box-shadow:0 12px 34px #0007;
+  backdrop-filter:blur(10px);border-radius:3px;
+}
+.reading-rail-btn{
+  appearance:none;border:0;background:transparent;color:#e5eee6;
+  min-height:66px;padding:9px 3px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.reading-rail-btn:hover:not(:disabled){background:#173b29;color:#e4d3a4}
+.reading-rail-btn:disabled{opacity:.28;cursor:default}
+.reading-rail-arrow{font:24px/1 Georgia,serif;color:#d7c28d}
+.reading-rail-label{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font:600 8px/1 Cinzel,Georgia,serif;letter-spacing:1.6px;
+  color:#c5d0c7;white-space:nowrap;
+}
+.reading-rail-divider{height:1px;background:#b9a47755;margin:2px 7px}
+.music-player{z-index:90}
+.music-player.is-error .music-state{color:#f2a69a}
+.music-player.needs-resume{width:min(290px,calc(100vw - 24px))}
+.music-player.needs-resume .music-info{opacity:1}
+@media(max-width:700px){
+ .reading-rail{right:7px;width:48px;padding:5px 3px}
+ .reading-rail-btn{min-height:58px}
+ .reading-rail-label{font-size:7px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){.reading-rail-btn{transition:none}}
