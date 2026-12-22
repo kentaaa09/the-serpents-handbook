@@ -132,3 +132,11 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Added a small loading indicator while lesson data is fetched.
 - If lesson data fails to load, navigation falls back to a normal page request instead of leaving a blank lesson.
 - Kept study-data off Welcome, Handbook, and House Film & Rules pages.
+
+
+## V14 — Remove fragile partial-page navigation
+- Replaced the custom fetch/DOMParser page swap with native same-origin document navigation, retaining a short book-page transition.
+- This ensures every destination HTML page initializes its own deferred scripts, lesson dataset, CSS, and controls normally; no page depends on a manual refresh or SPA rehydration.
+- Back/forward navigation now uses the browser's native history lifecycle.
+- Added explicit document-flow visibility/layout rules for regular content pages so they cannot inherit the cover's centered/hidden layout.
+- Cover opening now navigates directly to Welcome after the opening animation.

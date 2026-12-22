@@ -886,3 +886,20 @@ body:has(.paper) .site-footer .crest{width:42px!important;height:50px!important;
 .study-loading:before{content:"";width:24px;height:24px;border:1px solid #b9a47755;border-top-color:#d8c58e;border-radius:50%;animation:studyLoadSpin .8s linear infinite;margin-bottom:14px}
 @keyframes studyLoadSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.study-loading:before{animation:none}}
+
+/* ===== V14: normal HTML page layout (no inherited cover layout) ===== */
+body:not(.slytherin-landing) > .site-header{display:flex;visibility:visible;opacity:1}
+body:not(.slytherin-landing) > main:not(.landing-main){
+  display:block;visibility:visible;opacity:1;
+  min-height:calc(100svh - 150px);
+  height:auto;overflow:visible;
+  justify-content:initial;
+}
+body:not(.slytherin-landing) > main:not(.landing-main) > .section{
+  display:block;visibility:visible;opacity:1;
+}
+body:not(.slytherin-landing) .paper,
+body:not(.slytherin-landing) .onboarding-next,
+body:not(.slytherin-landing) > .site-footer{
+  visibility:visible;opacity:1;
+}

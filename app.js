@@ -247,64 +247,16 @@
     });
   }
 
-  async function navigateTo(url, push=true, force=false) {
+  function navigateTo(url) {
     const target = new URL(url, window.location.href);
     if (target.origin !== window.location.origin) return;
-    if (!force && target.pathname === window.location.pathname && target.search === window.location.search) return;
-    try {
-      const html = await getPageHTML(target.href);
-      const parsed = new DOMParser().parseFromString(html, 'text/html');
-      const nextMain = parsed.querySelector('main');
-      const currentMain = document.querySelector('main');
-      if (!nextMain || !currentMain) { window.location.href = target.href; return; }
-      const pageTurn = showPageTurn();
-      await new Promise(resolve => window.setTimeout(resolve, 235));
-      // Replace the whole <main>, not just its innerHTML. The cover page has
-      // landing-specific classes on <main>; retaining them made Welcome inherit
-      // the cover layout until a full browser refresh.
-      const replacementMain = nextMain.cloneNode(true);
-      currentMain.replaceWith(replacementMain);
-      const nextHeader = parsed.querySelector('header');
-      const currentHeader = document.querySelector('header');
-      if (nextHeader && currentHeader) currentHeader.replaceWith(nextHeader.cloneNode(true));
-      const nextFooter = parsed.querySelector('footer');
-      const currentFooter = document.querySelector('footer');
-      if (nextFooter && currentFooter) currentFooter.replaceWith(nextFooter.cloneNode(true));
-      animateCredits(document);
-      document.getElementById('houseIntro')?.remove();
-      document.title = parsed.title || document.title;
-      document.body.className = parsed.body.className;
-      if (push) history.pushState({}, '', target.href);
-      const nav = document.getElementById('siteNav');
-      if (nav) nav.querySelectorAll('a').forEach(a => {
-        a.removeAttribute('aria-current');
-        if (new URL(a.href, location.href).pathname === target.pathname) a.setAttribute('aria-current','page');
-      });
-      window.scrollTo(0,0);
-      studyPage = 1;
-      const lessonRoot = document.getElementById('subjectStudy');
-      if (lessonRoot) {
-        lessonRoot.innerHTML = '<p class="study-loading" role="status">Memuat catatan dan bank soal…</p>';
-        await ensureStudyData(target.href);
-      }
-      renderStudy();
-      await pageTurn;
-    } catch (error) {
-      window.location.href = target.href;
-    }
+    if (target.href === window.location.href) return;
+    // Use the browser's native document lifecycle. This guarantees that each page's
+    // scripts, lesson data, and page-specific CSS initialize in their proper order.
+    const turn = showPageTurn();
+    window.setTimeout(() => { window.location.assign(target.href); }, 220);
   }
   window.navigateSerpentTo = navigateTo;
-
-  document.addEventListener('pointerover', event => {
-    const link = event.target.closest('a[href]');
-    if (!link) return;
-    const target = new URL(link.href, location.href);
-    if (target.origin === location.origin && /\.html$/.test(target.pathname)) prefetchPage(target.href);
-  }, { passive: true });
-  document.addEventListener('focusin', event => {
-    const link = event.target.closest('a[href]');
-    if (link) prefetchPage(link.href);
-  });
 
   document.addEventListener('click', event => {
     const menuTrigger = event.target.closest('#menuButton');
@@ -340,7 +292,7 @@
     if (event.target.id === 'studyRange') { studyPage = 1; updateQuestionList(); }
     if (event.target.id === 'lessonJump' && event.target.value) navigateTo(event.target.value, true);
   });
-  window.addEventListener('popstate', () => navigateTo(location.href, false, true));
+
 
   // First-load book opening: click the serpent/book to animate the cover and curtains.
   const intro = document.getElementById('bookIntro');
@@ -354,7 +306,7 @@
     if (audio && audio.paused) {
       audio.play().catch(() => {});
     }
-    const proceedToWelcome = () => navigateTo('welcome.html', true);
+    const proceedToWelcome = () => navigateTo('welcome.html');
     if (skipAnimation) {
       intro.classList.add('is-hidden');
       window.setTimeout(proceedToWelcome, 260);
