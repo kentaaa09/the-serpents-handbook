@@ -4,64 +4,47 @@
 <title>The Serpent's Handbook | Slytherin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"></head><body class="slytherin-landing">
-<div class="book-intro serpent-gate" id="bookIntro" aria-label="Pintu rahasia asrama Slytherin">
-  <div class="gate-atmosphere" aria-hidden="true"></div>
-  <div class="gate-scene">
-    <div class="gate-arch">
-      <div class="gate-keystone">S</div>
-      <div class="gate-pillar gate-pillar-left"></div><div class="gate-pillar gate-pillar-right"></div>
-      <div class="gate-doorway">
-        <div class="gate-inner-light"></div>
-        <button class="gate-trigger" id="openBook" type="button" aria-label="Bangunkan ular dan buka pintu rahasia">
-          <svg class="gate-art" viewBox="0 0 760 620" role="img" aria-label="Pintu batu dengan ukiran ular Slytherin">
-            <defs>
-              <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52665a"/><stop offset=".42" stop-color="#263b31"/><stop offset="1" stop-color="#0b1a14"/></linearGradient>
-              <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8b8a8"/><stop offset=".5" stop-color="#536b5a"/><stop offset="1" stop-color="#17271e"/></linearGradient>
-              <radialGradient id="greenGlow"><stop stop-color="#b7e8ad" stop-opacity=".95"/><stop offset=".35" stop-color="#48b86e" stop-opacity=".35"/><stop offset="1" stop-color="#48b86e" stop-opacity="0"/></radialGradient>
-              <filter id="eyeGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <!-- carved stone frame -->
-            <path d="M94 590V245C94 104 218 24 380 24s286 80 286 221v345" fill="none" stroke="#0a120e" stroke-width="72"/>
-            <path d="M94 590V245C94 104 218 24 380 24s286 80 286 221v345" fill="none" stroke="url(#edge)" stroke-width="48"/>
-            <path d="M126 590V248C126 129 230 57 380 57s254 72 254 191v342" fill="none" stroke="#a2b19e" stroke-opacity=".35" stroke-width="3"/>
-            <g class="gate-door gate-door-left">
-              <path d="M130 590V250C130 137 225 69 380 69v521Z" fill="url(#stone)" stroke="#8da08f" stroke-width="5"/>
-              <path d="M151 570V251C151 158 236 91 365 91v479Z" fill="none" stroke="#a5b29f" stroke-opacity=".35" stroke-width="3"/>
-              <path d="M174 548V253C174 181 243 116 347 113v435Z" fill="none" stroke="#101e16" stroke-width="7"/>
-              <g class="stone-carving" fill="none" stroke="#8fa18e" stroke-opacity=".55" stroke-width="5"><path d="M184 490q-28-44 0-83t0-82q-20-35 0-70"/><path d="M204 520q45-30 24-75t7-75"/><path d="M180 212q-13-50 29-76t80-24"/></g>
-              <circle cx="326" cy="332" r="8" fill="#b9a477"/><path d="M326 332h24" stroke="#b9a477" stroke-width="4"/>
-            </g>
-            <g class="gate-door gate-door-right">
-              <path d="M380 69c155 0 250 68 250 181v340H380Z" fill="url(#stone)" stroke="#8da08f" stroke-width="5"/>
-              <path d="M395 91c129 0 214 67 214 160v319H395Z" fill="none" stroke="#a5b29f" stroke-opacity=".35" stroke-width="3"/>
-              <path d="M413 113c104 3 173 68 173 140v295H413Z" fill="none" stroke="#101e16" stroke-width="7"/>
-              <g class="stone-carving" fill="none" stroke="#8fa18e" stroke-opacity=".55" stroke-width="5"><path d="M576 490q28-44 0-83t0-82q20-35 0-70"/><path d="M556 520q-45-30-24-75t-7-75"/><path d="M580 212q13-50-29-76t-80-24"/></g>
-              <circle cx="434" cy="332" r="8" fill="#b9a477"/><path d="M410 332h24" stroke="#b9a477" stroke-width="4"/>
-            </g>
-            <!-- serpent carved across the sealed entrance -->
-            <g class="gate-serpent">
-              <path class="serpent-body-shadow" d="M385 480C270 492 221 415 270 337c34-54 132-44 151 15 17 53-39 98-82 75-33-18-23-62 9-65 19-2 30 12 25 27" fill="none" stroke="#09130e" stroke-width="38" stroke-linecap="round"/>
-              <path class="serpent-body" d="M385 480C270 492 221 415 270 337c34-54 132-44 151 15 17 53-39 98-82 75-33-18-23-62 9-65 19-2 30 12 25 27" fill="none" stroke="#a9b9aa" stroke-width="25" stroke-linecap="round"/>
-              <path class="serpent-scale" d="M385 480C270 492 221 415 270 337c34-54 132-44 151 15 17 53-39 98-82 75-33-18-23-62 9-65 19-2 30 12 25 27" fill="none" stroke="#506d58" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round"/>
-              <g class="serpent-head">
-                <path d="M361 286q-24-37 5-63 21-20 50-3l39 24-27 31q-28 29-67 11Z" fill="#b7c6b7" stroke="#18271e" stroke-width="8"/>
-                <path d="M388 232q26-19 53 1l23 14-26 13q-28 13-48-4Z" fill="#d3dfd0" stroke="#536b59" stroke-width="4"/>
-                <path d="M438 247l35 9-34 8" fill="#9eaf9e"/>
-                <ellipse cx="419" cy="235" rx="7" ry="5" fill="#b6e7a4" filter="url(#eyeGlow)"/>
-                <path d="M461 255l19 10-22 3" fill="none" stroke="#d8e3d4" stroke-width="3"/>
-                <path d="M455 267q18 9 24 1" fill="none" stroke="#b9a477" stroke-width="2"/>
-              </g>
-            </g>
-            <g class="gate-door-mark" fill="#c4d1c3" opacity=".55" font-family="Cinzel,serif" text-anchor="middle"><text x="380" y="550" font-size="13" letter-spacing="5">SLYTHERIN</text></g>
-          </svg>
-          <span class="gate-interaction">AWAKEN THE SERPENT</span>
-        </button>
-        <div class="gate-floor-glow"></div>
+<link rel="icon" type="image/png" href="assets/slytherin-crest.png"><link rel="stylesheet" href="styles.css"></head><body class="slytherin-landing">
+<div class="book-intro book-opening-intro" id="bookIntro" aria-label="Pembukaan The Serpent's Handbook">
+  <div class="intro-curtain intro-curtain-left"></div><div class="intro-curtain intro-curtain-right"></div>
+  <div class="intro-stars" aria-hidden="true"></div>
+  <div class="book-intro-content">
+    <p class="intro-kicker">HOGWARTS · THE DUNGEONS</p>
+    <button class="book-stage" id="openBook" type="button" aria-label="Bangunkan ular dan buka handbook">
+      <svg class="book-serpent" viewBox="0 0 520 460" aria-hidden="true">
+        <defs>
+          <linearGradient id="snakeSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5dfd5"/><stop offset=".48" stop-color="#829b89"/><stop offset="1" stop-color="#344e3d"/></linearGradient>
+          <linearGradient id="snakeBelly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4e9dc"/><stop offset="1" stop-color="#8c9c8d"/></linearGradient>
+          <filter id="snakeShadow"><feGaussianBlur stdDeviation="4"/></filter>
+        </defs>
+        <!-- A single continuous, muscular body coiled around the book -->
+        <path class="snake-shadow" d="M88 350 C35 306 48 215 103 170 C149 132 199 148 222 184 C248 224 226 267 192 269 C163 271 147 244 161 224 C178 200 210 207 219 228 C238 272 291 297 351 274 C416 250 446 184 418 124 C398 80 354 67 319 86" fill="none" stroke="#020805" stroke-width="36" stroke-linecap="round" filter="url(#snakeShadow)"/>
+        <path class="snake-body" d="M88 350 C35 306 48 215 103 170 C149 132 199 148 222 184 C248 224 226 267 192 269 C163 271 147 244 161 224 C178 200 210 207 219 228 C238 272 291 297 351 274 C416 250 446 184 418 124 C398 80 354 67 319 86" fill="none" stroke="url(#snakeSkin)" stroke-width="25" stroke-linecap="round"/>
+        <path class="snake-belly" d="M88 350 C35 306 48 215 103 170 C149 132 199 148 222 184 C248 224 226 267 192 269 C163 271 147 244 161 224 C178 200 210 207 219 228 C238 272 291 297 351 274 C416 250 446 184 418 124 C398 80 354 67 319 86" fill="none" stroke="url(#snakeBelly)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 13"/>
+        <path class="snake-scale-line" d="M88 350 C35 306 48 215 103 170 C149 132 199 148 222 184 C248 224 226 267 192 269 C163 271 147 244 161 224 C178 200 210 207 219 228 C238 272 291 297 351 274 C416 250 446 184 418 124 C398 80 354 67 319 86" fill="none" stroke="#294c36" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+        <g class="snake-head">
+          <path d="M300 83 C299 54 323 34 351 39 L389 53 Q408 62 397 78 L373 103 Q347 119 321 103Z" fill="url(#snakeSkin)" stroke="#1b3022" stroke-width="7"/>
+          <path d="M338 48 Q365 40 389 60 L371 73 Q350 83 330 69Z" fill="#d7e1d5" stroke="#6e8875" stroke-width="3"/>
+          <path d="M386 69 L426 79 L392 91 Q371 91 360 80Z" fill="#b8c8b8" stroke="#314a38" stroke-width="4"/>
+          <ellipse cx="369" cy="58" rx="6" ry="4.5" fill="#b6d49a"/>
+          <path d="M419 80 Q435 88 442 80 M420 84 Q438 100 449 91" fill="none" stroke="#d9e3d6" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M385 98 Q403 112 415 103" fill="none" stroke="#526e59" stroke-width="3"/>
+        </g>
+      </svg>
+      <div class="book-object">
+        <div class="book-pages"></div><div class="book-back"></div>
+        <div class="book-front" id="bookFront">
+          <span class="book-corner corner-tl"></span><span class="book-corner corner-tr"></span>
+          <span class="book-cover-label">THE STUDENT EDITION</span>
+          <img src="assets/slytherin-crest.png" alt="Lambang Slytherin" class="book-crest">
+          <span class="book-cover-title">THE SERPENT'S<br>HANDBOOK</span>
+          <span class="book-cover-rule"></span><span class="book-cover-foot">AMBITION · WISDOM · LEGACY</span>
+          <span class="book-corner corner-bl"></span><span class="book-corner corner-br"></span>
+        </div>
       </div>
-    </div>
-    <div class="gate-caption"><span class="gate-caption-line"></span><span>THE CHAMBER OF SECRETS · THE DUNGEONS</span><span class="gate-caption-line"></span></div>
-    <p class="gate-instruction">Sentuh ular untuk membangunkan penjaga pintu</p>
+      <span class="book-touch-hint">SENTUH ULAR UNTUK MEMBUKA</span>
+    </button>
+    <p class="intro-subline">A living archive for the house of the serpent</p>
     <button class="intro-skip" id="skipIntro" type="button">LEWATI INTRO ↗</button>
   </div>
 </div>
@@ -75,6 +58,11 @@
       <p class="landing-description">Di balik batu-batu tua dan cahaya hijau yang tenang, pengetahuan menjadi kekuatan. Temukan ruang belajarmu, asah kecerdikanmu, dan tentukan warisan yang ingin kau tinggalkan.</p>
       <div class="landing-actions"><button class="landing-enter" id="enterHandbook" type="button"><span>OPEN THE HANDBOOK</span><b>↗</b></button><button class="landing-discover" id="discoverHouse" type="button">DISCOVER YOUR HOUSE <span>↓</span></button></div>
       <div class="landing-motto"><span class="motto-mark">“</span><p>Greatness inspires envy, envy engenders spite, spite spawns lies.</p></div>
+      <div class="handwritten-credit" aria-label="Website created by Sebastian Goldwyn - Kenta">
+        <span class="credit-caption">THIS HANDBOOK WAS CRAFTED BY</span>
+        <span class="credit-signature">Sebastian Goldwyn - Kenta</span>
+        <span class="credit-role">KEEPER OF THE SERPENT'S HANDBOOK</span>
+      </div>
     </div>
     <div class="landing-emblem-wrap"><div class="emblem-halo"></div><div class="emblem-ring"></div><img class="landing-emblem" src="assets/slytherin-crest.png" alt="Lambang resmi asrama Slytherin"><span class="emblem-caption">THE HOUSE CREST</span><span class="emblem-coordinate">51°45′ N · 1°15′ W</span></div>
   </section>
@@ -82,5 +70,5 @@
 </main>
 <section class="landing-intro" id="houseIntro"><div class="intro-symbol">✦</div><p class="landing-eyebrow">THE HOUSE OF THE SERPENT</p><h2>Not born to follow.<br><em>Born to become.</em></h2><p>Slytherin bukan sekadar nama atau lambang. Ia adalah pilihan untuk berpikir lebih jauh, bergerak dengan tujuan, dan menggunakan kemampuan dengan tanggung jawab.</p><div class="intro-values"><span><b>01</b> AMBITION</span><span><b>02</b> INGENUITY</span><span><b>03</b> RESOLVE</span></div><a class="intro-continue" href="home.html">ENTER THE STUDENT ARCHIVE <span>↗</span></a></section>
 <footer class="landing-footer"><span>THE SERPENT'S HANDBOOK</span><span>SLYTHERIN HOUSE · HOGWARTS</span><span>WEBSITE CREATED BY SEBASTIAN GOLDWYN — KENTA</span></footer>
-<div class="music-player" id="musicPlayer" aria-label="Pemutar musik latar"><audio id="handbookMusic" preload="metadata" loop><source src="assets/the-serpents-handbook.mp3" type="audio/mpeg"></audio><span class="music-mark">♫</span><div class="music-info"><span class="music-overline">AMBIENCE · THE DUNGEONS</span><span class="music-track">Let the Mystery Unfold</span><span class="music-state" id="musicState">MUSIC PAUSED</span></div><button class="music-control" id="musicToggle" type="button" aria-label="Putar musik">▶</button><button class="music-control music-mute" id="musicMute" type="button" aria-label="Mute musik">♫</button></div>
+<div class="music-player" id="musicPlayer" aria-label="Pemutar musik latar"><audio id="handbookMusic" preload="metadata" loop><source src="assets/the-serpents-handbook.mp3" type="audio/mpeg"></audio><button class="music-mark" id="musicReveal" type="button" aria-label="Tampilkan pemutar musik" aria-expanded="false">♫</button><div class="music-info"><span class="music-overline">AMBIENCE · THE DUNGEONS</span><span class="music-track">Let the Mystery Unfold</span><span class="music-state" id="musicState">MUSIC PAUSED</span></div><button class="music-control" id="musicToggle" type="button" aria-label="Putar musik">▶</button><button class="music-control music-mute" id="musicMute" type="button" aria-label="Mute musik">♫</button></div>
 <script src="study-data.js"></script><script src="app.js"></script></body></html>

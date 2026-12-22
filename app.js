@@ -32,6 +32,11 @@
       }
       paintMusic();
     };
+    const musicReveal = document.getElementById('musicReveal');
+    musicReveal?.addEventListener('click', () => {
+      const expanded = player.classList.toggle('is-expanded');
+      musicReveal.setAttribute('aria-expanded', String(expanded));
+    });
     playButton.addEventListener('click', () => audio.paused ? startMusic() : audio.pause());
     muteButton.addEventListener('click', () => {
       audio.muted = !audio.muted;
@@ -90,7 +95,7 @@
         return;
       }
       if (!activeSection || line === introLine) return;
-      // Source PDF line wraps are joined; new labelled facts start a new paragraph.
+      // Wrapped source lines are joined; new labelled facts start a new paragraph.
       if (/^[^:]{2,48}:\s/.test(line) || /^(Tanaman|Planet|Rumpun Mantra|Lokasi|Bahan|Jenis|Makhluk|Tahap|Cabang)\s/.test(line)) {
         flushParagraph();
         paragraphBuffer.push(line);
@@ -151,16 +156,23 @@
   }
 
   function showPageTurn() {
-    let overlay = document.getElementById('pageTurn');
-    if (!overlay) {
-      overlay = document.createElement('div');
-      overlay.id = 'pageTurn';
-      overlay.className = 'page-turn';
-      overlay.innerHTML = '<span>✦</span>';
-      document.body.appendChild(overlay);
-    }
-    overlay.classList.add('is-turning');
-    window.setTimeout(() => overlay.classList.remove('is-turning'), 520);
+    return new Promise(resolve => {
+      let overlay = document.getElementById('pageTurn');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'pageTurn';
+        overlay.className = 'page-turn';
+        overlay.innerHTML = '<div class="turn-book"><div class="turn-spine"></div><div class="turn-leaf turn-leaf-front"><span>THE SERPENT’S HANDBOOK</span><i>✦</i></div><div class="turn-leaf turn-leaf-back"></div></div>';
+        document.body.appendChild(overlay);
+      }
+      overlay.classList.remove('is-turning');
+      void overlay.offsetWidth;
+      overlay.classList.add('is-turning');
+      window.setTimeout(() => {
+        overlay.classList.remove('is-turning');
+        resolve();
+      }, 820);
+    });
   }
 
   async function navigateTo(url, push=true, force=false) {
@@ -175,8 +187,8 @@
       const nextMain = parsed.querySelector('main');
       const currentMain = document.querySelector('main');
       if (!nextMain || !currentMain) { window.location.href = target.href; return; }
-      showPageTurn();
-      await new Promise(resolve => window.setTimeout(resolve, 160));
+      const pageTurn = showPageTurn();
+      await new Promise(resolve => window.setTimeout(resolve, 390));
       currentMain.innerHTML = nextMain.innerHTML;
       const nextHeader = parsed.querySelector('header');
       const currentHeader = document.querySelector('header');
@@ -196,6 +208,7 @@
       window.scrollTo(0,0);
       studyPage = 1;
       renderStudy();
+      await pageTurn;
     } catch (error) {
       window.location.href = target.href;
     }
@@ -255,12 +268,11 @@
       return;
     }
     intro.classList.add('is-opening');
-    // Give the serpent time to awaken, the stone leaves to swing open,
-    // and the green light to fill the doorway before revealing the landing.
+    // The serpent loosens its coil, then the leather cover opens and curtains part.
     window.setTimeout(() => {
       intro.classList.add('is-hidden');
       window.setTimeout(() => intro.remove(), 700);
-    }, 4100);
+    }, 2350);
   }
   openBook?.addEventListener('click', () => revealLanding(false));
   skipIntro?.addEventListener('click', () => revealLanding(true));

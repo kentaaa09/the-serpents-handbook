@@ -38,3 +38,32 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Added a clear "Awaken the Serpent" interaction and an instant skip option.
 - Respects reduced-motion preferences.
 - Kept the existing landing page, study content, 630 questions, and persistent music architecture.
+
+
+## V4 — Book-first interaction
+- Restored the book-centered opening layout from the earlier edition.
+- Removed the stone gate concept.
+- The serpent now coils around the book, lifts its head, then releases as the leather cover opens.
+- The green velvet curtains part as the opening sequence completes.
+- Chapter navigation now uses a 3D turning paper leaf instead of a flat wipe.
+- The music player collapses to a small seal and expands on hover, keyboard focus, or tap.
+- All site crests and the browser favicon use the supplied Slytherin crest asset.
+- Removed visible references to PDF files and replaced outdated archive copy.
+
+
+## V4 implementation notes
+- Entrance returns to the original centered leather-book composition; the stone-gate concept is removed.
+- A single continuous serpent SVG is layered around the book. Its head rises and the coil visually releases as the cover swings open.
+- The curtain animation remains as a secondary stage reveal.
+- Internal page navigation waits for a 3D parchment leaf flip; music/audio element remains persistent.
+- Music UI is a small round sigil at rest; hover/focus expands it on desktop, tap expands it on touch screens.
+- Supplied Slytherin crest is used in every page header, book cover, landing emblem, and favicon.
+- Removed user-facing PDF references and outdated copy.
+- Validation completed: JavaScript syntax, unique HTML IDs, crest/favicon references, music control markup, and 630 Q&A data count.
+
+
+## V5 — Creator signature
+- Added a prominent creator attribution for Sebastian Goldwyn - Kenta on the landing page.
+- Added a handwritten/typewriter-style reveal animation, designed to feel like the creator's name is being inked onto the page.
+- Added a featured creator credit to the home page and ensured attribution appears across the public HTML pages.
+- Includes reduced-motion fallback for the signature animation.
