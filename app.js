@@ -308,7 +308,7 @@
       <div class="pagination-actions"><button type="button" data-page="prev" ${studyPage<=1?'disabled':''}>← Sebelumnya</button><span>${studyPage} / ${pages}</span><button type="button" data-page="next" ${studyPage>=pages?'disabled':''}>Berikutnya →</button></div>`;
   }
 
-  function showPageTurn(onMidpoint) {
+  function showPageTurn() {
     return new Promise(resolve => {
       let overlay = document.getElementById('pageTurn');
       if (!overlay) {
@@ -328,423 +328,89 @@
           </div>`;
         document.body.appendChild(overlay);
       }
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let swapped = false;
-      const swapAtMidpoint = () => {
-        if (swapped) return;
-        swapped = true;
-        try { onMidpoint?.(); } catch (error) { console.error('[Serpent Handbook] Page swap failed:', error); }
-      };
       overlay.classList.remove('is-turning');
       void overlay.offsetWidth;
       overlay.classList.add('is-turning');
-      if (reduced) {
-        swapAtMidpoint();
-        overlay.classList.remove('is-turning');
-        resolve();
-        return;
-      }
-      // Keep the old page visible until the turning leaf covers the spine.
-      window.setTimeout(swapAtMidpoint, 390);
       window.setTimeout(() => {
         overlay.classList.remove('is-turning');
         resolve();
-      }, 820);
+      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 760);
     });
-  }
-
-  // V28: convert every non-cover document into a real two-page magazine spread.
-  const MAGAZINE_ROUTES = [
-    ['WELCOME LETTER','welcome.html'],['HOUSE FILM & RULES','cinematic-rules.html'],
-    ['OOC & ROLEPLAY RULES','ooc-rules.html'],['THE HANDBOOK','home.html'],
-    ['THE HOUSE OF SLYTHERIN','slytherin.html'],['SUBJECTS & LESSONS','subjects.html'],
-    ['HERBOLOGY','herbology.html'],['TRANSFIGURATION','transfiguration.html'],
-    ['MAGICAL CREATURES','creatures.html'],['DEFENCE AGAINST THE DARK ARTS','defence.html'],
-    ['POTIONS','potions.html'],['HISTORY OF MAGIC','history.html'],
-    ['ASTRONOMY','astronomy.html'],['STUDENT GUIDE','student-guide.html'],
-    ['QUESTION BANK','question-bank.html'],['LIBRARY & ARCHIVES','library.html']
-  ];
-  let magazinePages = [];
-  let magazineSpread = 0;
-  let magazineTurning = false;
-
-  function magazinePageLabel(node, index) {
-    const heading = node.querySelector('h1,h2,h3');
-    return heading?.textContent?.trim() || `CHAPTER ${String(index + 1).padStart(2,'0')}`;
-  }
-
-  function makeMagazinePage(node, index) {
-    const page = document.createElement('article');
-    page.className = 'magazine-paper';
-    page.dataset.pageIndex = String(index);
-    const inner = document.createElement('div');
-    inner.className = 'magazine-paper-content';
-    inner.appendChild(node);
-    const folio = document.createElement('footer');
-    folio.className = 'magazine-folio';
-    folio.innerHTML = `<span>THE SERPENT'S HANDBOOK</span><span>${String(index + 1).padStart(2,'0')}</span>`;
-    page.append(inner, folio);
-    return page;
-  }
-
-  function buildMagazineContents(main) {
-    // Build actual single-leaf editorial pages. No legacy chapter separators are
-    // promoted into pages, and long card collections are paginated before render.
-    const pages = [];
-    const children = [...main.children].filter(node =>
-      !node.matches('.journey-modal,.journey-modal-sentinel,#journeyModal,#journeyModalSentinel,script,style,.paper-chapter-divider')
-    );
-    const makeSectionPage = (source, className='') => {
-      const page = document.createElement('section');
-      page.className = `magazine-editorial-page ${className}`.trim();
-      page.appendChild(source);
-      pages.push(page);
-      return page;
-    };
-
-    children.forEach(node => {
-      if (node.matches('.section.rules-section')) {
-        const wrap = node.querySelector('.wrap') || node;
-        const tools = wrap.querySelector('.rules-tools');
-        const groups = [...wrap.querySelectorAll('.rules-group')];
-        const serverNote = wrap.querySelector('.server-note');
-        const sectionHeading = wrap.querySelector('.section-head');
-
-        if (sectionHeading) {
-          const intro = document.createElement('section');
-          intro.className = 'magazine-editorial-page magazine-rules-intro';
-          intro.appendChild(sectionHeading);
-          pages.push(intro);
-        }
-        if (tools) {
-          const indexPage = document.createElement('section');
-          indexPage.className = 'magazine-editorial-page magazine-rules-index';
-          const heading = document.createElement('div');
-          heading.className = 'magazine-page-heading';
-          heading.innerHTML = '<span class="eyebrow">THE ROLEPLAY CODEX</span><h2>Find a Rule</h2><p>Search the handbook or turn the pages chapter by chapter.</p>';
-          indexPage.append(heading, tools);
-          pages.push(indexPage);
-        }
-
-        groups.forEach((group, groupIndex) => {
-          const cards = [...group.querySelectorAll('.rule-card')];
-          const head = group.querySelector('.rules-group-head');
-          const chunkSize = 2;
-          for (let offset = 0; offset < cards.length; offset += chunkSize) {
-            const page = document.createElement('section');
-            page.className = 'magazine-editorial-page magazine-rules-chapter';
-            const pageHead = head ? head.cloneNode(true) : document.createElement('header');
-            if (!head) pageHead.innerHTML = `<span class="eyebrow">CODEX · ${String(groupIndex+1).padStart(2,'0')}</span><h2>Rules</h2>`;
-            if (offset > 0) {
-              const title = pageHead.querySelector('h2');
-              if (title) title.textContent += ' · CONTINUED';
-            }
-            const grid = document.createElement('div');
-            grid.className = 'rules-grid';
-            cards.slice(offset, offset + chunkSize).forEach(card => grid.appendChild(card));
-            page.append(pageHead, grid);
-            pages.push(page);
-          }
-        });
-
-        if (serverNote) makeSectionPage(serverNote, 'magazine-rules-note');
-        return;
-      }
-
-      // A long grid becomes a sequence of editorial pages, with original nodes
-      // moved (not cloned) so links, video controls and app event handlers survive.
-      const grid = node.querySelector(':scope > .wrap > .cards, :scope > .wrap > .study-subject-grid, .cards, .study-subject-grid');
-      const cards = grid ? [...grid.children] : [];
-      if (grid && cards.length > 4) {
-        const parent = grid.parentElement;
-        const heading = parent?.querySelector(':scope > .section-head') || node.querySelector('.section-head');
-        const chunkSize = 4;
-        for (let offset = 0; offset < cards.length; offset += chunkSize) {
-          const page = document.createElement(node.tagName.toLowerCase());
-          page.className = `${node.className} magazine-editorial-page`.trim();
-          if (heading) page.appendChild(heading.cloneNode(true));
-          const pageWrap = document.createElement('div');
-          pageWrap.className = 'wrap';
-          const pageGrid = document.createElement('div');
-          pageGrid.className = grid.className;
-          cards.slice(offset, offset + chunkSize).forEach(card => pageGrid.appendChild(card));
-          pageWrap.appendChild(pageGrid);
-          page.appendChild(pageWrap);
-          pages.push(page);
-        }
-      } else {
-        makeSectionPage(node);
-      }
-    });
-    return pages;
-  }
-
-  function createMagazineNavigation() {
-    const header = document.querySelector('.site-header');
-    if (!header) return;
-    const nav = header.querySelector('#siteNav');
-    if (nav) {
-      nav.innerHTML = MAGAZINE_ROUTES.map(([label, href]) =>
-        `<a href="${href}">${label}</a>`).join('');
-      nav.classList.add('magazine-nav');
-      nav.classList.remove('open');
-    }
-    const menu = header.querySelector('#menuButton');
-    if (menu) {
-      menu.style.display = 'inline-flex';
-      menu.textContent = 'CONTENTS';
-      menu.setAttribute('aria-label','Open magazine contents');
-      menu.setAttribute('aria-expanded','false');
-    }
-  }
-
-  function magazinePagesPerSpread() {
-    return window.matchMedia('(max-width: 760px)').matches ? 1 : 2;
-  }
-
-  function renderMagazineSpread() {
-    const stage = document.querySelector('main.magazine-stage');
-    if (!stage) return;
-    const content = stage.querySelector('.magazine-spread-content');
-    if (!content) return;
-    content.replaceChildren();
-    const perSpread = magazinePagesPerSpread();
-    const leftIndex = magazineSpread * perSpread;
-    const rightIndex = perSpread === 1 ? leftIndex : leftIndex + 1;
-    if (perSpread === 2 && magazinePages[leftIndex]) {
-      const leftPage = magazinePages[leftIndex];
-      leftPage.classList.remove('magazine-leaf-right');
-      leftPage.classList.add('magazine-leaf-left');
-      content.appendChild(leftPage);
-    }
-    if (magazinePages[rightIndex]) {
-      const rightPage = magazinePages[rightIndex];
-      rightPage.classList.remove('magazine-leaf-left');
-      rightPage.classList.add('magazine-leaf-right');
-      content.appendChild(rightPage);
-    }
-    const totalSpreads = Math.max(1, Math.ceil(magazinePages.length / perSpread));
-    const counter = stage.querySelector('.magazine-counter');
-    if (counter) {
-      const first = Math.min(leftIndex + 1, magazinePages.length);
-      const last = Math.min(rightIndex + 1, magazinePages.length);
-      counter.textContent = `${String(first).padStart(2,'0')}–${String(last).padStart(2,'0')} / ${String(magazinePages.length).padStart(2,'0')}`;
-    }
-    const prev = stage.querySelector('[data-magazine-prev]');
-    const next = stage.querySelector('[data-magazine-next]');
-    if (prev) prev.disabled = magazineSpread <= 0;
-    if (next) next.disabled = magazineSpread >= totalSpreads - 1;
-    const range = stage.querySelector('[data-magazine-range]');
-    if (range) { range.max = String(totalSpreads); range.value = String(magazineSpread + 1); }
-  }
-
-  function finishMagazineTurn(direction) {
-    const max = Math.max(0, Math.ceil(magazinePages.length / magazinePagesPerSpread()) - 1);
-    magazineSpread = Math.max(0, Math.min(max, magazineSpread + direction));
-    renderMagazineSpread();
-  }
-
-  function turnMagazine(direction) {
-    if (magazineTurning) return;
-    const target = magazineSpread + direction;
-    if (target < 0 || target >= Math.ceil(magazinePages.length / magazinePagesPerSpread())) return;
-    const stage = document.querySelector('main.magazine-stage');
-    const spread = stage?.querySelector('.magazine-spread');
-    const content = stage?.querySelector('.magazine-spread-content');
-    if (!stage || !spread || !content) { finishMagazineTurn(direction); return; }
-    magazineTurning = true;
-    const leaf = document.createElement('div');
-    leaf.className = `magazine-turn-leaf ${direction > 0 ? 'turn-forward' : 'turn-backward'}`;
-    const printedPage = content.querySelector(magazinePagesPerSpread() === 1 || direction > 0 ? '.magazine-leaf-right' : '.magazine-leaf-left')?.cloneNode(true);
-    if (printedPage) {
-      printedPage.setAttribute('aria-hidden','true');
-      printedPage.classList.add('magazine-turn-print');
-      leaf.appendChild(printedPage);
-    }
-    spread.appendChild(leaf);
-    requestAnimationFrame(() => leaf.classList.add('is-turning'));
-    window.setTimeout(() => finishMagazineTurn(direction), 430);
-    window.setTimeout(() => { leaf.remove(); magazineTurning = false; }, 920);
-  }
-
-  let curlState = null;
-  function beginPageCurl(event) {
-    if (magazineTurning || event.button !== 0 || event.pointerType === 'touch') return;
-    if (event.target.closest('a,button,input,select,textarea,video,audio,[contenteditable="true"]')) return;
-    const spread = document.querySelector('.magazine-spread');
-    if (!spread) return;
-    const rect = spread.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    const half = rect.width / 2;
-    const edgeZone = Math.max(78, Math.min(150, half * .23));
-    const nearTop = y <= edgeZone;
-    const nearBottom = y >= rect.height - edgeZone;
-    let direction = 0;
-    if (x >= rect.width - edgeZone && (nearTop || nearBottom)) direction = 1;
-    else if (x <= edgeZone && (nearTop || nearBottom)) direction = -1;
-    if (!direction) return;
-    if ((direction < 0 && magazineSpread <= 0) || (direction > 0 && magazineSpread >= Math.ceil(magazinePages.length / magazinePagesPerSpread()) - 1)) return;
-    const curl = document.createElement('div');
-    curl.className = `magazine-live-curl ${direction > 0 ? 'curl-forward' : 'curl-backward'}`;
-    curl.innerHTML = '<div class="magazine-live-curl-front"></div><div class="magazine-live-curl-back"></div><div class="magazine-curl-shadow"></div>';
-    const printedPage = document.querySelector('.magazine-spread-content ' + (magazinePagesPerSpread() === 1 ? '.magazine-leaf-right' : (direction > 0 ? '.magazine-leaf-right' : '.magazine-leaf-left')))?.cloneNode(true);
-    if (printedPage) {
-      printedPage.setAttribute('aria-hidden','true');
-      printedPage.classList.add('magazine-curl-print');
-      curl.querySelector('.magazine-live-curl-front').appendChild(printedPage);
-    }
-    spread.appendChild(curl);
-    curlState = { pointerId:event.pointerId, direction, startX:event.clientX, startY:event.clientY, rect:{width:half,height:rect.height,left:rect.left,top:rect.top}, curl, moved:false };
-    event.target.setPointerCapture?.(event.pointerId);
-    event.preventDefault();
-    updatePageCurl(event);
-  }
-
-  function updatePageCurl(event) {
-    if (!curlState || event.pointerId !== curlState.pointerId) return;
-    const s = curlState;
-    const rect = s.rect;
-    const raw = s.direction > 0
-      ? (s.startX - event.clientX) / (rect.width * .92)
-      : (event.clientX - s.startX) / (rect.width * .92);
-    const progress = Math.max(0, Math.min(1, raw));
-    const vertical = (event.clientY - s.startY) / rect.height;
-    const tilt = Math.max(-18, Math.min(18, vertical * 22));
-    s.moved ||= Math.abs(event.clientX-s.startX)>7 || Math.abs(event.clientY-s.startY)>7;
-    s.curl.style.setProperty('--curl-progress', progress.toFixed(3));
-    s.curl.style.setProperty('--curl-angle', `${(s.direction > 0 ? -1 : 1) * progress * 145}deg`);
-    s.curl.style.setProperty('--curl-tilt', `${tilt}deg`);
-    s.curl.style.setProperty('--curl-shadow', `${Math.round(12+progress*38)}px`);
-    s.curl.style.setProperty('--curl-brightness', `${1-progress*.24}`);
-    s.curl.style.setProperty('--curl-light-x', `${Math.max(0,Math.min(100,(event.clientX-s.rect.left)/s.rect.width*100))}%`);
-    s.curl.style.setProperty('--curl-light-y', `${Math.max(0,Math.min(100,(event.clientY-s.rect.top)/s.rect.height*100))}%`);
-    s.curl.classList.toggle('is-dragging', true);
-  }
-
-  function endPageCurl(event) {
-    if (!curlState || (event.pointerId !== undefined && event.pointerId !== curlState.pointerId)) return;
-    const s = curlState;
-    const progress = Number(s.curl.style.getPropertyValue('--curl-progress') || 0);
-    s.curl.classList.remove('is-dragging');
-    if (s.moved && progress > .24) {
-      s.curl.classList.add('curl-complete');
-      magazineTurning = true;
-      window.setTimeout(() => finishMagazineTurn(s.direction), 230);
-      window.setTimeout(() => { s.curl.remove(); magazineTurning = false; }, 760);
-    } else {
-      s.curl.classList.add('curl-cancel');
-      window.setTimeout(() => s.curl.remove(), 360);
-    }
-    curlState = null;
-  }
-
-  function setMagazineZoom(next) {
-    const spread = document.querySelector('.magazine-spread');
-    if (!spread) return;
-    const value = Math.max(1, Math.min(2.4, next));
-    spread.style.setProperty('--magazine-zoom', String(value));
-    spread.classList.toggle('is-zoomed', value > 1.02);
-    const label = document.querySelector('.magazine-zoom-value');
-    if (label) label.textContent = `${Math.round(value*100)}%`;
-  }
-
-
-  window.addEventListener('resize', () => { if (document.querySelector('main.magazine-stage')) { magazineSpread = Math.min(magazineSpread, Math.max(0, Math.ceil(magazinePages.length / magazinePagesPerSpread()) - 1)); renderMagazineSpread(); } }, { passive: true });
-
-  function showMagazineRouteTurn(onMidpoint) {
-    return new Promise(resolve => {
-      const overlay = document.createElement('div');
-      overlay.className = 'magazine-route-overlay';
-      overlay.innerHTML = '<div class="magazine-route-sheet"><div class="magazine-route-sheet-front"></div><div class="magazine-route-sheet-back"></div></div>';
-      document.body.appendChild(overlay);
-      requestAnimationFrame(() => overlay.querySelector('.magazine-route-sheet')?.classList.add('is-turning'));
-      window.setTimeout(() => { try { onMidpoint(); } catch (e) { console.error(e); } }, 430);
-      window.setTimeout(() => { overlay.remove(); resolve(); }, 920);
-    });
-  }
-
-  function mountMagazine() {
-    const main = document.querySelector('main');
-    if (!main || document.body.classList.contains('slytherin-landing')) return;
-    document.getElementById('journeyModal')?.remove();
-    document.getElementById('journeyModalSentinel')?.remove();
-    main.classList.add('magazine-stage');
-    const existingShell = main.querySelector('.magazine-book');
-    if (existingShell) existingShell.remove();
-    const pageNodes = buildMagazineContents(main);
-    magazinePages = pageNodes.map((node, i) => makeMagazinePage(node, i));
-    main.replaceChildren();
-    const book = document.createElement('div');
-    book.className = 'magazine-book';
-    book.innerHTML = `
-      <div class="magazine-cover-edge" aria-hidden="true"></div>
-      <div class="magazine-spread">
-        <div class="magazine-page magazine-page-left" aria-label="Left page"></div>
-        <div class="magazine-gutter" aria-hidden="true"></div>
-        <div class="magazine-page magazine-page-right" aria-label="Right page"></div>
-        <div class="magazine-spread-content"></div>
-      </div>
-      <div class="magazine-toolbar" aria-label="Magazine tools">
-        <button type="button" data-magazine-prev aria-label="Previous page">‹</button>
-        <span class="magazine-counter"></span>
-        <button type="button" data-magazine-next aria-label="Next page">›</button>
-        <span class="magazine-tool-divider"></span>
-        <button type="button" data-zoom-out aria-label="Zoom out">−</button>
-        <span class="magazine-zoom-value">100%</span>
-        <button type="button" data-zoom-in aria-label="Zoom in">+</button>
-        <button type="button" data-zoom-fit aria-label="Fit page">FIT</button>
-        <button type="button" data-magazine-fullscreen aria-label="Fullscreen">⛶</button>
-      </div>
-      <p class="magazine-hint">DRAG A PAGE CORNER TO TURN · DOUBLE-CLICK TO ZOOM · ESC TO EXIT ZOOM</p>`;
-    main.appendChild(book);
-    magazineSpread = 0;
-    renderMagazineSpread();
-    createMagazineNavigation();
-    if (!main.dataset.magazineEvents) {
-      main.dataset.magazineEvents = 'true';
-      main.addEventListener('click', event => {
-        if (event.target.closest('[data-magazine-prev]')) { turnMagazine(-1); return; }
-        if (event.target.closest('[data-magazine-next]')) { turnMagazine(1); return; }
-        if (event.target.closest('[data-zoom-in]')) { setMagazineZoom(Number(getComputedStyle(document.querySelector('.magazine-spread')).getPropertyValue('--magazine-zoom') || 1)+.2); return; }
-        if (event.target.closest('[data-zoom-out]')) { setMagazineZoom(Number(getComputedStyle(document.querySelector('.magazine-spread')).getPropertyValue('--magazine-zoom') || 1)-.2); return; }
-        if (event.target.closest('[data-zoom-fit]')) { setMagazineZoom(1); return; }
-        if (event.target.closest('[data-magazine-fullscreen]')) {
-          if (!document.fullscreenElement) document.querySelector('.magazine-book')?.requestFullscreen?.();
-          else document.exitFullscreen?.();
-          return;
-        }
-      });
-      main.addEventListener('pointerdown', beginPageCurl);
-      main.addEventListener('pointermove', updatePageCurl);
-      main.addEventListener('pointerup', endPageCurl);
-      main.addEventListener('pointercancel', endPageCurl);
-      main.addEventListener('dblclick', event => {
-        if (event.target.closest('a,button,input,select,textarea,video,audio')) return;
-        const spread = document.querySelector('.magazine-spread');
-        const current = Number(getComputedStyle(spread).getPropertyValue('--magazine-zoom') || 1);
-        setMagazineZoom(current > 1.02 ? 1 : 1.7);
-      });
-      let sx=0, sy=0, suppressTurnTap=false;
-      main.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
-      main.addEventListener('touchend',e=>{
-        const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-        if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.2){
-          suppressTurnTap=true;turnMagazine(dx<0?1:-1);
-          window.setTimeout(()=>{suppressTurnTap=false;},420);
-        }
-      },{passive:true});
-      main.addEventListener('click',e=>{
-        if(suppressTurnTap){e.stopPropagation();suppressTurnTap=false;}
-      },true);
-    }
   }
 
   let journeyModalObserver = null;
+  let journeyModalOpened = false;
   function setupJourneyModal() {
     journeyModalObserver?.disconnect();
-    document.getElementById('journeyModal')?.remove();
-    document.getElementById('journeyModalSentinel')?.remove();
+    const modal = document.getElementById('journeyModal');
+    if (!modal) return;
+    const dialog = modal.querySelector('.journey-modal-card');
+    const sentinel = document.getElementById('journeyModalSentinel');
+    journeyModalOpened = !modal.hidden;
+
+    const open = () => {
+      if (journeyModalOpened || !modal.isConnected) return;
+      journeyModalOpened = true;
+      modal.hidden = false;
+      modal.removeAttribute('hidden');
+      document.body.classList.add('journey-modal-open');
+      requestAnimationFrame(() => dialog?.focus({ preventScroll: true }));
+      window.removeEventListener('scroll', checkEnd);
+      window.removeEventListener('resize', checkEnd);
+      journeyModalObserver?.disconnect();
+    };
+
+    const checkEnd = () => {
+      if (journeyModalOpened || !modal.isConnected) return;
+      const doc = document.documentElement;
+      const remaining = Math.max(0, doc.scrollHeight - (window.scrollY + window.innerHeight));
+      const sentinelVisible = sentinel?.isConnected &&
+        sentinel.getBoundingClientRect().top <= window.innerHeight + 32;
+      if (remaining <= 150 || sentinelVisible) open();
+    };
+
+    const close = () => {
+      modal.hidden = true;
+      modal.setAttribute('hidden', '');
+      document.body.classList.remove('journey-modal-open');
+    };
+
+    // Scroll position is the fallback source of truth; IntersectionObserver
+    // alone can miss a sentinel after SPA navigation or browser scroll restore.
+    window.addEventListener('scroll', checkEnd, { passive: true });
+    window.addEventListener('resize', checkEnd, { passive: true });
+    document.addEventListener('touchend', checkEnd, { passive: true });
+    if ('IntersectionObserver' in window && sentinel) {
+      journeyModalObserver = new IntersectionObserver(checkEnd, {
+        root: null, rootMargin: '0px 0px 32px 0px', threshold: 0
+      });
+      journeyModalObserver.observe(sentinel);
+    }
+
+    // Recheck after route insertion, font loading and media/layout dimensions.
+    [0, 100, 350, 800, 1400].forEach(delay => window.setTimeout(() => {
+      if (modal.isConnected) checkEnd();
+    }, delay));
+
+    if (!document.documentElement.dataset.journeyModalDelegated) {
+      document.documentElement.dataset.journeyModalDelegated = 'true';
+      document.addEventListener('click', event => {
+        const activeModal = document.getElementById('journeyModal');
+        if (activeModal && event.target.closest('[data-journey-close]')) {
+          activeModal.hidden = true;
+          activeModal.setAttribute('hidden', '');
+          document.body.classList.remove('journey-modal-open');
+        }
+      });
+      document.addEventListener('keydown', event => {
+        const activeModal = document.getElementById('journeyModal');
+        if (event.key === 'Escape' && activeModal && !activeModal.hidden) {
+          activeModal.hidden = true;
+          activeModal.setAttribute('hidden', '');
+          document.body.classList.remove('journey-modal-open');
+        }
+      });
+    }
   }
 
   let navigationInProgress = false;
@@ -760,43 +426,35 @@
         activeFilm.pause();
         resumeSoundtrack();
       }
+      const incomingPlayer = parsed.querySelector('#musicPlayer');
       const incomingChildren = [...parsed.body.children].filter(node =>
         !node.matches('#musicPlayer, #pageTurn, script, #readingCue')
       );
-
-      const swapReadingSurface = () => {
-        // Keep the current audio element alive while replacing the page beneath the turning leaf.
-        [...document.body.children].forEach(node => {
-          if (!node.matches('#musicPlayer, #pageTurn, .magazine-route-overlay')) node.remove();
-        });
-        document.body.className = parsed.body.className;
-        if (document.body.classList.contains('slytherin-landing')) introOpened = false;
-        incomingChildren.forEach(node => document.body.appendChild(document.importNode(node, true)));
-        const arrivingMain = document.querySelector('main');
-        if (animate && arrivingMain) arrivingMain.classList.add('book-page-entering');
-        const persistentPlayer = document.getElementById('musicPlayer');
-        if (persistentPlayer) document.body.appendChild(persistentPlayer);
-        document.title = parsed.title || document.title;
-        if (push) history.pushState({ serpentPage: target.href }, '', target.href);
-        studyPage = 1;
-        if (document.getElementById('welcomeLetter')) welcomeLetterTurning = false;
-        // Reinitialize observers only after the new page and its sentinel are in the DOM.
-        setupJourneyModal();
-        // Render dynamic lesson material while its original mount point is still
-        // in the document; only then paginate it into the magazine leaves.
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      };
-
-      if (animate) await showMagazineRouteTurn(swapReadingSurface);
-      else swapReadingSurface();
-
+      const turnPromise = animate ? showPageTurn() : Promise.resolve();
+      // Preserve the current audio element/player; replace only the reading surface.
+      [...document.body.children].forEach(node => {
+        if (!node.matches('#musicPlayer, #pageTurn')) node.remove();
+      });
+      document.body.className = parsed.body.className;
+      if (document.body.classList.contains('slytherin-landing')) introOpened = false;
+      incomingChildren.forEach(node => document.body.appendChild(document.importNode(node, true)));
+      const arrivingMain = document.querySelector('main');
+      if (animate && arrivingMain) arrivingMain.classList.add('book-page-entering');
+      const persistentPlayer = document.getElementById('musicPlayer');
+      if (persistentPlayer) document.body.appendChild(persistentPlayer);
+      document.title = parsed.title || document.title;
+      if (push) history.pushState({ serpentPage: target.href }, '', target.href);
+      studyPage = 1;
       if (document.getElementById('subjectStudy')) {
         await ensureStudyData(target.href);
         renderStudy();
       }
-      mountMagazine();
+      if (document.getElementById('welcomeLetter')) welcomeLetterTurning = false;
+      setupJourneyModal();
       animateCredits(document);
       installReadingCue();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await turnPromise;
     } catch (error) {
       console.error('[Serpent Handbook] Navigation failed:', error);
       // Native navigation is the safe fallback if fetch/parse fails.
@@ -806,89 +464,6 @@
     }
   }
   window.navigateSerpentTo = navigateTo;
-
-  // Route-level flipbook: each content document is treated as a separate leaf.
-  // Interactive controls and links keep their normal behavior; tapping the paper
-  // surface, swiping, or using arrow keys turns to the adjacent leaf.
-  const BOOK_LEAVES = [
-    'index.html', 'welcome.html', 'cinematic-rules.html', 'ooc-rules.html',
-    'home.html', 'slytherin.html', 'subjects.html', 'herbology.html',
-    'transfiguration.html', 'creatures.html', 'defence.html', 'potions.html',
-    'history.html', 'astronomy.html', 'student-guide.html',
-    'question-bank.html', 'library.html'
-  ];
-
-  function currentBookLeafIndex() {
-    const file = location.pathname.split('/').pop() || 'index.html';
-    const index = BOOK_LEAVES.indexOf(file);
-    return index < 0 ? BOOK_LEAVES.indexOf('home.html') : index;
-  }
-
-  function turnBookLeaf(direction) {
-    const next = currentBookLeafIndex() + direction;
-    if (next < 0 || next >= BOOK_LEAVES.length) return;
-    navigateTo(BOOK_LEAVES[next], true, true);
-  }
-
-  function installBookControls() {
-    document.getElementById('bookTurnControls')?.remove();
-    if (document.body.classList.contains('slytherin-landing')) return;
-    const index = currentBookLeafIndex();
-    const controls = document.createElement('nav');
-    controls.id = 'bookTurnControls';
-    controls.className = 'book-turn-controls';
-    controls.setAttribute('aria-label', 'Balik halaman buku');
-    controls.innerHTML = `
-      <button type="button" class="book-turn-btn book-turn-prev" aria-label="Halaman sebelumnya" ${index <= 0 ? 'disabled' : ''}>
-        <span aria-hidden="true">‹</span><small>SEBELUMNYA</small>
-      </button>
-      <span class="book-turn-count">${String(index + 1).padStart(2,'0')} / ${String(BOOK_LEAVES.length).padStart(2,'0')}</span>
-      <button type="button" class="book-turn-btn book-turn-next" aria-label="Halaman berikutnya" ${index >= BOOK_LEAVES.length - 1 ? 'disabled' : ''}>
-        <span aria-hidden="true">›</span><small>BERIKUTNYA</small>
-      </button>`;
-    document.body.appendChild(controls);
-    controls.querySelector('.book-turn-prev')?.addEventListener('click', () => turnBookLeaf(-1));
-    controls.querySelector('.book-turn-next')?.addEventListener('click', () => turnBookLeaf(1));
-  }
-
-  function installBookGestures() {
-    if (document.documentElement.dataset.bookGesturesInstalled) return;
-    document.documentElement.dataset.bookGesturesInstalled = 'true';
-    let startX = 0, startY = 0, startedOnPaper = false, suppressPaperClick = false;
-    const interactive = 'a,button,input,select,textarea,video,audio,[role="button"],[contenteditable="true"],[data-journey-close],#journeyModal,#welcomeLetter,#bookIntro,.music-player,.reading-rail,.book-turn-controls';
-    document.addEventListener('pointerdown', event => {
-      const main = event.target.closest('main');
-      startedOnPaper = !!main && !event.target.closest(interactive);
-      startX = event.clientX;
-      startY = event.clientY;
-    }, { passive: true });
-    document.addEventListener('pointerup', event => {
-      if (!startedOnPaper) return;
-      const dx = event.clientX - startX;
-      const dy = event.clientY - startY;
-      startedOnPaper = false;
-      if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-        suppressPaperClick = true;
-        turnBookLeaf(dx < 0 ? 1 : -1);
-        window.setTimeout(() => { suppressPaperClick = false; }, 350);
-      }
-    }, { passive: true });
-    document.addEventListener('click', event => {
-      if (suppressPaperClick) { suppressPaperClick = false; return; }
-      const main = event.target.closest('main');
-      if (!main || event.target.closest(interactive) || window.getSelection()?.toString()) return;
-      if (document.body.classList.contains('slytherin-landing')) return;
-      const bounds = main.getBoundingClientRect();
-      const midpoint = bounds.left + bounds.width / 2;
-      turnBookLeaf(event.clientX >= midpoint ? 1 : -1);
-    });
-    document.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
-      if (event.key === 'ArrowRight') { event.preventDefault(); turnBookLeaf(1); }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); turnBookLeaf(-1); }
-    });
-  }
 
   function getReadingSections() {
     return [...document.querySelectorAll('main > section, main .onboarding-next, main .study-integration, main .lesson-nav-bottom')]
@@ -1010,13 +585,31 @@
   });
 
 
-
-  document.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
-    if (event.key === 'Escape') setMagazineZoom(1);
-    if (event.key === 'ArrowRight') turnMagazine(1);
-    if (event.key === 'ArrowLeft') turnMagazine(-1);
+  document.addEventListener('click', event => {
+    const menuTrigger = event.target.closest('#menuButton');
+    if (menuTrigger) {
+      const nav = document.getElementById('siteNav');
+      if (nav) {
+        const open = nav.classList.toggle('open');
+        menuTrigger.setAttribute('aria-expanded', String(open));
+      }
+      return;
+    }
+    const pageButton = event.target.closest('[data-page]');
+    if (pageButton) {
+      if (pageButton.dataset.page === 'prev') studyPage--;
+      if (pageButton.dataset.page === 'next') studyPage++;
+      updateQuestionList();
+      return;
+    }
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
+    const href = link.getAttribute('href');
+    if (!href || !/\.html(?:[?#].*)?$/i.test(href)) return;
+    const target = new URL(href, location.href);
+    if (target.origin !== location.origin) return;
+    event.preventDefault();
+    navigateTo(target.href, true);
   });
 
   document.addEventListener('input', event => {
@@ -1024,25 +617,16 @@
     if (event.target.id === 'ruleSearch') {
       const q = event.target.value.toLocaleLowerCase('id');
       let shown = 0;
-      const ruleCards = magazinePages.flatMap(page => [...page.querySelectorAll('.rule-card')]);
-      ruleCards.forEach(card => {
+      document.querySelectorAll('.rule-card').forEach(card => {
         const visible = (card.dataset.rule || '').toLocaleLowerCase('id').includes(q);
         card.hidden = !visible;
         if (visible) shown++;
       });
-      magazinePages.forEach(page => page.querySelectorAll('.rules-group').forEach(group => {
+      document.querySelectorAll('.rules-group').forEach(group => {
         group.hidden = !group.querySelector('.rule-card:not([hidden])');
-      }));
-      magazinePages.forEach(page => page.querySelectorAll('#ruleCount').forEach(count => {
-        count.textContent = shown + ' aturan ditampilkan';
-      }));
-      if (q && shown) {
-        const firstMatch = magazinePages.findIndex(page => page.querySelector('.rule-card:not([hidden])'));
-        if (firstMatch >= 0 && firstMatch !== magazineSpread) {
-          magazineSpread = Math.floor(firstMatch / magazinePagesPerSpread());
-          renderMagazineSpread();
-        }
-      }
+      });
+      const count = document.getElementById('ruleCount');
+      if (count) count.textContent = shown + ' aturan ditampilkan';
     }
   });
   document.addEventListener('change', event => {
@@ -1074,5 +658,4 @@
 
   setupJourneyModal();
   renderStudy();
-  mountMagazine();
 })();
