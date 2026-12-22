@@ -18,3 +18,14 @@ Lalu buka `http://localhost:8000`.
 
 ## Deploy Vercel
 Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan build command atau framework.
+
+
+## Readability refinement (V2)
+- Removed duplicate placeholder introductions from all seven subject pages.
+- Increased navigation, body copy, question, answer, and button text sizes.
+- Improved muted-text contrast on dark backgrounds and parchment panels.
+- Reorganized lesson notes into collapsible chapter sections.
+- Simplified subject pages so the lesson notes and question bank are the main focus.
+- Added the Study Archive link consistently to subject navigation.
+- Improved mobile spacing, menu behavior, and the floating audio player.
+- Replaced outdated copy that implied lesson content was still pending.

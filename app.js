@@ -71,18 +71,48 @@
     const slug = root.dataset.subject;
     const subject = db.subjects && db.subjects[slug];
     if (!subject) return;
-    const notes = subject.notes.split(/\n+/).map(line => line.trim()).filter(Boolean);
-    const noteHTML = notes.map(line => {
-      const safe = escapeHTML(line);
-      if (/^[A-G]\.\s/.test(line)) return `<h4 class="study-note-heading">${safe}</h4>`;
-      if (/^(Tanaman|Planet|Rumpun Mantra|Lokasi|Bahan|Jenis|Makhluk|Tahap|Cabang)\s/.test(line)) return `<p class="study-note-tableline">${safe}</p>`;
-      return `<p>${safe}</p>`;
+    const rawLines = subject.notes.split(/\n+/).map(line => line.trim()).filter(Boolean);
+    const introLine = rawLines.find(line => !/^[A-G]\.\s/.test(line)) || '';
+    const sections = [];
+    let activeSection = null;
+    let paragraphBuffer = [];
+    const flushParagraph = () => {
+      if (!paragraphBuffer.length) return;
+      const text = paragraphBuffer.join(' ').replace(/\s+/g, ' ').trim();
+      if (text) activeSection?.paragraphs.push(text);
+      paragraphBuffer = [];
+    };
+    rawLines.forEach(line => {
+      if (/^[A-G]\.\s/.test(line)) {
+        flushParagraph();
+        activeSection = { title: line.replace(/^[A-G]\.\s*/, ''), paragraphs: [] };
+        sections.push(activeSection);
+        return;
+      }
+      if (!activeSection || line === introLine) return;
+      // Source PDF line wraps are joined; new labelled facts start a new paragraph.
+      if (/^[^:]{2,48}:\s/.test(line) || /^(Tanaman|Planet|Rumpun Mantra|Lokasi|Bahan|Jenis|Makhluk|Tahap|Cabang)\s/.test(line)) {
+        flushParagraph();
+        paragraphBuffer.push(line);
+      } else {
+        paragraphBuffer.push(line);
+      }
+    });
+    flushParagraph();
+    const sectionHTML = sections.filter(section => section.paragraphs.length).map((section, index) => {
+      const paragraphs = section.paragraphs.map(line => {
+        const safe = escapeHTML(line);
+        const labelled = safe.match(/^([^:]{2,48}:)(\s.*)$/);
+        return `<p>${labelled ? `<strong>${labelled[1]}</strong>${labelled[2]}` : safe}</p>`;
+      }).join('');
+      return `<details class="note-chapter"${index === 0 ? ' open' : ''}><summary><span class="note-chapter-index">${String(index + 1).padStart(2,'0')}</span><span>${escapeHTML(section.title)}</span><span class="note-chapter-toggle">＋</span></summary><div class="note-chapter-body">${paragraphs}</div></details>`;
     }).join('');
+    const noteHTML = `<p class="notes-intro">${escapeHTML(introLine)}</p>${sectionHTML}`;
     root.innerHTML = `
       <div class="study-title-row"><div><p class="eyebrow">FIELD NOTES · ${escapeHTML(subject.name.toUpperCase())}</p>
       <h2>Lesson <em>Notes.</em></h2><p class="study-lede">Baca rangkuman inti, lalu uji pemahamanmu melalui latihan di bab yang sama.</p></div>
       <div class="study-seal">✦ <span>90<br>QUESTIONS</span></div></div>
-      <details class="study-notes"><summary><span>✧</span> Buka catatan materi lengkap <small>Rangkuman kisi-kisi pelajaran</small></summary><div class="study-notes-content">${noteHTML}</div></details>
+      <section class="study-notes" aria-label="Catatan materi"><div class="study-notes-heading"><div><p class="eyebrow">THE LESSON COMPENDIUM</p><h3>Catatan <em>Materi.</em></h3><p>Materi disusun per bab supaya mudah dibaca dan dicari.</p></div><span class="notes-mark">✧</span></div><div class="study-notes-content">${noteHTML}</div></section>
       <div class="question-section-head"><div><p class="eyebrow">PRACTICE & RECALL</p><h3>Question <em>Book.</em></h3><p>90 pertanyaan dan kunci jawaban untuk mata pelajaran ini.</p></div><span class="question-total">90 Q&A</span></div>
       <div class="study-tools"><label class="study-search"><span>⌕</span><input id="studySearch" type="search" placeholder="Cari pertanyaan atau jawaban…" autocomplete="off"></label>
       <select id="studyRange" aria-label="Pilih rentang soal"><option value="all">Semua soal</option><option value="1">Soal 1–30</option><option value="2">Soal 31–60</option><option value="3">Soal 61–90</option></select></div>
