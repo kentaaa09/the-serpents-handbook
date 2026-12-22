@@ -67,3 +67,13 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Added a handwritten/typewriter-style reveal animation, designed to feel like the creator's name is being inked onto the page.
 - Added a featured creator credit to the home page and ensured attribution appears across the public HTML pages.
 - Includes reduced-motion fallback for the signature animation.
+
+
+## V7 — Cinematic opening feature
+- Added the user-provided Slytherin cinematic video to the first landing screen.
+- Video is embedded with native play/pause, seek, and volume controls; it does not autoplay.
+- Added the requested visual credit: JUGGERF4DE.
+- Optimized the supplied 1920×804, 27-second clip to a web-friendly 1280px / 30fps H.264 MP4 with AAC audio.
+- Added a poster image so the video frame is visible before playback.
+- Kept the Slytherin crest as a small seal beside the video rather than removing house branding.
+- Fixed the Sebastian Goldwyn - Kenta landing signature so it wraps responsively instead of clipping.

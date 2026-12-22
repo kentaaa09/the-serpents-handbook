@@ -162,7 +162,17 @@
         overlay = document.createElement('div');
         overlay.id = 'pageTurn';
         overlay.className = 'page-turn';
-        overlay.innerHTML = '<div class="turn-book"><div class="turn-spine"></div><div class="turn-leaf turn-leaf-front"><span>THE SERPENT’S HANDBOOK</span><i>✦</i></div><div class="turn-leaf turn-leaf-back"></div></div>';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.innerHTML = `
+          <div class="turn-book" aria-hidden="true">
+            <div class="turn-page turn-page-left"></div>
+            <div class="turn-page turn-page-right"></div>
+            <div class="turn-spine"></div>
+            <div class="turn-leaf turn-leaf-front"><span>THE SERPENT'S HANDBOOK</span><i>✦</i><small>SLYTHERIN HOUSE · VOL. I</small></div>
+            <div class="turn-leaf turn-leaf-back"></div>
+            <div class="turn-page-number turn-page-number-left">✧</div>
+            <div class="turn-page-number turn-page-number-right">✧</div>
+          </div>`;
         document.body.appendChild(overlay);
       }
       overlay.classList.remove('is-turning');
@@ -171,7 +181,7 @@
       window.setTimeout(() => {
         overlay.classList.remove('is-turning');
         resolve();
-      }, 820);
+      }, 1120);
     });
   }
 
@@ -188,7 +198,7 @@
       const currentMain = document.querySelector('main');
       if (!nextMain || !currentMain) { window.location.href = target.href; return; }
       const pageTurn = showPageTurn();
-      await new Promise(resolve => window.setTimeout(resolve, 390));
+      await new Promise(resolve => window.setTimeout(resolve, 545));
       currentMain.innerHTML = nextMain.innerHTML;
       const nextHeader = parsed.querySelector('header');
       const currentHeader = document.querySelector('header');
