@@ -338,30 +338,6 @@
     });
   }
 
-  function setupJourneyModal() {
-    const modal = document.getElementById('journeyModal');
-    if (!modal) return;
-    const dialog = modal.querySelector('.journey-modal-card');
-    const closeModal = () => {
-      modal.hidden = true;
-      document.body.classList.remove('journey-modal-open');
-    };
-    const openModal = () => {
-      modal.hidden = false;
-      document.body.classList.add('journey-modal-open');
-      requestAnimationFrame(() => dialog?.focus({ preventScroll: true }));
-    };
-    if (modal.dataset.bound === 'true') return;
-    modal.dataset.bound = 'true';
-    document.addEventListener('click', event => {
-      if (event.target.closest('[data-journey-open]')) openModal();
-      if (event.target.closest('[data-journey-close]')) closeModal();
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !modal.hidden) closeModal();
-    });
-  }
-
   let navigationInProgress = false;
   async function navigateTo(url, push = true, animate = true, force = false) {
     const target = new URL(url, window.location.href);
@@ -399,7 +375,6 @@
         renderStudy();
       }
       if (document.getElementById('welcomeLetter')) welcomeLetterTurning = false;
-      setupJourneyModal();
       animateCredits(document);
       installReadingCue();
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -605,6 +580,5 @@
     window.setTimeout(proceedToWelcome, 2350);
   }
 
-  setupJourneyModal();
   renderStudy();
 })();

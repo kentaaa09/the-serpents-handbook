@@ -279,3 +279,37 @@ Restored the V24 classic handbook baseline. No magazine/flipbook rebuild is incl
 - CSS parser: no parse errors.
 - All HTML pages checked for duplicate IDs and missing local asset references.
 - Browser-level click/video testing is still required after deployment; no live production interaction is claimed.
+
+
+## V34 — Separate House Film and Rules Pages
+
+### Main correction
+The V33 end-of-rules popup was removed completely. The previous screenshot showed the page darkened without a visible dialog, so this flow no longer relies on a modal, overlay, or click-triggered popup.
+
+### New navigation flow
+1. Welcome letter → House introduction / film page.
+2. Slytherin introduction → House film (same page, separate readable section).
+3. A large "NEXT CHAPTER — READ THE HOUSE RULES" link opens `ooc-rules.html` as a genuinely separate page.
+4. Rules page offers "BACK TO HOUSE FILM" and "ENTER THE HANDBOOK" actions.
+5. Header navigation exposes "House Film" and "House Rules" separately.
+
+### Technical changes
+- Removed the popup markup and its JavaScript setup function from the page flow.
+- Removed unused popup CSS.
+- Kept existing 34 community rules and the existing video asset/source.
+- Added clear chapter navigation panels styled to match the dark green / parchment / antique-gold design.
+- Existing site-wide music player and creator credit are retained.
+
+### Validation
+- JavaScript syntax checks pass.
+- CSS parses without errors.
+- HTML checked for duplicate IDs and missing local asset references.
+- Page flow and destination links verified in source.
+- Browser interaction and deployed hosting behavior still need a live test after deployment.
+
+
+## V35 — Visible next page after the video
+- Removed the misleading in-page `#rules-start` link that had no matching target.
+- The video chapter now ends with one clear, prominent `NEXT PAGE · CHAPTER III — OOC & ROLEPLAY RULES` button.
+- The button opens `ooc-rules.html` as a separate page.
+- The rules page retains its `BACK TO HOUSE FILM` navigation.
