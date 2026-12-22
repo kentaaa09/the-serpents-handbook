@@ -77,3 +77,20 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Added a poster image so the video frame is visible before playback.
 - Kept the Slytherin crest as a small seal beside the video rather than removing house branding.
 - Fixed the Sebastian Goldwyn - Kenta landing signature so it wraps responsively instead of clipping.
+
+
+## V8 — Crest consistency and cinematic scale
+- Replaced the small generic symbol in the lower landing introduction with the supplied full Slytherin crest.
+- Enlarged the opening video to a wider 16:9 cinematic presentation with responsive desktop/tablet/mobile sizing.
+- Updated the attribution to the explicit label “VIDEO BY JUGGERF4DE”.
+- Kept native video controls for play, pause, seek, and volume.
+- Preserved the supplied creator credit and all study content.
+- Validated JavaScript syntax and local media asset references. Browser screenshot testing was blocked by the execution environment.
+
+
+## V9 — Guided book journey
+- Opening sequence now proceeds: serpent-bound cover → cinematic Slytherin film → welcome letter for new students → OOC/RP rules → handbook home.
+- The cinematic film is now the first landing page after the cover; its “Continue” control opens the welcome letter using the page-turn navigation.
+- Welcome letter links directly to OOC/RP rules; the rules page ends with a clear entry into the handbook.
+- Creator credits animate word by word like ink being written, including after internal page navigation.
+- Content pages are constrained to a centered book-sheet width with dark outer gutters and fine side borders.

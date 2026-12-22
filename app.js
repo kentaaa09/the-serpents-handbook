@@ -9,6 +9,26 @@
   let studyPage = 1;
   const PAGE_SIZE = 10;
 
+  function animateCredits(scope = document) {
+    scope.querySelectorAll?.('.credit-signature, .creator-credit strong').forEach(node => {
+      if (node.dataset.wordAnimated === 'true') return;
+      const words = node.textContent.trim().split(/\s+/);
+      if (!words.length) return;
+      node.dataset.wordAnimated = 'true';
+      node.setAttribute('aria-label', words.join(' '));
+      node.textContent = '';
+      words.forEach((word, index) => {
+        const span = document.createElement('span');
+        span.className = 'credit-word';
+        span.textContent = word;
+        span.style.setProperty('--word-delay', `${index * 0.34}s`);
+        node.appendChild(span);
+        if (index < words.length - 1) node.appendChild(document.createTextNode(' '));
+      });
+    });
+  }
+  animateCredits();
+
   // The audio element is deliberately kept outside <main>. Internal page changes
   // use fetch + History API so this exact audio element is never destroyed.
   if (audio && player && playButton && muteButton && state) {
@@ -206,6 +226,7 @@
       const nextFooter = parsed.querySelector('footer');
       const currentFooter = document.querySelector('footer');
       if (nextFooter && currentFooter) currentFooter.replaceWith(nextFooter.cloneNode(true));
+      animateCredits(document);
       document.getElementById('houseIntro')?.remove();
       document.title = parsed.title || document.title;
       document.body.className = parsed.body.className;
@@ -286,6 +307,7 @@
   }
   openBook?.addEventListener('click', () => revealLanding(false));
   skipIntro?.addEventListener('click', () => revealLanding(true));
+  document.getElementById('continueToWelcome')?.addEventListener('click', () => navigateTo('welcome.html', true));
   document.getElementById('enterHandbook')?.addEventListener('click', () => navigateTo('home.html', true));
   document.getElementById('discoverHouse')?.addEventListener('click', () => document.getElementById('houseIntro')?.scrollIntoView({behavior:'smooth'}));
 

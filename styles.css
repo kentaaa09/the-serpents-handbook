@@ -716,3 +716,108 @@ body:not(.slytherin-landing) main:before{
  .handwritten-credit .credit-signature{font-size:clamp(20px,6vw,27px)}
  .credit-caption{font-size:8px;letter-spacing:1.4px;line-height:1.7}
 }
+
+
+/* ===== V8: correct repeated mini-mark + cinematic video proportions ===== */
+/* Use the supplied full Slytherin crest instead of the generic S shield/star mark. */
+.intro-symbol{display:flex;justify-content:center;align-items:center;height:76px;margin:0 auto 10px}
+.intro-symbol img{display:block;width:68px;height:76px;object-fit:contain;filter:drop-shadow(0 5px 12px #0009) drop-shadow(0 0 12px #4d8d682e)}
+/* Give the cinematic panel enough room to read as a feature, not a thumbnail. */
+.landing-layout{width:min(1360px,calc(100% - 80px));grid-template-columns:minmax(0,1fr) minmax(560px,1.12fr);gap:clamp(38px,5vw,82px)}
+.landing-copy{max-width:690px}
+.landing-film-wrap{width:100%;min-width:0;min-height:0;padding:34px 0 52px}
+.house-film{width:100%;max-width:820px}
+.film-frame{padding:11px}
+.house-film-video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#020806}
+.film-caption{padding:14px 5px 0;gap:16px;align-items:center}
+.film-caption-kicker{font-size:9px;letter-spacing:1.8px}
+.film-credit{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #b9a47766;background:#091a13;color:#b8c8bb;font:9px Cinzel,Georgia,serif;letter-spacing:1.5px}
+.film-credit strong{font-size:13px;letter-spacing:1.8px;color:#e5d3a5;margin:0}
+.film-house-seal{width:clamp(58px,6vw,82px);right:-18px;bottom:-32px}
+@media(max-width:1100px){
+ .landing-layout{width:min(900px,calc(100% - 48px));grid-template-columns:1fr;gap:18px}
+ .landing-copy{max-width:780px}
+ .landing-film-wrap{width:min(100%,820px);margin:0 auto;padding:20px 0 55px}
+ .house-film{max-width:820px}
+}
+@media(max-width:560px){
+ .landing-layout{width:calc(100% - 34px)}
+ .film-frame{padding:6px}
+ .film-caption{align-items:flex-start;flex-direction:column}
+ .film-credit{padding:7px 10px}
+ .intro-symbol{height:68px}
+ .intro-symbol img{width:58px;height:68px}
+ .film-house-seal{width:56px;right:4px;bottom:-31px}
+}
+
+
+/* ===== V9: guided reading sequence + book-sized paper canvas ===== */
+.cinematic-opening{
+  width:min(1080px,calc(100% - 64px));margin:0 auto;
+  min-height:calc(100vh - 150px);padding:clamp(36px,6vh,76px) 0 46px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;z-index:2;
+}
+.cinematic-opening>.landing-eyebrow{justify-content:center;margin-bottom:18px}
+.cinematic-opening h1{
+  margin:0 0 26px;color:#e6eee8;
+  font:500 clamp(28px,4.4vw,54px)/1.15 Cinzel,Georgia,serif;
+  letter-spacing:1.5px;text-align:center
+}
+.cinematic-opening h1 em{font-style:normal;color:#a8c5ad}
+.cinematic-film{width:100%;max-width:980px;margin:0 auto}
+.cinematic-film .film-frame{padding:clamp(7px,1vw,13px)}
+.cinematic-film .house-film-video{width:100%;aspect-ratio:16/9;object-fit:contain}
+.cinematic-film .film-caption{justify-content:space-between}
+.cinematic-continue{margin-top:30px;cursor:pointer;background:transparent;font-family:Cinzel,Georgia,serif}
+.cinematic-note{margin:16px 0 0;color:#81998a;font:9px Cinzel,Georgia,serif;letter-spacing:2px}
+.landing-main{padding-bottom:24px}
+.landing-bottom{justify-content:center;gap:24px}
+.onboarding-next{
+  max-width:820px;margin:54px auto 20px;padding:42px clamp(20px,5vw,58px);
+  text-align:center;position:relative;
+  border:1px solid #a9905a66;
+  background:linear-gradient(135deg,#10251b,#091710 55%,#10251b);
+  box-shadow:0 18px 50px #0005,inset 0 0 35px #b99b4b0b;
+}
+.onboarding-next:before,.onboarding-next:after{
+  content:"✦";position:absolute;top:50%;transform:translateY(-50%);
+  color:#b9a477;font-size:13px
+}
+.onboarding-next:before{left:14px}.onboarding-next:after{right:14px}
+.onboarding-next h2{margin:10px 0 12px;color:#e8eee8;font:500 clamp(25px,3vw,38px)/1.2 Cinzel,Georgia,serif}
+.onboarding-next>p:not(.eyebrow){max-width:600px;margin:0 auto 22px;color:#b4c4b8;font:18px/1.65 "Crimson Text",Georgia,serif}
+.onboarding-next .intro-continue{display:inline-flex;justify-content:center;align-items:center;gap:22px}
+
+/* Word-by-word ink inscription for every creator credit. */
+.credit-word{
+  display:inline-block;opacity:0;transform:translateY(5px);
+  animation:creditWordInk .48s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay:var(--word-delay,0s);
+}
+@keyframes creditWordInk{
+  0%{opacity:0;filter:blur(2px);transform:translateY(5px)}
+  65%{opacity:1;filter:blur(0);transform:translateY(-1px)}
+  100%{opacity:1;filter:blur(0);transform:translateY(0)}
+}
+
+/* Keep content on a book-sized sheet; the dark outer gutter reads as the desk. */
+body:not(.slytherin-landing){background:#020705}
+body:not(.slytherin-landing) main{
+  box-sizing:border-box;width:min(1180px,calc(100% - 72px));
+  min-height:calc(100vh - 112px);margin:0 auto;
+  padding-left:clamp(18px,3vw,42px);padding-right:clamp(18px,3vw,42px);
+  border-left:1px solid #b39a6255;border-right:1px solid #b39a6255;
+  background:linear-gradient(90deg,#0b1c14 0%,#0d2118 4%,#0d2118 96%,#0b1c14 100%);
+  box-shadow:0 0 0 1px #000,inset 12px 0 22px #0002,inset -12px 0 22px #0002;
+}
+body:not(.slytherin-landing) .site-footer{width:min(1180px,calc(100% - 72px));margin:0 auto;box-sizing:border-box;border-left:1px solid #b39a6240;border-right:1px solid #b39a6240}
+@media(max-width:760px){
+ .cinematic-opening{width:calc(100% - 32px);min-height:auto;padding:42px 0 35px}
+ .cinematic-opening h1{font-size:clamp(25px,7vw,38px)}
+ .cinematic-film .film-caption{align-items:flex-start;flex-direction:column}
+ .onboarding-next{margin:34px 14px 18px;padding:32px 20px}
+ body:not(.slytherin-landing) main{width:calc(100% - 22px);padding-left:14px;padding-right:14px}
+ body:not(.slytherin-landing) .site-footer{width:calc(100% - 22px)}
+}
+@media(prefers-reduced-motion:reduce){.credit-word{opacity:1;transform:none;animation:none}}
