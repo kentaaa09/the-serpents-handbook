@@ -381,3 +381,76 @@ The live Vercel deployment was inspected for page structure and routes. The web 
 
 ### Scope note
 - Major top-level sections are full-width magazine spreads. Very long content within one section may still scroll inside that spread; automatic editorial pagination of every long note/question list is a separate content pagination pass.
+
+
+## V30 — Blank Spread / Editorial Pagination Fix
+
+### Root cause of the V29 screenshot
+- `buildMagazineContents()` treated every direct child of `<main>` as a separate magazine page.
+- On `cinematic-rules.html`, the second direct child was only a decorative `paper-chapter-divider` containing the words "TURN THE PAGE".
+- This created a mostly empty spread counted as page 02, exactly matching the uploaded screenshot. The actual rules content was grouped into one oversized page afterward.
+- The page counter was therefore technically working, but the content-to-page mapping was wrong.
+
+### Fixes
+- Decorative chapter dividers are no longer promoted to standalone pages.
+- The rules introduction and search tools now receive meaningful pages.
+- Each of the eight semantic rules groups becomes its own page.
+- The server information note gets its own final page.
+- Search now scans rule cards across all magazine page objects, including detached pages, and navigates to the first matching page.
+- Rules cards and search tools use parchment-compatible colors and spacing.
+- Existing cinematic video, search field, and rule data are preserved by moving original DOM nodes rather than cloning interactive content.
+
+### Expected cinematic-rules reading order
+1. House film / JUGGERF4DE credit
+2. OOC & Roleplay Rules introduction
+3. Rule search index
+4. Etika Komunitas
+5. Roleplay
+6. Roleplay Terlarang
+7. Kehidupan Sekolah
+8. Konsekuensi
+9. Pertarungan
+10. Bermain Jujur
+11. Penegakan Aturan
+12. About the Server
+
+### Validation
+- `node --check app.js`: passed.
+- `node --check study-data.js`: passed.
+- CSS parser: no parse errors.
+- All 17 HTML pages: no duplicate IDs and no missing local references.
+- Browser-level testing is still required after deployment; this runtime cannot verify the deployed site's pointer and video interactions.
+
+## V31 — Rebuilt Magazine Pagination (True Left/Right Leaves)
+
+### Design correction
+V30 still placed a single full-width content container over the two decorative paper halves. That preserved the old website's wide layout and caused content to cross the center fold or clip at the outer edge. V31 changes the underlying page model rather than styling the old one further.
+
+### New magazine architecture
+- Every content unit is now a physical leaf, not a full-spread website section.
+- Desktop renders two independent paper leaves side-by-side, each with its own parchment surface, scroll boundary, and folio number.
+- Mobile renders one leaf at a time and advances one page per turn.
+- The spread counter reports the actual leaf range (for example, 03–04 / 18).
+- Page-turn and drag-curl interactions operate on the visible leaf at the outside corner.
+- The cover remains the original Slytherin serpent book opening; after opening, all routes mount inside the same magazine reader.
+- Contents navigation and internal HTML routes continue through the animated sheet transition rather than a conventional page reload when SPA navigation is available.
+
+### Content rebuilt for editorial pages
+- Legacy decorative `TURN THE PAGE` separators are discarded, not rendered as content.
+- The OOC / roleplay rule chapter is split into individual editorial leaves with two readable rule cards per page, including the original search index and server note.
+- Subject and archive card grids with more than four items are divided into smaller page-sized groups.
+- Lesson data is rendered into its mount point before the magazine pagination step, preventing the study archive from being detached before its dynamic content is created.
+- Original DOM nodes are moved instead of cloned for interactive content such as video, links, and rule cards.
+- Every route (welcome, film/rules, handbook, subjects, individual lessons, guide, question bank, and library) uses the same reader shell.
+
+### Responsive behavior
+- Desktop: two visible pages per spread.
+- Narrow screens: one visible page per spread; no skipping every other page.
+- Zoom and fullscreen controls remain available.
+
+### Validation
+- `node --check app.js`: passed.
+- `node --check study-data.js`: passed.
+- CSS parser: no syntax errors.
+- All 17 HTML files checked for duplicate IDs and broken local asset references.
+- Browser automation is not installed in this runtime, so actual deployed mouse-curl, audio, and video behavior must still be checked after publishing.

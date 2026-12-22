@@ -379,9 +379,7 @@
     page.dataset.pageIndex = String(index);
     const inner = document.createElement('div');
     inner.className = 'magazine-paper-content';
-    const source = node.matches?.('.paper-chapter-divider') ? node.cloneNode(true) : node;
-    if (source !== node) source.classList.add('magazine-divider-page');
-    inner.appendChild(source);
+    inner.appendChild(node);
     const folio = document.createElement('footer');
     folio.className = 'magazine-folio';
     folio.innerHTML = `<span>THE SERPENT'S HANDBOOK</span><span>${String(index + 1).padStart(2,'0')}</span>`;
@@ -390,12 +388,95 @@
   }
 
   function buildMagazineContents(main) {
-    // Each major content section becomes an individual paper leaf. Keeping the
-    // original section node intact preserves forms, question-bank controls,
-    // media, anchors and all existing event delegation.
-    return [...main.children].filter(node =>
-      !node.matches('.journey-modal,.journey-modal-sentinel,#journeyModal,#journeyModalSentinel,script,style')
+    // Build actual single-leaf editorial pages. No legacy chapter separators are
+    // promoted into pages, and long card collections are paginated before render.
+    const pages = [];
+    const children = [...main.children].filter(node =>
+      !node.matches('.journey-modal,.journey-modal-sentinel,#journeyModal,#journeyModalSentinel,script,style,.paper-chapter-divider')
     );
+    const makeSectionPage = (source, className='') => {
+      const page = document.createElement('section');
+      page.className = `magazine-editorial-page ${className}`.trim();
+      page.appendChild(source);
+      pages.push(page);
+      return page;
+    };
+
+    children.forEach(node => {
+      if (node.matches('.section.rules-section')) {
+        const wrap = node.querySelector('.wrap') || node;
+        const tools = wrap.querySelector('.rules-tools');
+        const groups = [...wrap.querySelectorAll('.rules-group')];
+        const serverNote = wrap.querySelector('.server-note');
+        const sectionHeading = wrap.querySelector('.section-head');
+
+        if (sectionHeading) {
+          const intro = document.createElement('section');
+          intro.className = 'magazine-editorial-page magazine-rules-intro';
+          intro.appendChild(sectionHeading);
+          pages.push(intro);
+        }
+        if (tools) {
+          const indexPage = document.createElement('section');
+          indexPage.className = 'magazine-editorial-page magazine-rules-index';
+          const heading = document.createElement('div');
+          heading.className = 'magazine-page-heading';
+          heading.innerHTML = '<span class="eyebrow">THE ROLEPLAY CODEX</span><h2>Find a Rule</h2><p>Search the handbook or turn the pages chapter by chapter.</p>';
+          indexPage.append(heading, tools);
+          pages.push(indexPage);
+        }
+
+        groups.forEach((group, groupIndex) => {
+          const cards = [...group.querySelectorAll('.rule-card')];
+          const head = group.querySelector('.rules-group-head');
+          const chunkSize = 2;
+          for (let offset = 0; offset < cards.length; offset += chunkSize) {
+            const page = document.createElement('section');
+            page.className = 'magazine-editorial-page magazine-rules-chapter';
+            const pageHead = head ? head.cloneNode(true) : document.createElement('header');
+            if (!head) pageHead.innerHTML = `<span class="eyebrow">CODEX · ${String(groupIndex+1).padStart(2,'0')}</span><h2>Rules</h2>`;
+            if (offset > 0) {
+              const title = pageHead.querySelector('h2');
+              if (title) title.textContent += ' · CONTINUED';
+            }
+            const grid = document.createElement('div');
+            grid.className = 'rules-grid';
+            cards.slice(offset, offset + chunkSize).forEach(card => grid.appendChild(card));
+            page.append(pageHead, grid);
+            pages.push(page);
+          }
+        });
+
+        if (serverNote) makeSectionPage(serverNote, 'magazine-rules-note');
+        return;
+      }
+
+      // A long grid becomes a sequence of editorial pages, with original nodes
+      // moved (not cloned) so links, video controls and app event handlers survive.
+      const grid = node.querySelector(':scope > .wrap > .cards, :scope > .wrap > .study-subject-grid, .cards, .study-subject-grid');
+      const cards = grid ? [...grid.children] : [];
+      if (grid && cards.length > 4) {
+        const parent = grid.parentElement;
+        const heading = parent?.querySelector(':scope > .section-head') || node.querySelector('.section-head');
+        const chunkSize = 4;
+        for (let offset = 0; offset < cards.length; offset += chunkSize) {
+          const page = document.createElement(node.tagName.toLowerCase());
+          page.className = `${node.className} magazine-editorial-page`.trim();
+          if (heading) page.appendChild(heading.cloneNode(true));
+          const pageWrap = document.createElement('div');
+          pageWrap.className = 'wrap';
+          const pageGrid = document.createElement('div');
+          pageGrid.className = grid.className;
+          cards.slice(offset, offset + chunkSize).forEach(card => pageGrid.appendChild(card));
+          pageWrap.appendChild(pageGrid);
+          page.appendChild(pageWrap);
+          pages.push(page);
+        }
+      } else {
+        makeSectionPage(node);
+      }
+    });
+    return pages;
   }
 
   function createMagazineNavigation() {
@@ -417,30 +498,48 @@
     }
   }
 
+  function magazinePagesPerSpread() {
+    return window.matchMedia('(max-width: 760px)').matches ? 1 : 2;
+  }
+
   function renderMagazineSpread() {
     const stage = document.querySelector('main.magazine-stage');
     if (!stage) return;
-    const left = stage.querySelector('.magazine-page-left');
-    const right = stage.querySelector('.magazine-page-right');
     const content = stage.querySelector('.magazine-spread-content');
-    if (!left || !right || !content) return;
-    left.classList.remove('is-blank');
-    right.classList.remove('is-blank');
+    if (!content) return;
     content.replaceChildren();
-    if (magazinePages[magazineSpread]) content.appendChild(magazinePages[magazineSpread]);
+    const perSpread = magazinePagesPerSpread();
+    const leftIndex = magazineSpread * perSpread;
+    const rightIndex = perSpread === 1 ? leftIndex : leftIndex + 1;
+    if (perSpread === 2 && magazinePages[leftIndex]) {
+      const leftPage = magazinePages[leftIndex];
+      leftPage.classList.remove('magazine-leaf-right');
+      leftPage.classList.add('magazine-leaf-left');
+      content.appendChild(leftPage);
+    }
+    if (magazinePages[rightIndex]) {
+      const rightPage = magazinePages[rightIndex];
+      rightPage.classList.remove('magazine-leaf-left');
+      rightPage.classList.add('magazine-leaf-right');
+      content.appendChild(rightPage);
+    }
+    const totalSpreads = Math.max(1, Math.ceil(magazinePages.length / perSpread));
     const counter = stage.querySelector('.magazine-counter');
-    if (counter) counter.textContent =
-      `${String(Math.min(magazineSpread + 1, magazinePages.length)).padStart(2,'0')} / ${String(magazinePages.length).padStart(2,'0')}`;
+    if (counter) {
+      const first = Math.min(leftIndex + 1, magazinePages.length);
+      const last = Math.min(rightIndex + 1, magazinePages.length);
+      counter.textContent = `${String(first).padStart(2,'0')}–${String(last).padStart(2,'0')} / ${String(magazinePages.length).padStart(2,'0')}`;
+    }
     const prev = stage.querySelector('[data-magazine-prev]');
     const next = stage.querySelector('[data-magazine-next]');
     if (prev) prev.disabled = magazineSpread <= 0;
-    if (next) next.disabled = magazineSpread >= magazinePages.length - 1;
+    if (next) next.disabled = magazineSpread >= totalSpreads - 1;
     const range = stage.querySelector('[data-magazine-range]');
-    if (range) { range.max = String(Math.max(1, magazinePages.length)); range.value = String(magazineSpread + 1); }
+    if (range) { range.max = String(totalSpreads); range.value = String(magazineSpread + 1); }
   }
 
   function finishMagazineTurn(direction) {
-    const max = Math.max(0, magazinePages.length - 1);
+    const max = Math.max(0, Math.ceil(magazinePages.length / magazinePagesPerSpread()) - 1);
     magazineSpread = Math.max(0, Math.min(max, magazineSpread + direction));
     renderMagazineSpread();
   }
@@ -448,7 +547,7 @@
   function turnMagazine(direction) {
     if (magazineTurning) return;
     const target = magazineSpread + direction;
-    if (target < 0 || target >= magazinePages.length) return;
+    if (target < 0 || target >= Math.ceil(magazinePages.length / magazinePagesPerSpread())) return;
     const stage = document.querySelector('main.magazine-stage');
     const spread = stage?.querySelector('.magazine-spread');
     const content = stage?.querySelector('.magazine-spread-content');
@@ -456,7 +555,7 @@
     magazineTurning = true;
     const leaf = document.createElement('div');
     leaf.className = `magazine-turn-leaf ${direction > 0 ? 'turn-forward' : 'turn-backward'}`;
-    const printedPage = content.querySelector('.magazine-paper')?.cloneNode(true);
+    const printedPage = content.querySelector(magazinePagesPerSpread() === 1 || direction > 0 ? '.magazine-leaf-right' : '.magazine-leaf-left')?.cloneNode(true);
     if (printedPage) {
       printedPage.setAttribute('aria-hidden','true');
       printedPage.classList.add('magazine-turn-print');
@@ -485,11 +584,11 @@
     if (x >= rect.width - edgeZone && (nearTop || nearBottom)) direction = 1;
     else if (x <= edgeZone && (nearTop || nearBottom)) direction = -1;
     if (!direction) return;
-    if ((direction < 0 && magazineSpread <= 0) || (direction > 0 && magazineSpread >= magazinePages.length - 1)) return;
+    if ((direction < 0 && magazineSpread <= 0) || (direction > 0 && magazineSpread >= Math.ceil(magazinePages.length / magazinePagesPerSpread()) - 1)) return;
     const curl = document.createElement('div');
     curl.className = `magazine-live-curl ${direction > 0 ? 'curl-forward' : 'curl-backward'}`;
     curl.innerHTML = '<div class="magazine-live-curl-front"></div><div class="magazine-live-curl-back"></div><div class="magazine-curl-shadow"></div>';
-    const printedPage = document.querySelector('.magazine-spread-content .magazine-paper')?.cloneNode(true);
+    const printedPage = document.querySelector('.magazine-spread-content ' + (magazinePagesPerSpread() === 1 ? '.magazine-leaf-right' : (direction > 0 ? '.magazine-leaf-right' : '.magazine-leaf-left')))?.cloneNode(true);
     if (printedPage) {
       printedPage.setAttribute('aria-hidden','true');
       printedPage.classList.add('magazine-curl-print');
@@ -551,7 +650,7 @@
   }
 
 
-  window.addEventListener('resize', () => { if (document.querySelector('main.magazine-stage')) renderMagazineSpread(); }, { passive: true });
+  window.addEventListener('resize', () => { if (document.querySelector('main.magazine-stage')) { magazineSpread = Math.min(magazineSpread, Math.max(0, Math.ceil(magazinePages.length / magazinePagesPerSpread()) - 1)); renderMagazineSpread(); } }, { passive: true });
 
   function showMagazineRouteTurn(onMidpoint) {
     return new Promise(resolve => {
@@ -683,9 +782,8 @@
         if (document.getElementById('welcomeLetter')) welcomeLetterTurning = false;
         // Reinitialize observers only after the new page and its sentinel are in the DOM.
         setupJourneyModal();
-        mountMagazine();
-        animateCredits(document);
-        installReadingCue();
+        // Render dynamic lesson material while its original mount point is still
+        // in the document; only then paginate it into the magazine leaves.
         window.scrollTo({ top: 0, behavior: 'instant' });
       };
 
@@ -696,6 +794,9 @@
         await ensureStudyData(target.href);
         renderStudy();
       }
+      mountMagazine();
+      animateCredits(document);
+      installReadingCue();
     } catch (error) {
       console.error('[Serpent Handbook] Navigation failed:', error);
       // Native navigation is the safe fallback if fetch/parse fails.
@@ -923,16 +1024,25 @@
     if (event.target.id === 'ruleSearch') {
       const q = event.target.value.toLocaleLowerCase('id');
       let shown = 0;
-      document.querySelectorAll('.rule-card').forEach(card => {
+      const ruleCards = magazinePages.flatMap(page => [...page.querySelectorAll('.rule-card')]);
+      ruleCards.forEach(card => {
         const visible = (card.dataset.rule || '').toLocaleLowerCase('id').includes(q);
         card.hidden = !visible;
         if (visible) shown++;
       });
-      document.querySelectorAll('.rules-group').forEach(group => {
+      magazinePages.forEach(page => page.querySelectorAll('.rules-group').forEach(group => {
         group.hidden = !group.querySelector('.rule-card:not([hidden])');
-      });
-      const count = document.getElementById('ruleCount');
-      if (count) count.textContent = shown + ' aturan ditampilkan';
+      }));
+      magazinePages.forEach(page => page.querySelectorAll('#ruleCount').forEach(count => {
+        count.textContent = shown + ' aturan ditampilkan';
+      }));
+      if (q && shown) {
+        const firstMatch = magazinePages.findIndex(page => page.querySelector('.rule-card:not([hidden])'));
+        if (firstMatch >= 0 && firstMatch !== magazineSpread) {
+          magazineSpread = Math.floor(firstMatch / magazinePagesPerSpread());
+          renderMagazineSpread();
+        }
+      }
     }
   });
   document.addEventListener('change', event => {
@@ -963,6 +1073,6 @@
   }
 
   setupJourneyModal();
-  mountMagazine();
   renderStudy();
+  mountMagazine();
 })();

@@ -1880,3 +1880,109 @@ body:not(.slytherin-landing) .magazine-book{
 .magazine-book:fullscreen .magazine-hint{bottom:2px}
 .magazine-book:fullscreen .magazine-toolbar{margin-top:8px}
 .magazine-book:fullscreen .magazine-cover-edge{inset:0 0 50px}
+
+
+/* V30 — semantic editorial pagination: no separator-only blank spreads */
+.magazine-rules-index .rules-tools{
+  display:grid;grid-template-columns:1fr minmax(240px,2fr) auto;
+  gap:16px;align-items:center;margin:0;padding:22px 24px;
+  background:#e5dcc6;border:1px solid #b9a77d;
+  box-shadow:inset 0 0 24px rgba(113,89,48,.08);
+}
+.magazine-rules-index .rules-tools label{color:#79643f}
+.magazine-rules-index .rules-tools input{
+  background:#fbf7ed;color:#24372c;border:1px solid #b7a985;
+}
+.magazine-rules-index .rules-tools input::placeholder{color:#8a8a78}
+.magazine-rules-index .rules-tools span{color:#687365}
+.magazine-rules-index .wrap:before{
+  content:"THE ROLEPLAY CODEX";
+  display:block;margin:0 0 22px;
+  color:#8b754b;font:10px Cinzel,Georgia,serif;letter-spacing:2.4px;
+}
+.magazine-rules-chapter .wrap,
+.magazine-rules-note .wrap{width:100%;max-width:none}
+.magazine-rules-chapter .rules-group{margin:0}
+.magazine-rules-chapter .rules-group-head{
+  align-items:center;margin:0 0 26px;padding:0 0 16px;
+  border-bottom:1px solid rgba(121,98,57,.4)
+}
+.magazine-rules-chapter .rules-group-head h2{color:#1c3829!important;font-size:clamp(27px,3vw,42px)}
+.magazine-rules-chapter .rules-group-head .eyebrow{color:#8b754b!important}
+.magazine-rules-chapter .rules-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.magazine-rules-chapter .rule-card{
+  grid-template-columns:38px minmax(0,1fr);gap:12px;
+  padding:20px 19px;background:linear-gradient(145deg,#e8e0cd,#f4eedf);
+  border:1px solid #c9bd9f;box-shadow:0 5px 14px rgba(66,51,27,.07)
+}
+.magazine-rules-chapter .rule-number{color:#92784a}
+.magazine-rules-chapter .rule-body h3{color:#243a2d}
+.magazine-rules-chapter .rule-body p{color:#4d5a4e;font-size:16px;line-height:1.52}
+.magazine-rules-chapter .rule-sanction{color:#85564b;border-color:#a96e5e66}
+.magazine-rules-note .server-note{
+  max-width:900px;margin:0 auto;padding:clamp(24px,4vw,48px);
+  background:#e8e0cd;border:1px solid #c9bd9f;color:#2d3c31
+}
+.magazine-rules-note .server-note h2,
+.magazine-rules-note .server-note p{color:#34483a}
+.magazine-paper-content .rules-section{background:transparent!important}
+.magazine-paper-content .rules-group[hidden]{display:none!important}
+@media(max-width:800px){
+  .magazine-rules-index .rules-tools{grid-template-columns:1fr}
+  .magazine-rules-chapter .rules-grid{grid-template-columns:1fr}
+}
+
+/* V31 — true magazine: one editorial leaf on each side of the spread */
+.magazine-spread-content{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:0;inset:0!important;overflow:hidden!important;pointer-events:none;
+}
+.magazine-spread-content>.magazine-paper{
+  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;pointer-events:auto!important;
+  border-radius:0!important;border:1px solid rgba(119,96,55,.5)!important;
+  box-shadow:inset 0 0 28px rgba(92,69,35,.1)!important;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.48),transparent 72%),
+    repeating-linear-gradient(0deg,rgba(91,73,43,.018) 0 1px,transparent 1px 4px),
+    #f0ead8!important;
+}
+.magazine-spread-content>.magazine-leaf-left{border-right:0!important;box-shadow:inset -18px 0 26px rgba(52,42,24,.12)!important}
+.magazine-spread-content>.magazine-leaf-right{border-left:0!important;box-shadow:inset 18px 0 26px rgba(52,42,24,.12)!important}
+.magazine-paper-content{
+  min-height:calc(100% - 42px)!important;height:auto!important;
+  padding:clamp(22px,2.4vw,40px) clamp(20px,2.5vw,38px)!important;
+}
+.magazine-paper-content .magazine-editorial-page{width:100%;max-width:none!important;min-height:100%;padding:0!important;background:transparent!important}
+.magazine-paper-content .magazine-page-heading{margin:0 0 28px;padding:0 0 18px;border-bottom:1px solid rgba(121,98,57,.4)}
+.magazine-paper-content .magazine-page-heading h2{margin:8px 0;color:#1c3829;font-size:clamp(25px,2.2vw,36px)}
+.magazine-paper-content .magazine-page-heading p{font-size:14px;color:#5d675b}
+.magazine-paper-content .magazine-rules-intro .section-head{max-width:none!important;text-align:left!important;margin:0 0 22px!important}
+.magazine-paper-content .magazine-rules-index .rules-tools{display:flex!important;flex-direction:column;align-items:stretch;gap:12px;margin:0;padding:18px;background:#e5dcc6;border:1px solid #b9a77d}
+.magazine-paper-content .magazine-rules-index .rules-tools input{width:100%;max-width:none;background:#fbf7ed;color:#24372c;border:1px solid #b7a985}
+.magazine-paper-content .magazine-rules-chapter .rules-group-head{display:block;margin:0 0 22px;padding:0 0 14px;border-bottom:1px solid rgba(121,98,57,.4)}
+.magazine-paper-content .magazine-rules-chapter .rules-group-head h2{font-size:clamp(23px,2vw,32px);color:#1c3829}
+.magazine-paper-content .magazine-rules-chapter .rules-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px}
+.magazine-paper-content .magazine-rules-chapter .rule-card{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:16px 14px;background:linear-gradient(145deg,#e8e0cd,#f4eedf);border:1px solid #c9bd9f;box-shadow:0 4px 12px rgba(66,51,27,.06)}
+.magazine-paper-content .magazine-rules-chapter .rule-number{font-size:19px;color:#92784a}
+.magazine-paper-content .magazine-rules-chapter .rule-body h3{font-size:15px;line-height:1.35;color:#243a2d}
+.magazine-paper-content .magazine-rules-chapter .rule-body p{font-size:13px;line-height:1.55;color:#4d5a4e}
+.magazine-paper-content .magazine-rules-note .server-note{padding:22px;background:#e8e0cd;border:1px solid #c9bd9f;color:#2d3c31}
+.magazine-spread-content>.magazine-paper .magazine-folio{position:sticky;bottom:0;margin-top:16px}
+.magazine-live-curl-front .magazine-curl-print,.magazine-turn-leaf .magazine-turn-print{width:100%!important;left:0!important;right:auto!important}
+.magazine-turn-leaf{width:50%!important;left:50%!important;right:auto!important}
+.magazine-turn-leaf.turn-backward{left:0!important}
+@media(max-width:760px){
+  .magazine-spread-content{display:block!important}
+  .magazine-spread-content>.magazine-paper.magazine-leaf-left{display:none!important}
+  .magazine-spread-content>.magazine-paper.magazine-leaf-right{position:absolute!important;inset:0!important;width:100%!important;border:1px solid rgba(119,96,55,.5)!important}
+  .magazine-paper-content{padding:22px 18px!important}
+  .magazine-paper-content .magazine-rules-chapter .rule-card{padding:14px 12px}
+}
+@media(max-width:760px){
+  .magazine-turn-leaf{width:100%!important;left:0!important;right:auto!important}
+  .magazine-turn-leaf.turn-forward{transform-origin:left center}
+  .magazine-turn-leaf.turn-backward{transform-origin:right center}
+  .magazine-live-curl{width:100%!important}
+}
