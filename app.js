@@ -243,20 +243,27 @@
   const openBook = document.getElementById('openBook');
   const skipIntro = document.getElementById('skipIntro');
   let introOpened = false;
-  function revealLanding() {
+  function revealLanding(skipAnimation = false) {
     if (introOpened || !intro) return;
     introOpened = true;
-    intro.classList.add('is-opening');
     if (audio && audio.paused) {
       audio.play().then(() => localStorage.setItem('serpentsHandbookMusicStarted','true')).catch(() => {});
     }
+    if (skipAnimation) {
+      intro.classList.add('is-hidden');
+      window.setTimeout(() => intro.remove(), 700);
+      return;
+    }
+    intro.classList.add('is-opening');
+    // Give the serpent time to awaken, the stone leaves to swing open,
+    // and the green light to fill the doorway before revealing the landing.
     window.setTimeout(() => {
       intro.classList.add('is-hidden');
       window.setTimeout(() => intro.remove(), 700);
-    }, 1450);
+    }, 4100);
   }
-  openBook?.addEventListener('click', revealLanding);
-  skipIntro?.addEventListener('click', revealLanding);
+  openBook?.addEventListener('click', () => revealLanding(false));
+  skipIntro?.addEventListener('click', () => revealLanding(true));
   document.getElementById('enterHandbook')?.addEventListener('click', () => navigateTo('home.html', true));
   document.getElementById('discoverHouse')?.addEventListener('click', () => document.getElementById('houseIntro')?.scrollIntoView({behavior:'smooth'}));
 

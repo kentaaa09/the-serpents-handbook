@@ -29,3 +29,12 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Added the Study Archive link consistently to subject navigation.
 - Improved mobile spacing, menu behavior, and the floating audio player.
 - Replaced outdated copy that implied lesson content was still pending.
+
+
+## Readability & Entrance refinement (V3)
+- Replaced the rotating book intro with a custom animated stone serpent gate.
+- The serpent's head rises first; its body uncoils and the two stone door leaves swing open.
+- Emerald light spills through the doorway before the landing page is revealed.
+- Added a clear "Awaken the Serpent" interaction and an instant skip option.
+- Respects reduced-motion preferences.
+- Kept the existing landing page, study content, 630 questions, and persistent music architecture.
