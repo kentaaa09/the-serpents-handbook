@@ -1,0 +1,3785 @@
+{
+  "source_note": "Diadaptasi dari bank soal 630 butir edisi Gryffindor yang diunggah pengguna. Materi umum dipertahankan; pertanyaan tentang Gryffindor tetap merupakan topik sejarah/perbandingan asrama, bukan identitas situs. Periksa kembali fakta sebelum dipakai untuk penilaian resmi.",
+  "questions": [
+    {
+      "subject": "Herbology",
+      "number": 1,
+      "question": "Apa yang dipelajari dalam pelajaran Herbologi (Herbology)?",
+      "answer": "Ilmu tanaman dan jamur sihir: cara menanam, merawat, memanen, dan memakainya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 2,
+      "question": "Sebutkan tiga kegunaan tanaman sihir yang dipelajari dalam Herbologi!",
+      "answer": "Sebagai bahan ramuan, sebagai obat penyembuh, dan sebagai alat pertahanan diri."
+    },
+    {
+      "subject": "Herbology",
+      "number": 3,
+      "question": "Selain tanaman, apa lagi yang dipelajari dalam Herbologi?",
+      "answer": "Jamur sihir, yang juga ditanam, dirawat, dipanen, dan dimanfaatkan."
+    },
+    {
+      "subject": "Herbology",
+      "number": 4,
+      "question": "Apakah Herbologi termasuk pelajaran wajib di Hogwarts, dan sejak tahun ke berapa?",
+      "answer": "Ya, Herbologi adalah pelajaran wajib sejak tahun pertama."
+    },
+    {
+      "subject": "Herbology",
+      "number": 5,
+      "question": "Di mana kelas Herbologi di Hogwarts berlangsung?",
+      "answer": "Di rumah kaca (Greenhouses) yang terletak di sisi selatan/timur kastil."
+    },
+    {
+      "subject": "Herbology",
+      "number": 6,
+      "question": "Di rumah kaca nomor berapa murid tahun pertama belajar Herbologi?",
+      "answer": "Di rumah kaca nomor satu; tanaman yang lebih berbahaya baru ditemui di rumah kaca nomor tiga."
+    },
+    {
+      "subject": "Herbology",
+      "number": 7,
+      "question": "Tanaman seperti apa yang disimpan di rumah kaca nomor tiga?",
+      "answer": "Tanaman yang lebih menarik dan lebih berbahaya daripada di rumah kaca nomor satu."
+    },
+    {
+      "subject": "Herbology",
+      "number": 8,
+      "question": "Mengapa Herbologi erat kaitannya dengan kelas Ramuan?",
+      "answer": "Karena banyak bahan segar untuk kelas Ramuan berasal dari rumah kaca."
+    },
+    {
+      "subject": "Herbology",
+      "number": 9,
+      "question": "Dua hal apa yang menentukan khasiat sebuah bahan tanaman?",
+      "answer": "Bagian tanaman yang dipakai dan waktu panennya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 10,
+      "question": "Sebutkan lima bagian tanaman yang dapat dipanen sebagai bahan!",
+      "answer": "Akar, daun, batang, buah, dan getah; khasiatnya berbeda menurut bagian yang dipakai."
+    },
+    {
+      "subject": "Herbology",
+      "number": 11,
+      "question": "Kapan Fluxweed untuk Polyjuice Potion harus dipetik?",
+      "answer": "Saat bulan purnama, karena waktu panen ikut menentukan khasiat bahan."
+    },
+    {
+      "subject": "Herbology",
+      "number": 12,
+      "question": "Sebutkan tiga tanaman yang dipakai penyihir terlatih untuk pertahanan diri dalam duel!",
+      "answer": "Mandrake, Chinese Chomping Cabbage, dan Venomous Tentacula."
+    },
+    {
+      "subject": "Herbology",
+      "number": 13,
+      "question": "Toko di Hogsmeade yang menjual tanaman sihir dan bibitnya, termasuk tanaman pertahanan diri, bernama apa?",
+      "answer": "Dogweed & Deathcap."
+    },
+    {
+      "subject": "Herbology",
+      "number": 14,
+      "question": "Toko apa di Hogsmeade yang berupa toko sayur-mayur dan juga menjual bahan nabati?",
+      "answer": "The Magic Neep, sedangkan bibit tanaman sihir dijual di Dogweed & Deathcap."
+    },
+    {
+      "subject": "Herbology",
+      "number": 15,
+      "question": "Apa nama lain Mandrake, tanaman restoratif yang akarnya berbentuk bayi?",
+      "answer": "Mandragora, tanaman yang tangisannya berbahaya bagi pendengarnya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 16,
+      "question": "Seperti apa Mandrake terlihat di atas tanah sebelum dicabut?",
+      "answer": "Berupa rumpun daun berjumbai berwarna ungu kehijauan."
+    },
+    {
+      "subject": "Herbology",
+      "number": 17,
+      "question": "Berbentuk apa akar Mandrake ketika dicabut dari tanah?",
+      "answer": "Berbentuk bayi kecil yang jelek dan berlumpur."
+    },
+    {
+      "subject": "Herbology",
+      "number": 18,
+      "question": "Bagaimana warna dan corak kulit akar Mandrake?",
+      "answer": "Kulitnya hijau pucat dan berbintik, dengan tubuh kecil yang berlumpur."
+    },
+    {
+      "subject": "Herbology",
+      "number": 19,
+      "question": "Dari bagian mana daun Mandrake tumbuh pada akarnya yang berbentuk bayi?",
+      "answer": "Langsung dari kepalanya, berupa rumpun daun berjumbai ungu kehijauan."
+    },
+    {
+      "subject": "Herbology",
+      "number": 20,
+      "question": "Apa akibatnya bila seseorang mendengar tangisan Mandrake dewasa?",
+      "answer": "Berakibat fatal bagi siapa pun yang mendengarnya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 21,
+      "question": "Apa akibat mendengar tangisan bibit Mandrake?",
+      "answer": "Belum mematikan, tetapi membuat pendengarnya pingsan selama beberapa jam."
+    },
+    {
+      "subject": "Herbology",
+      "number": 22,
+      "question": "Apa efek Mandrake muda yang dicabut di dekat lawan dalam duel?",
+      "answer": "Lawan di sekitarnya menjadi tertegun (stun)."
+    },
+    {
+      "subject": "Herbology",
+      "number": 23,
+      "question": "Sebutkan urutan tahap pertumbuhan Mandrake!",
+      "answer": "Bibit, kemudian remaja (berjerawat lalu murung), lalu dewasa dan siap dipanen."
+    },
+    {
+      "subject": "Herbology",
+      "number": 24,
+      "question": "Apa ciri Mandrake yang sedang memasuki masa remaja?",
+      "answer": "Sempat berjerawat, kemudian menjadi murung dan tertutup."
+    },
+    {
+      "subject": "Herbology",
+      "number": 25,
+      "question": "Tingkah laku apa yang menandakan Mandrake sudah dewasa?",
+      "answer": "Mandrake mulai mencoba pindah ke pot satu sama lain."
+    },
+    {
+      "subject": "Herbology",
+      "number": 26,
+      "question": "Kapan akar Mandrake baru boleh dipanen?",
+      "answer": "Setelah Mandrake mencapai tahap dewasa, yaitu saat mulai mencoba pindah ke pot lain."
+    },
+    {
+      "subject": "Herbology",
+      "number": 27,
+      "question": "Diapakan akar Mandrake setelah dipanen?",
+      "answer": "Akarnya dipotong dan direbus, misalnya untuk Mandrake Restorative Draught."
+    },
+    {
+      "subject": "Herbology",
+      "number": 28,
+      "question": "Mengapa Mandrake disebut restoratif yang sangat kuat?",
+      "answer": "Karena dapat mengembalikan orang yang ditransfigurasi atau dikutuk ke keadaan semula."
+    },
+    {
+      "subject": "Herbology",
+      "number": 29,
+      "question": "Mandrake menjadi bagian penting dari golongan ramuan apa?",
+      "answer": "Sebagian besar penawar (antidot), karena Mandrake adalah restoratif yang sangat kuat."
+    },
+    {
+      "subject": "Herbology",
+      "number": 30,
+      "question": "Ramuan apa yang dibuat dari Mandrake untuk korban pembatuan?",
+      "answer": "Mandrake Restorative Draught, yang dibuat dari akar Mandrake dewasa."
+    },
+    {
+      "subject": "Herbology",
+      "number": 31,
+      "question": "Kondisi apa yang dipulihkan oleh Mandrake Restorative Draught?",
+      "answer": "Pembatuan (Petrification); korbannya kembali ke keadaan semula."
+    },
+    {
+      "subject": "Herbology",
+      "number": 32,
+      "question": "Bagaimana earmuffs harus dipasang sebelum memindahkan Mandrake?",
+      "answer": "Sampai kedua telinga tertutup rapat, karena tangisan bibit pun bisa membuat pingsan."
+    },
+    {
+      "subject": "Herbology",
+      "number": 33,
+      "question": "Setelah earmuffs terpasang, apa yang harus ditunggu sebelum mencabut Mandrake?",
+      "answer": "Isyarat dari guru; baru setelah itu Mandrake dicabut dengan sekali tarikan."
+    },
+    {
+      "subject": "Herbology",
+      "number": 34,
+      "question": "Bagaimana cara yang benar mencabut Mandrake dari potnya?",
+      "answer": "Genggam rumpun daunnya kuat-kuat, lalu cabut dengan sekali tarikan."
+    },
+    {
+      "subject": "Herbology",
+      "number": 35,
+      "question": "Apa yang dilakukan pada Mandrake segera setelah dicabut saat pindah pot?",
+      "answer": "Dibenamkan ke pot baru, lalu ditimbun kompos gelap yang lembap."
+    },
+    {
+      "subject": "Herbology",
+      "number": 36,
+      "question": "Kapan earmuffs boleh dilepas setelah memindahkan Mandrake?",
+      "answer": "Setelah guru memberi tanda bahwa keadaan sudah aman."
+    },
+    {
+      "subject": "Herbology",
+      "number": 37,
+      "question": "Apa ciri khas Chinese Chomping Cabbage?",
+      "answer": "Kubis sihir yang agresif dengan rahang bergigi tajam, dipakai sebagai tanaman pertahanan diri."
+    },
+    {
+      "subject": "Herbology",
+      "number": 38,
+      "question": "Apa yang dilakukan Chinese Chomping Cabbage setelah dilempar ke arah lawan?",
+      "answer": "Kubis itu mengejar dan menggigit lawan berulang kali."
+    },
+    {
+      "subject": "Herbology",
+      "number": 39,
+      "question": "Bagaimana cara aman memegang Chinese Chomping Cabbage?",
+      "answer": "Dengan memakai sarung tangan pelindung, karena rahangnya bergigi tajam."
+    },
+    {
+      "subject": "Herbology",
+      "number": 40,
+      "question": "Bagian apa dari Venomous Tentacula yang mencoba meraih apa pun di dekatnya?",
+      "answer": "Sulurnya yang panjang, sehingga murid harus menjaga jarak darinya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 41,
+      "question": "Mengapa gigitan Venomous Tentacula berbahaya?",
+      "answer": "Karena gigitannya berbisa, sesuai namanya (venomous berarti berbisa)."
+    },
+    {
+      "subject": "Herbology",
+      "number": 42,
+      "question": "Tanaman apa yang tidak berpindah tempat, tetapi menyerang siapa pun dalam jangkauan sulurnya?",
+      "answer": "Venomous Tentacula."
+    },
+    {
+      "subject": "Herbology",
+      "number": 43,
+      "question": "Bagaimana Venomous Tentacula dipakai dalam duel?",
+      "answer": "Diletakkan di dekat lawan, lalu menyerang siapa pun dalam jangkauan sulurnya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 44,
+      "question": "Dengan apa Devil's Snare menyerang korbannya?",
+      "answer": "Dengan sulurnya yang seperti ular, yang melilit tubuh korban."
+    },
+    {
+      "subject": "Herbology",
+      "number": 45,
+      "question": "Apa yang terjadi bila korban Devil's Snare terus meronta?",
+      "answer": "Lilitannya menjadi makin cepat dan makin erat."
+    },
+    {
+      "subject": "Herbology",
+      "number": 46,
+      "question": "Tempat seperti apa yang disukai Devil's Snare?",
+      "answer": "Tempat yang gelap dan lembap."
+    },
+    {
+      "subject": "Herbology",
+      "number": 47,
+      "question": "Apa dua kelemahan Devil's Snare, dan mengapa?",
+      "answer": "Cahaya dan api, karena tanaman ini menyukai tempat yang gelap dan lembap."
+    },
+    {
+      "subject": "Herbology",
+      "number": 48,
+      "question": "Sebutkan dua mantra yang dapat dipakai untuk melawan Devil's Snare!",
+      "answer": "Lumos (cahaya) atau Incendio (api)."
+    },
+    {
+      "subject": "Herbology",
+      "number": 49,
+      "question": "Apa sikap pertama yang benar ketika terjerat Devil's Snare?",
+      "answer": "Tetap tenang dan tidak meronta, lalu memakai cahaya atau api."
+    },
+    {
+      "subject": "Herbology",
+      "number": 50,
+      "question": "Apa bahaya dari Fanged Geranium?",
+      "answer": "Bunga ini bertaring dan bisa menggigit jari, jadi harus ditangani dengan sarung tangan."
+    },
+    {
+      "subject": "Herbology",
+      "number": 51,
+      "question": "Seperti apa wujud Bubotuber?",
+      "answer": "Mirip siput hitam raksasa yang mencuat tegak dari tanah, penuh bengkak yang mengilap."
+    },
+    {
+      "subject": "Herbology",
+      "number": 52,
+      "question": "Apa isi bengkak mengilap pada Bubotuber?",
+      "answer": "Nanah berwarna kuning kehijauan yang baunya seperti bensin."
+    },
+    {
+      "subject": "Herbology",
+      "number": 53,
+      "question": "Seperti apa bau nanah Bubotuber saat bengkaknya dipencet?",
+      "answer": "Baunya tajam seperti bensin."
+    },
+    {
+      "subject": "Herbology",
+      "number": 54,
+      "question": "Bagaimana cara mengumpulkan nanah Bubotuber?",
+      "answer": "Bengkaknya dipencet dan nanahnya ditampung ke dalam botol."
+    },
+    {
+      "subject": "Herbology",
+      "number": 55,
+      "question": "Untuk apa nanah Bubotuber dipakai sebagai obat?",
+      "answer": "Setelah diencerkan, nanahnya menjadi obat jerawat membandel."
+    },
+    {
+      "subject": "Herbology",
+      "number": 56,
+      "question": "Apa akibat nanah Bubotuber murni mengenai kulit?",
+      "answer": "Kulit menjadi melepuh dan berbisul, sehingga nanahnya harus diencerkan dulu."
+    },
+    {
+      "subject": "Herbology",
+      "number": 57,
+      "question": "Bagian apa saja dari Dittany yang dipakai?",
+      "answer": "Daunnya (untuk Wiggenweld Potion) dan sarinya (essence) untuk luka."
+    },
+    {
+      "subject": "Herbology",
+      "number": 58,
+      "question": "Apa efek sari Dittany pada luka segar?",
+      "answer": "Sari Dittany menumbuhkan kulit baru di atas luka segar sehingga luka tertutup."
+    },
+    {
+      "subject": "Herbology",
+      "number": 59,
+      "question": "Ramuan penyembuh apa yang memakai daun Dittany?",
+      "answer": "Wiggenweld Potion, yang juga memakai Horklump Juice."
+    },
+    {
+      "subject": "Herbology",
+      "number": 60,
+      "question": "Bahan apa yang dipadukan dengan Dittany dalam Wiggenweld Potion?",
+      "answer": "Horklump Juice, dipadukan dengan daun Dittany."
+    },
+    {
+      "subject": "Herbology",
+      "number": 61,
+      "question": "Bagian apa dari Fluxweed yang dipakai sebagai bahan ramuan?",
+      "answer": "Batangnya, yang untuk Polyjuice Potion dipetik saat bulan purnama."
+    },
+    {
+      "subject": "Herbology",
+      "number": 62,
+      "question": "Sebutkan dua ramuan yang memakai Fluxweed!",
+      "answer": "Polyjuice Potion (meniru wujud) dan Focus Potion (mempertajam konsentrasi)."
+    },
+    {
+      "subject": "Herbology",
+      "number": 63,
+      "question": "Apa kegunaan Focus Potion, ramuan yang memakai batang Fluxweed?",
+      "answer": "Mempertajam konsentrasi peminumnya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 64,
+      "question": "Bagian apa dari Knotgrass yang dipakai sebagai bahan ramuan?",
+      "answer": "Tangkainya, yang dipakai dalam Polyjuice Potion dan Invisibility Potion."
+    },
+    {
+      "subject": "Herbology",
+      "number": 65,
+      "question": "Sebutkan dua ramuan yang memakai Knotgrass!",
+      "answer": "Polyjuice Potion (meniru wujud) dan Invisibility Potion (tak terlihat)."
+    },
+    {
+      "subject": "Herbology",
+      "number": 66,
+      "question": "Apa efek Invisibility Potion?",
+      "answer": "Membuat peminumnya tak terlihat untuk sementara; salah satu bahannya Knotgrass."
+    },
+    {
+      "subject": "Herbology",
+      "number": 67,
+      "question": "Apa fungsi Polyjuice Potion?",
+      "answer": "Membuat peminumnya meniru wujud orang lain; bahan nabatinya Fluxweed dan Knotgrass."
+    },
+    {
+      "subject": "Herbology",
+      "number": 68,
+      "question": "Selain Fluxweed dan Knotgrass, sebutkan bahan lain Polyjuice Potion!",
+      "answer": "Lacewing flies, lintah, tanduk Bicorn, dan kulit Boomslang."
+    },
+    {
+      "subject": "Herbology",
+      "number": 69,
+      "question": "Bagaimana buah Shrivelfig disiapkan sebelum dipakai?",
+      "answer": "Buahnya dikupas terlebih dahulu, misalnya sebelum masuk Shrinking Solution."
+    },
+    {
+      "subject": "Herbology",
+      "number": 70,
+      "question": "Sebutkan dua ramuan yang memakai buah Shrivelfig!",
+      "answer": "Shrinking Solution dan Thunderbrew Potion; buahnya dikupas sebelum dipakai."
+    },
+    {
+      "subject": "Herbology",
+      "number": 71,
+      "question": "Apa efek Thunderbrew Potion?",
+      "answer": "Memunculkan awan badai yang menyambar lawan; salah satu bahannya buah Shrivelfig."
+    },
+    {
+      "subject": "Herbology",
+      "number": 72,
+      "question": "Bagian apa dari tanaman daisy yang dipakai dalam Shrinking Solution, dan bagaimana disiapkan?",
+      "answer": "Akarnya, yang dipotong-potong."
+    },
+    {
+      "subject": "Herbology",
+      "number": 73,
+      "question": "Bagaimana akar asphodel disiapkan sebagai bahan ramuan?",
+      "answer": "Akarnya dibubukkan, lalu dicampur infus wormwood untuk Draught of Living Death."
+    },
+    {
+      "subject": "Herbology",
+      "number": 74,
+      "question": "Bubuk akar asphodel dicampur dengan infus tanaman apa untuk membuat Draught of Living Death?",
+      "answer": "Infus wormwood."
+    },
+    {
+      "subject": "Herbology",
+      "number": 75,
+      "question": "Ramuan seperti apakah Draught of Living Death?",
+      "answer": "Ramuan tidur yang sangat kuat, dibuat dari bubuk akar asphodel dan infus wormwood."
+    },
+    {
+      "subject": "Herbology",
+      "number": 76,
+      "question": "Untuk apa asap dari daun Mallowsweet yang dibakar?",
+      "answer": "Untuk meramal; daunnya dibakar bersama sage lalu asapnya dibaca."
+    },
+    {
+      "subject": "Herbology",
+      "number": 77,
+      "question": "Bersama herba apa daun Mallowsweet dibakar?",
+      "answer": "Bersama sage, lalu asapnya dibaca untuk meramal."
+    },
+    {
+      "subject": "Herbology",
+      "number": 78,
+      "question": "Tradisi meramal dengan asap Mallowsweet dikenal di kalangan makhluk apa?",
+      "answer": "Di kalangan centaur, yang membakar Mallowsweet bersama sage."
+    },
+    {
+      "subject": "Herbology",
+      "number": 79,
+      "question": "Sarung tangan dari bahan apa yang termasuk perlengkapan murid tahun pertama?",
+      "answer": "Sarung tangan pelindung dari kulit naga (dragon hide) atau bahan sejenisnya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 80,
+      "question": "Untuk tanaman jenis apa sarung tangan pelindung kulit naga dipakai?",
+      "answer": "Untuk tanaman yang berduri, bergigi, atau bergetah berbahaya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 81,
+      "question": "Dua hal apa yang harus disesuaikan dengan jenis tanaman saat merawatnya?",
+      "answer": "Cahaya dan kelembapan, misalnya Devil's Snare menyukai tempat gelap dan lembap."
+    },
+    {
+      "subject": "Herbology",
+      "number": 82,
+      "question": "Kapan tanaman perlu dipindahkan ke pot yang lebih besar?",
+      "answer": "Saat tanaman tumbuh; akarnya lalu ditutup dengan kompos."
+    },
+    {
+      "subject": "Herbology",
+      "number": 83,
+      "question": "Perawatan berkala apa yang dilakukan pada tanaman seperti Shrivelfig?",
+      "answer": "Dipangkas secara berkala sebagai bagian dari perawatan di rumah kaca."
+    },
+    {
+      "subject": "Herbology",
+      "number": 84,
+      "question": "Apa yang tidak boleh dilakukan terhadap tanaman yang belum dikenal di rumah kaca?",
+      "answer": "Menyentuhnya tanpa izin guru."
+    },
+    {
+      "subject": "Herbology",
+      "number": 85,
+      "question": "Kebiasaan apa yang dilakukan sesama murid sebelum Mandrake dicabut?",
+      "answer": "Saling memeriksa earmuffs agar telinga setiap murid tertutup rapat."
+    },
+    {
+      "subject": "Herbology",
+      "number": 86,
+      "question": "Dari sulur dua tanaman apa murid wajib menjaga jarak di rumah kaca?",
+      "answer": "Venomous Tentacula dan Devil's Snare."
+    },
+    {
+      "subject": "Herbology",
+      "number": 87,
+      "question": "Dengan syarat apa murid boleh masuk ke rumah kaca yang berbahaya?",
+      "answer": "Hanya dengan pengawasan, karena tanaman di sana lebih berbahaya."
+    },
+    {
+      "subject": "Herbology",
+      "number": 88,
+      "question": "Apa pertolongan pertama bagi teman yang pingsan karena tangisan Mandrake?",
+      "answer": "Jauhkan dari tanaman, lalu bawa ke Hospital Wing."
+    },
+    {
+      "subject": "Herbology",
+      "number": 89,
+      "question": "Dengan tanaman apa luka gigitan atau goresan tanaman dirawat?",
+      "answer": "Dengan Dittany, yang sarinya menumbuhkan kulit baru di atas luka."
+    },
+    {
+      "subject": "Herbology",
+      "number": 90,
+      "question": "Apa yang harus dilakukan bila kulit terkena nanah Bubotuber murni?",
+      "answer": "Kulit itu harus segera dibersihkan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 1,
+      "question": "Apa yang dimaksud dengan Transfiguration?",
+      "answer": "Cabang sihir yang mengubah wujud, bentuk, atau hakikat suatu benda atau makhluk menjadi sesuatu yang lain."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 2,
+      "question": "Di tingkat ujian apa saja Transfigurasi diuji di Hogwarts?",
+      "answer": "Di tingkat O.W.L. dan N.E.W.T. , karena Transfigurasi adalah pelajaran inti."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 3,
+      "question": "Mengapa Transfigurasi harus dipelajari dengan sangat hati-hati?",
+      "answer": "Karena termasuk sihir paling rumit dan berbahaya yang dipelajari di Hogwarts."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 4,
+      "question": "Apa perbedaan mendasar antara Charm dan Transfiguration?",
+      "answer": "Charm menambah sifat atau efek tanpa mengubah hakikat benda; Transfiguration mengubah benda itu sendiri menjadi sesuatu yang lain."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 5,
+      "question": "Apakah Alohomora termasuk mantra Transfigurasi?",
+      "answer": "Bukan; Alohomora adalah Charm untuk membuka kunci."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 6,
+      "question": "Reparo termasuk cabang sihir apa?",
+      "answer": "Charms; Reparo memperbaiki benda rusak tanpa mengubah hakikatnya."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 7,
+      "question": "Wingardium Leviosa termasuk Charm atau Transfigurasi?",
+      "answer": "Charm, karena hanya membuat benda melayang tanpa mengubah wujudnya."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 8,
+      "question": "Jika sebuah cangkir berhasil ditransfigurasi, apakah benda itu masih cangkir?",
+      "answer": "Tidak; transfigurasi mengubah benda itu sendiri, jadi ia bukan lagi cangkir."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 9,
+      "question": "Sebutkan empat unsur perapalan mantra Transfigurasi!",
+      "answer": "Gerakan tongkat yang tepat, inkantasi yang benar, konsentrasi penuh, dan visualisasi bentuk akhir."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 10,
+      "question": "Unsur perapalan apa yang berarti membayangkan bentuk akhir dengan jelas?",
+      "answer": "Visualisasi , salah satu dari empat unsur perapalan Transfigurasi."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 11,
+      "question": "Apa akibatnya bila salah satu unsur perapalan, misalnya konsentrasi, lemah?",
+      "answer": "Hasilnya bisa cacat, hanya berubah sebagian, atau tidak terjadi apa-apa."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 12,
+      "question": "Apa pengaruh tongkat yang retak atau patah terhadap mantra Transfigurasi?",
+      "answer": "Tongkat yang rusak bisa membuat hasil transfigurasi kacau."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 13,
+      "question": "Bagaimana ukuran subjek memengaruhi kesulitan Transfigurasi?",
+      "answer": "Makin besar ukurannya, makin banyak tenaga dan ketelitian yang dibutuhkan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 14,
+      "question": "Bagaimana kerumitan struktur subjek memengaruhi Transfigurasi?",
+      "answer": "Makin rumit strukturnya, makin sulit diubah dan makin tinggi ketelitian yang diperlukan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 15,
+      "question": "Mana yang lebih sulit ditransfigurasi, benda mati atau makhluk hidup? Mengapa?",
+      "answer": "Makhluk hidup, karena strukturnya jauh lebih rumit daripada benda mati."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 16,
+      "question": "Di antara hewan, golongan mana yang paling sulit ditransfigurasi?",
+      "answer": "Hewan bertulang belakang, terutama mamalia."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 17,
+      "question": "Apa yang dimaksud dengan transfigurasi parsial?",
+      "answer": "Hasil yang hanya berubah sebagian, sehingga sifat atau bentuk aslinya masih tersisa."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 18,
+      "question": "Berikan satu contoh transfigurasi parsial!",
+      "answer": "Piala yang masih berbulu dan berekor, atau kura-kura yang masih bermotif dan bercerat seperti teko."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 19,
+      "question": "Apa penyebab umum transfigurasi parsial?",
+      "answer": "Konsentrasi atau visualisasi yang kurang saat merapal mantra."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 20,
+      "question": "Bagaimana cara memperbaiki hasil transfigurasi parsial?",
+      "answer": "Membaliknya lewat Untransfiguration, yaitu dengan mantra Reparifarge."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 21,
+      "question": "Sebutkan empat cabang utama Transfigurasi!",
+      "answer": "Transformation, Vanishment, Conjuration, dan Untransfiguration."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 22,
+      "question": "Cabang Transfigurasi apa yang mengubah suatu subjek menjadi bentuk lain?",
+      "answer": "Transformation, cabang Transfigurasi yang paling luas."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 23,
+      "question": "Apa fungsi cabang Untransfiguration?",
+      "answer": "Mengembalikan subjek ke wujud aslinya, terutama setelah transfigurasi gagal atau parsial."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 24,
+      "question": "Sebutkan empat arah perubahan yang tercakup dalam Transformation!",
+      "answer": "Benda ke benda, benda ke hewan, hewan ke benda, dan hewan ke hewan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 25,
+      "question": "Mengubah korek api menjadi jarum termasuk arah perubahan apa?",
+      "answer": "Benda ke benda, dalam cabang Transformation."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 26,
+      "question": "Mengubah kumbang menjadi kancing termasuk arah perubahan apa?",
+      "answer": "Hewan ke benda, dalam cabang Transformation."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 27,
+      "question": "Mengubah teko menjadi kura-kura termasuk arah perubahan apa?",
+      "answer": "Benda ke hewan, dalam cabang Transformation."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 28,
+      "question": "Mengubah ayam mutiara menjadi marmut termasuk arah perubahan apa?",
+      "answer": "Hewan ke hewan, dalam cabang Transformation."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 29,
+      "question": "Apa yang menentukan bentuk akhir dalam Transformation?",
+      "answer": "Visualisasi penyihir atas bentuk yang ingin dicapai."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 30,
+      "question": "Prinsip kelas apa yang berkaitan dengan Untransfiguration?",
+      "answer": "Jangan mengubah sesuatu yang tidak sanggup kamu kembalikan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 31,
+      "question": "Apa yang dilakukan Switching Spell?",
+      "answer": "Menukar dua benda atau dua bagian/ciri sekaligus."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 32,
+      "question": "Apa beda Switching Spell dengan Transformation?",
+      "answer": "Switching Spell menukar dua hal sekaligus; Transformation hanya mengubah satu subjek."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 33,
+      "question": "Di tahun ke berapa Switching Spell biasanya dipelajari?",
+      "answer": "Di tahun keempat ."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 34,
+      "question": "Kecelakaan terkenal apa yang pernah terjadi saat latihan Switching Spell?",
+      "answer": "Telinga seorang siswa berpindah ke sebuah kaktus."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 35,
+      "question": "Apa yang dimaksud dengan Human Transfiguration?",
+      "answer": "Transfigurasi yang mengubah tubuh manusia; termasuk materi tingkat N.E.W.T."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 36,
+      "question": "Pada tahun ke berapa Human Transfiguration mulai diajarkan?",
+      "answer": "Tahun keenam, di kelas tingkat N.E.W.T."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 37,
+      "question": "Latihan awal apa yang biasa dipakai dalam Human Transfiguration?",
+      "answer": "Perubahan kecil, seperti mengubah warna alis sendiri."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 38,
+      "question": "Apa risiko utama Human Transfiguration?",
+      "answer": "Konsentrasi yang putus dapat membuat tubuh cacat atau hanya berubah sebagian."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 39,
+      "question": "Switching Spell dan Human Transfiguration digolongkan sebagai apa?",
+      "answer": "Bentuk khusus Transfigurasi yang dipelajari di tahun-tahun atas."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 40,
+      "question": "Apa inkantasi Vanishing Spell?",
+      "answer": "Evanesco."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 41,
+      "question": "Cabang Transfigurasi apa yang tujuannya melenyapkan benda atau makhluk?",
+      "answer": "Vanishment (Vanishing)."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 42,
+      "question": "Mengapa Vanishing dianggap materi berat bagi siswa tahun kelima?",
+      "answer": "Karena termasuk sihir paling sulit yang diuji di tingkat O.W.L."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 43,
+      "question": "Ke mana perginya benda yang dilenyapkan dengan Evanesco?",
+      "answer": "Ke ketiadaan, \"yang berarti ke segalanya\"."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 44,
+      "question": "Urutkan latihan Vanishing klasik dari yang paling mudah!",
+      "answer": "Siput, lalu tikus, lalu anak kucing."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 45,
+      "question": "Mengapa siput dipakai sebagai latihan Vanishing pertama?",
+      "answer": "Karena siput hewan tak bertulang belakang, paling mudah dilenyapkan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 46,
+      "question": "Mengapa anak kucing paling sulit dilenyapkan di antara siput, tikus, dan anak kucing?",
+      "answer": "Karena anak kucing mamalia, makhluk yang paling rumit di antara ketiganya."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 47,
+      "question": "Hewan apa yang dapat diminta untuk dilenyapkan dalam ujian praktik O.W.L.?",
+      "answer": "Misalnya iguana ."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 48,
+      "question": "Apa yang dimaksud dengan Conjuration?",
+      "answer": "Memunculkan benda atau makhluk dari ketiadaan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 49,
+      "question": "Mana yang lebih sulit, Vanishing atau Conjuration?",
+      "answer": "Conjuration; biasanya baru dicoba di tingkat N.E.W.T., sedangkan Vanishing diuji di tingkat O.W.L."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 50,
+      "question": "Apa yang dimunculkan oleh mantra Serpensortia?",
+      "answer": "Seekor ular; mantra ini termasuk cabang Conjuration."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 51,
+      "question": "Selain ular, apa saja yang bisa dihadirkan penyihir terlatih lewat Konjurasi?",
+      "answer": "Burung atau perabot."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 52,
+      "question": "Bagaimana cara menghilangkan benda hasil Konjurasi?",
+      "answer": "Melenyapkannya dengan Evanesco."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 53,
+      "question": "Apa nama lengkap hukum yang membatasi apa yang bisa diciptakan dari ketiadaan?",
+      "answer": "Gamp's Law of Elemental Transfiguration (Hukum Gamp)."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 54,
+      "question": "Berapa jumlah Pengecualian Utama dalam Hukum Gamp?",
+      "answer": "Lima Principal Exceptions."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 55,
+      "question": "Apa pengecualian pertama Hukum Gamp?",
+      "answer": "Makanan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 56,
+      "question": "Seorang siswa yang kelaparan mencoba memunculkan roti dari udara kosong. Mengapa ia gagal?",
+      "answer": "Makanan tidak bisa dikonjurasi karena termasuk pengecualian Hukum Gamp."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 57,
+      "question": "Sebutkan tiga cara mendapatkan makanan dengan sihir yang tidak melanggar Hukum Gamp!",
+      "answer": "Memanggilnya bila tahu letaknya, mentransfigurasinya, atau memperbanyaknya bila sudah ada sedikit."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 58,
+      "question": "Kapan makanan bisa dipanggil dengan sihir (Summon)?",
+      "answer": "Bila penyihir tahu di mana letak makanan itu."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 59,
+      "question": "Syarat apa yang harus dipenuhi untuk memperbanyak makanan dengan sihir?",
+      "answer": "Harus sudah ada sedikit makanan yang akan diperbanyak."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 60,
+      "question": "Apa yang dimaksud dengan Animagus?",
+      "answer": "Penyihir yang dapat berubah menjadi hewan secara sadar dan kembali menjadi manusia kapan saja."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 61,
+      "question": "Apakah kemampuan Animagus merupakan bakat bawaan lahir?",
+      "answer": "Tidak; kemampuan itu dipelajari lewat proses yang panjang dan sulit."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 62,
+      "question": "Berapa jenis wujud hewan yang dimiliki seorang Animagus?",
+      "answer": "Hanya satu jenis hewan yang tetap."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 63,
+      "question": "Bisakah seorang Animagus memilih sendiri wujud hewannya?",
+      "answer": "Tidak; hewan itu mencerminkan watak batin penyihir tersebut."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 64,
+      "question": "Apakah Animagus memerlukan tongkat untuk berubah wujud?",
+      "answer": "Tidak, setelah kemampuannya dikuasai."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 65,
+      "question": "Bagaimana pikiran seorang Animagus saat berada dalam wujud hewan?",
+      "answer": "Ia tetap berpikir sebagai manusia."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 66,
+      "question": "Mengapa Animagus jarang ditemukan?",
+      "answer": "Karena proses menjadi Animagus panjang, sulit, dan berbahaya."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 67,
+      "question": "Daun tanaman apa yang harus disimpan di mulut dalam proses menjadi Animagus?",
+      "answer": "Daun Mandrake."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 68,
+      "question": "Berapa lama daun itu harus disimpan di mulut calon Animagus?",
+      "answer": "Sebulan penuh, dari bulan purnama ke purnama berikutnya."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 69,
+      "question": "Apa bahayanya bila proses menjadi Animagus dilakukan dengan salah?",
+      "answer": "Bisa menimbulkan mutasi yang mengerikan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 70,
+      "question": "Setelah daun Mandrake disimpan sebulan penuh, apa langkah berikutnya dalam proses menjadi Animagus?",
+      "answer": "Meracik ramuan khusus untuk menyelesaikan proses perubahan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 71,
+      "question": "Apa yang dimaksud dengan Metamorphmagus?",
+      "answer": "Penyihir yang lahir dengan kemampuan mengubah penampilannya sendiri, seperti rambut dan wajah, sesuka hati."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 72,
+      "question": "Mengapa kemampuan Metamorphmagus tidak diajarkan di kelas Transfigurasi?",
+      "answer": "Karena itu bakat bawaan lahir yang tidak bisa dipelajari."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 73,
+      "question": "Apakah Metamorphmagus memerlukan tongkat atau ramuan untuk mengubah rupa?",
+      "answer": "Tidak; perubahannya terjadi tanpa tongkat maupun ramuan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 74,
+      "question": "Seberapa umum kemampuan Metamorphmagus?",
+      "answer": "Sangat langka."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 75,
+      "question": "Sebutkan perbedaan utama Animagus dan Metamorphmagus!",
+      "answer": "Animagus dipelajari dan berubah menjadi satu jenis hewan; Metamorphmagus bakat lahir untuk mengubah penampilan diri sendiri."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 76,
+      "question": "Mengapa siswa dilarang mentransfigurasi sesama siswa tanpa pengawasan pengajar?",
+      "answer": "Karena mengubah tubuh manusia sangat berisiko: tubuh bisa cacat atau hanya berubah sebagian."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 77,
+      "question": "Apa yang harus dilakukan bila tongkat rusak di tengah latihan Transfigurasi?",
+      "answer": "Hentikan latihan, karena tongkat yang rusak bisa membuat hasil kacau."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 78,
+      "question": "Apa fungsi mantra Vera Verto?",
+      "answer": "Mengubah hewan kecil menjadi piala air."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 79,
+      "question": "Berapa kali subjek diketuk dengan tongkat saat merapal Vera Verto?",
+      "answer": "Tiga kali dengan tongkat."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 80,
+      "question": "Latihan apa yang diberikan pada pelajaran Transfigurasi pertama?",
+      "answer": "Mengubah sebatang korek api menjadi jarum."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 81,
+      "question": "Apa yang dilakukan siswa sebelum mulai praktik pada pelajaran Transfigurasi pertama?",
+      "answer": "Mencatat teori yang rumit lebih dulu, baru kemudian diberi korek api."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 82,
+      "question": "Mengapa korek api cocok untuk latihan pertama Transfigurasi?",
+      "answer": "Karena benda mati yang kecil dan sederhana lebih mudah diubah daripada benda besar atau makhluk hidup."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 83,
+      "question": "Dalam ujian mengubah tikus menjadi kotak tembakau, kapan nilai dikurangi?",
+      "answer": "Bila kotak tembakau hasilnya masih berkumis."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 84,
+      "question": "Dalam ujian yang sama, apa yang membuat nilai ditambah?",
+      "answer": "Keindahan kotak tembakau hasil transfigurasi."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 85,
+      "question": "Bagaimana mantra Transformation digolongkan dalam pelajaran duel?",
+      "answer": "Sebagai mantra Control dengan kode warna kuning."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 86,
+      "question": "Sebutkan mantra lain yang segolongan dengan Transformation dalam duel!",
+      "answer": "Levioso, Glacius, dan Arresto Momentum."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 87,
+      "question": "Apa efek mantra Transformation terhadap lawan duel?",
+      "answer": "Mengubah lawan untuk sementara menjadi benda tak berbahaya sehingga ia tertahan."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 88,
+      "question": "Mengapa Transformation digolongkan mantra Control, bukan mantra serangan?",
+      "answer": "Karena fungsinya menahan dan mengendalikan lawan, bukan melukainya."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 89,
+      "question": "Di mana letak ruang kelas Transfigurasi?",
+      "answer": "Di Astronomy Wing, dekat Transfiguration Courtyard."
+    },
+    {
+      "subject": "Transfiguration",
+      "number": 90,
+      "question": "Toko di Hogsmeade mana yang cocok untuk mencari buku mantra dan teori sihir?",
+      "answer": "Tomes and Scrolls."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 1,
+      "question": "Apa kunci utama dalam merawat dan mendekati satwa gaib?",
+      "answer": "Kesabaran, ketenangan, dan hormat pada insting alami satwa, bukan paksaan atau kekerasan."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 2,
+      "question": "Di mana kelas Care of Magical Creatures diadakan?",
+      "answer": "Di Beasts Classroom, ruang kelas yang letaknya dekat Hutan Terlarang."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 3,
+      "question": "Empat hal apa tentang satwa gaib yang dipelajari di kelas ini?",
+      "answer": "Ciri, perilaku, makanan, dan habitat satwa gaib, sebagai dasar untuk merawatnya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 4,
+      "question": "Bagaimana cara yang benar mendekati satwa gaib?",
+      "answer": "Bergerak perlahan, tanpa gerakan tiba-tiba atau suara keras yang bisa membuatnya takut."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 5,
+      "question": "Sebutkan tiga reaksi umum satwa gaib yang ketakutan!",
+      "answer": "Satwa yang ketakutan biasanya kabur, menghilang, atau menyerang."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 6,
+      "question": "Sebutkan dua satwa yang cenderung menghilang saat ketakutan!",
+      "answer": "Diricawl dan Demiguise; keduanya bisa lenyap dari pandangan saat merasa terancam."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 7,
+      "question": "Apa nama pakan dan alat sikat untuk perawatan harian satwa?",
+      "answer": "Beast Feed untuk pakan dan Beast Brush untuk menyikat bulunya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 8,
+      "question": "Di toko mana Beast Feed dan Beast Brush bisa dibeli?",
+      "answer": "Di Brood and Peck, toko di Hogsmeade yang menjual perlengkapan perawatan satwa."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 9,
+      "question": "Apa yang dimaksud dengan vivarium?",
+      "answer": "Habitat tertutup bertuah yang dibuat meniru alam asli satwa yang tinggal di dalamnya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 10,
+      "question": "Bagaimana cara etis mengumpulkan bulu satwa gaib?",
+      "answer": "Hanya mengumpulkan bulu yang rontok dari satwa yang terawat, tanpa melukai satwanya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 11,
+      "question": "Satwa apa yang rambut keperakannya ditenun menjadi Invisibility Cloak?",
+      "answer": "Demiguise, satwa mirip kera yang bisa menjadi tak terlihat."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 12,
+      "question": "Sebutkan tiga bahan satwa yang dipakai sebagai inti tongkat sihir!",
+      "answer": "Rambut unicorn, bulu ekor phoenix, dan heartstring (urat jantung) naga."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 13,
+      "question": "Bulu burung apa yang dipakai dalam Truth Serum dan Memory Potion?",
+      "answer": "Bulu Jobberknoll, burung kecil biru berbintik yang diam seumur hidupnya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 14,
+      "question": "Apa kegunaan bulu Fwooper bagi penyihir?",
+      "answer": "Bulunya yang berwarna mencolok dipakai untuk membuat pena bulu hias."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 15,
+      "question": "Apa kegunaan kotoran Mooncalf dan kapan harus dipungut?",
+      "answer": "Menjadi pupuk tanaman sihir, asalkan dipungut sebelum fajar."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 16,
+      "question": "Mengapa bubuk tanduk Graphorn untuk ramuan sangat mahal?",
+      "answer": "Karena tanduknya sangat sulit didapat dari satwa yang begitu agresif."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 17,
+      "question": "Apa khasiat air mata phoenix bagi orang yang terluka?",
+      "answer": "Air mata phoenix dapat menyembuhkan luka."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 18,
+      "question": "Satwa penggali bermoncong panjang yang tergila-gila pada benda berkilau disebut?",
+      "answer": "Niffler, satwa jinak berbulu hitam halus."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 19,
+      "question": "Dari mana asal Niffler, si penggali bermoncong panjang?",
+      "answer": "Niffler adalah satwa penggali asli Britania."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 20,
+      "question": "Mengapa Niffler sebaiknya tidak dipelihara di dalam rumah?",
+      "answer": "Walau jinak, Niffler suka merusak barang-barang di sekitarnya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 21,
+      "question": "Untuk apa goblin memelihara Niffler?",
+      "answer": "Untuk menggali harta, memanfaatkan kegemarannya pada benda berkilau."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 22,
+      "question": "Satwa mirip kucing kecil bertelinga sangat besar dan berekor seperti singa disebut?",
+      "answer": "Kneazle."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 23,
+      "question": "Bagaimana corak bulu seekor Kneazle, satwa mirip kucing kecil itu?",
+      "answer": "Bulu Kneazle bertotol, bukan polos."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 24,
+      "question": "Kemampuan apa yang membuat Kneazle menjadi peliharaan hebat?",
+      "answer": "Ia mengenali orang mencurigakan dan bisa menuntun pemiliknya pulang saat tersesat."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 25,
+      "question": "Bagaimana watak seekor Kneazle?",
+      "answer": "Cerdas, mandiri, dan kadang galak, tetapi sangat membantu bila sudah menyukai pemiliknya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 26,
+      "question": "Satwa bulat berbulu lembut kuning krem yang sangat jinak disebut?",
+      "answer": "Puffskein."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 27,
+      "question": "Mengapa Puffskein termasuk satwa yang mudah dipelihara?",
+      "answer": "Karena sangat jinak dan tidak keberatan dipeluk atau bahkan dilempar."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 28,
+      "question": "Apa tanda seekor Puffskein sedang senang?",
+      "answer": "Ia bersenandung, tanda bahwa ia merasa nyaman."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 29,
+      "question": "Apa saja makanan Puffskein?",
+      "answer": "Sisa makanan, laba-laba, bahkan upil penyihir yang tidur, disantap dengan lidahnya yang panjang."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 30,
+      "question": "Kapan Mooncalf yang pemalu keluar dari liangnya?",
+      "answer": "Hanya saat bulan purnama; di luar itu ia bersembunyi di liangnya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 31,
+      "question": "Di mana letak mata seekor Mooncalf?",
+      "answer": "Di puncak kepalanya; matanya bulat dan menonjol."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 32,
+      "question": "Apa yang dilakukan Mooncalf di bawah sinar bulan purnama?",
+      "answer": "Menari dengan kaki belakangnya, yang diduga merupakan ritual kawin."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 33,
+      "question": "Jejak apa yang ditinggalkan tarian Mooncalf?",
+      "answer": "Pola geometris di ladang gandum, bekas tariannya di bawah purnama."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 34,
+      "question": "Bagaimana warna tubuh dan bentuk kaki Mooncalf?",
+      "answer": "Tubuhnya abu-abu pucat, dengan kaki kurus bertelapak lebar."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 35,
+      "question": "Satwa mirip kera berambut panjang keperakan yang bisa tak terlihat disebut?",
+      "answer": "Demiguise, herbivora damai."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 36,
+      "question": "Mengapa Demiguise sangat sulit ditangkap?",
+      "answer": "Ia bisa menjadi tak terlihat dan melihat kemungkinan masa depan terdekat."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 37,
+      "question": "Siapa yang mampu menangkap seekor Demiguise?",
+      "answer": "Hanya penyihir terlatih, karena satwa ini bisa menghilang dan membaca masa depan dekat."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 38,
+      "question": "Dari wilayah mana Demiguise berasal?",
+      "answer": "Demiguise berasal dari Timur Jauh."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 39,
+      "question": "Apa yang terjadi pada phoenix ketika sudah tua?",
+      "answer": "Tubuhnya terbakar, lalu ia lahir kembali dari abunya sendiri."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 40,
+      "question": "Apa pengaruh nyanyian phoenix?",
+      "answer": "Nyanyiannya menambah keberanian orang yang berhati murni."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 41,
+      "question": "Bagaimana warna dan ukuran seekor phoenix?",
+      "answer": "Bulunya merah keemasan dan tubuhnya kira-kira seukuran angsa."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 42,
+      "question": "Kemampuan berpindah apa yang dimiliki phoenix?",
+      "answer": "Ia bisa menghilang dan muncul kembali sesuka hati."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 43,
+      "question": "Burung gemuk yang tidak bisa terbang dan berasal dari Mauritius disebut?",
+      "answer": "Diricawl."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 44,
+      "question": "Apa yang dilakukan Diricawl saat terancam?",
+      "answer": "Ia lenyap dalam kepulan bulu, lalu muncul di tempat lain."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 45,
+      "question": "Dengan nama apa Muggle mengenal Diricawl, dan apa anggapan mereka?",
+      "answer": "Dodo; Muggle mengira burung itu sudah punah."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 46,
+      "question": "Burung asal Afrika berbulu jingga, merah muda, hijau limau, atau kuning disebut?",
+      "answer": "Fwooper, burung yang nyanyiannya berbahaya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 47,
+      "question": "Apa bahaya nyanyian Fwooper?",
+      "answer": "Jika didengar terus, lama-lama nyanyiannya membuat pendengarnya gila."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 48,
+      "question": "Mantra apa yang dipasang pada Fwooper saat dijual, dan seberapa sering diperbarui?",
+      "answer": "Silencing Charm, yang harus diperbarui setiap bulan."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 49,
+      "question": "Burung kecil biru berbintik yang diam seumur hidupnya disebut?",
+      "answer": "Jobberknoll, burung yang baru bersuara saat mati."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 50,
+      "question": "Apa yang terjadi saat seekor Jobberknoll mati?",
+      "answer": "Ia memekik panjang berisi semua suara yang pernah didengarnya, diputar terbalik."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 51,
+      "question": "Apa makanan Jobberknoll?",
+      "answer": "Serangga; Jobberknoll adalah burung kecil pemakan serangga."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 52,
+      "question": "Bagaimana bentuk tubuh seekor Hippogriff?",
+      "answer": "Separuh depan berupa elang raksasa dan separuh belakang berupa kuda."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 53,
+      "question": "Sifat apa yang paling menonjol dari Hippogriff?",
+      "answer": "Sangat angkuh, sehingga ia harus selalu didekati dengan hormat."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 54,
+      "question": "Apa langkah pertama saat mendekati Hippogriff?",
+      "answer": "Menatap matanya sambil jarang berkedip, lalu membungkuk hormat."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 55,
+      "question": "Kapan seseorang boleh mengelus atau menunggangi Hippogriff?",
+      "answer": "Setelah Hippogriff membalas membungkuk, tanda ia menerima orang itu."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 56,
+      "question": "Apa yang harus dilakukan jika Hippogriff tidak membalas bungkukan?",
+      "answer": "Mundur perlahan dan jangan memaksa mendekat."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 57,
+      "question": "Apa akibatnya jika seseorang menghina Hippogriff?",
+      "answer": "Ia akan tersinggung dan menyerang dengan cakar serta paruhnya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 58,
+      "question": "Apa saja makanan Hippogriff yang perlu disiapkan perawatnya?",
+      "answer": "Serangga, burung, dan mamalia kecil."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 59,
+      "question": "Berapa telur Hippogriff dalam satu sarang dan berapa lama menetas?",
+      "answer": "Satu butir telur rapuh di sarang di tanah, yang menetas dalam 24 jam."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 60,
+      "question": "Kapan anak Hippogriff sudah bisa terbang?",
+      "answer": "Dalam waktu sekitar seminggu setelah menetas."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 61,
+      "question": "Siapa yang bisa melihat Thestral?",
+      "answer": "Hanya orang yang pernah menyaksikan kematian; orang lain tidak bisa melihatnya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 62,
+      "question": "Bagaimana ciri fisik Thestral?",
+      "answer": "Kuda bersayap hitam kurus seperti kerangka, bersayap kulit mirip kelelawar, dan bermata putih tanpa pupil."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 63,
+      "question": "Apa yang menarik perhatian Thestral?",
+      "answer": "Bau darah, karena Thestral adalah satwa karnivor."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 64,
+      "question": "Apa warna anak unicorn dan kapan berubah menjadi perak?",
+      "answer": "Anak unicorn berwarna emas, lalu menjadi perak sekitar umur 2 tahun."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 65,
+      "question": "Pada umur berapa unicorn bertanduk dan menjadi putih bersih?",
+      "answer": "Bertanduk sekitar umur 4 tahun dan putih bersih saat dewasa, sekitar 7 tahun."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 66,
+      "question": "Unicorn lebih mau didekati oleh siapa?",
+      "answer": "Oleh penyihir perempuan dibanding penyihir laki-laki."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 67,
+      "question": "Apa akibat meminum darah unicorn?",
+      "answer": "Nyawa peminumnya tersambung, tetapi hidupnya menjadi terkutuk."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 68,
+      "question": "Di mana habitat alami unicorn, kuda putih bertanduk satu itu?",
+      "answer": "Unicorn hidup di hutan-hutan Eropa Utara."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 69,
+      "question": "Satwa berpunuk berkulit ungu keabuan dengan dua tanduk panjang tajam disebut?",
+      "answer": "Graphorn, satwa yang sangat agresif."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 70,
+      "question": "Apa keistimewaan kulit Graphorn?",
+      "answer": "Kulitnya lebih liat dari kulit naga dan menolak sebagian besar mantra."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 71,
+      "question": "Makhluk apa yang kadang terlihat menunggangi Graphorn?",
+      "answer": "Troll gunung kadang terlihat menunggangi Graphorn."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 72,
+      "question": "Di wilayah mana Graphorn hidup di alam liar?",
+      "answer": "Di pegunungan Eropa."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 73,
+      "question": "Apa yang dilakukan pemburu gelap (poachers) terhadap satwa gaib?",
+      "answer": "Mengurungnya untuk dijual atau diambil bulu, tanduk, dan telurnya."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 74,
+      "question": "Selain menjual, bagaimana pemburu gelap mengeksploitasi satwa?",
+      "answer": "Mereka mengadu satwa di arena ilegal."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 75,
+      "question": "Apa yang dilakukan penyihir yang peduli saat menemukan satwa kurungan pemburu?",
+      "answer": "Membebaskan satwa itu dan memindahkannya ke habitat yang aman."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 76,
+      "question": "Apa fungsi Nab-Sack?",
+      "answer": "Karung bertuah untuk membawa satwa yang diselamatkan ke vivarium."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 77,
+      "question": "Mantra apa untuk memperlambat satwa yang lari sebelum dimasukkan ke Nab-Sack?",
+      "answer": "Arresto Momentum, yang memperlambat gerak satwa itu."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 78,
+      "question": "Sejak kapan pengembangbiakan naga dilarang?",
+      "answer": "Sejak Warlocks' Convention tahun 1709."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 79,
+      "question": "Sebutkan dua jenis naga asli Britania!",
+      "answer": "Hebridean Black dan Common Welsh Green."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 80,
+      "question": "Dari mana asal naga Hebridean Black?",
+      "answer": "Dari Kepulauan Hebrides, Skotlandia; ia salah satu naga asli Britania."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 81,
+      "question": "Dari mana asal naga Common Welsh Green?",
+      "answer": "Dari Wales; ia salah satu dari dua naga asli Britania."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 82,
+      "question": "Bagaimana ciri Acromantula?",
+      "answer": "Laba-laba raksasa bermata delapan yang berbisa dan bisa berbicara."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 83,
+      "question": "Dari mana asal Acromantula dan apa tanda ia marah?",
+      "answer": "Dari Borneo; capitnya berbunyi klik saat ia marah."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 84,
+      "question": "Sebutkan tiga jenis troll yang dikenal dunia sihir!",
+      "answer": "Troll gunung, troll hutan, dan troll sungai."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 85,
+      "question": "Troll jenis apa yang terbesar, dan bagaimana kepalanya?",
+      "answer": "Troll gunung adalah yang terbesar, dan kepalanya botak."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 86,
+      "question": "Troll jenis apa yang suka mengintai di bawah jembatan?",
+      "answer": "Troll sungai, yang bisa dikenali dari tanduknya yang pendek."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 87,
+      "question": "Apa warna kulit troll hutan, yang membedakannya dari troll lain?",
+      "answer": "Troll hutan berkulit hijau pucat."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 88,
+      "question": "Makhluk rawa yang saat diam mirip sepotong kayu mati disebut?",
+      "answer": "Dugbog, penghuni rawa yang bergigi tajam."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 89,
+      "question": "Tanaman sihir apa yang menjadi makanan kesukaan Dugbog?",
+      "answer": "Mandrake; tanaman ini adalah makanan kesukaan Dugbog."
+    },
+    {
+      "subject": "Care of Magical Creatures",
+      "number": 90,
+      "question": "Apa bahaya Dugbog bagi pejalan di rawa?",
+      "answer": "Ia bisa melukai pergelangan kaki dengan giginya yang tajam."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 1,
+      "question": "Apa tujuan utama pelajaran Defence Against the Dark Arts?",
+      "answer": "Mengenali, menangkis dan melawan sihir gelap untuk melindungi diri dan orang tak bersalah."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 2,
+      "question": "Apa yang dimaksud dengan Dark Arts?",
+      "answer": "Sihir yang dipakai untuk mencelakai, menguasai atau membunuh."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 3,
+      "question": "Apakah siswa DADA diajari memakai sihir gelap?",
+      "answer": "Tidak. Fokus pelajaran adalah melindungi diri dan orang tak bersalah, bukan memakai sihir gelap."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 4,
+      "question": "Pajangan ikonik apa yang tergantung di langit-langit ruang kelas DADA?",
+      "answer": "Kerangka naga Hebridean Black."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 5,
+      "question": "Dari mana asal naga Hebridean Black?",
+      "answer": "Dari Kepulauan Hebrides di Skotlandia; ia naga asli daerah itu."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 6,
+      "question": "Apa yang dimaksud dengan charm? Beri contoh.",
+      "answer": "Mantra yang menambah sifat atau efek pada sasaran, misalnya Shield Charm dan Disarming Charm."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 7,
+      "question": "Apa ciri sebuah jinx? Beri contoh.",
+      "answer": "Efeknya ringan dan mengganggu, contohnya Knockback Jinx (Flipendo)."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 8,
+      "question": "Bagaimana tingkat kegelapan hex dibandingkan jinx?",
+      "answer": "Hex sedikit lebih gelap daripada jinx, tetapi masih di bawah curse, golongan terberat."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 9,
+      "question": "Golongan mantra apa yang paling berat dan dipakai untuk sihir paling berbahaya?",
+      "answer": "Curse (kutukan), contohnya Killing Curse."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 10,
+      "question": "Apa yang dilakukan kedua penyihir sebelum duel dimulai?",
+      "answer": "Saling membungkuk, mengambil posisi, lalu mengangkat tongkat."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 11,
+      "question": "Kapan mantra pertama boleh dirapal dalam duel resmi?",
+      "answer": "Setelah hitungan ketiga; menyerang sebelum aba-aba dianggap curang."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 12,
+      "question": "Apa yang disebut second dalam sebuah duel?",
+      "answer": "Pendamping yang menggantikan penyihirnya bila ia tak dapat melanjutkan duel."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 13,
+      "question": "Siapa yang wajib mengawasi latihan duel siswa?",
+      "answer": "Pengajar; duel latihan hanya boleh berlangsung di bawah pengawasannya."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 14,
+      "question": "Sebutkan tiga mantra tak mematikan yang dianjurkan untuk latihan duel!",
+      "answer": "Expelliarmus, Stupefy dan Petrificus Totalus."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 15,
+      "question": "Kapan sebuah latihan duel harus dihentikan?",
+      "answer": "Saat lawan sudah terlucuti atau menyatakan menyerah."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 16,
+      "question": "Mantra apa yang dipakai untuk menghentikan sisa efek mantra setelah duel?",
+      "answer": "Finite Incantatem, yang mengakhiri efek mantra yang masih tersisa."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 17,
+      "question": "Ke mana siswa yang terluka saat latihan duel dibawa?",
+      "answer": "Ke Hospital Wing ."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 18,
+      "question": "Apa warna dan fungsi rumpun mantra Control?",
+      "answer": "Kuning; menahan dan mengendalikan gerak lawan, misalnya dengan Levioso atau Glacius."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 19,
+      "question": "Apa warna dan fungsi rumpun mantra Force?",
+      "answer": "Ungu; memindahkan lawan, misalnya menarik atau mendorongnya."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 20,
+      "question": "Apa warna dan fungsi rumpun mantra Damage?",
+      "answer": "Merah; melukai atau melucuti lawan, misalnya dengan Incendio, Diffindo atau Expelliarmus."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 21,
+      "question": "Untuk apa mantra rumpun Essential digunakan?",
+      "answer": "Untuk keperluan sehari-hari seperti penerangan, perbaikan benda dan membuka kunci."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 22,
+      "question": "Rumpun apa yang paling cepat memecah perisai lawan berpendar kuning?",
+      "answer": "Rumpun Control, misalnya Levioso atau Glacius."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 23,
+      "question": "Perisai lawan berpendar ungu paling cepat dipecah oleh rumpun apa?",
+      "answer": "Rumpun Force, misalnya Accio atau Depulso."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 24,
+      "question": "Perisai lawan berpendar merah paling cepat dipecah oleh rumpun apa?",
+      "answer": "Rumpun Damage, misalnya Incendio atau Bombarda."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 25,
+      "question": "Sebutkan empat mantra rumpun Control!",
+      "answer": "Levioso, Glacius, Arresto Momentum dan Transformation, semuanya berwarna kuning."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 26,
+      "question": "Sebutkan empat mantra rumpun Force!",
+      "answer": "Accio, Depulso, Descendo dan Flipendo, semuanya berwarna ungu."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 27,
+      "question": "Sebutkan lima mantra rumpun Damage!",
+      "answer": "Incendio, Confringo, Diffindo, Bombarda dan Expelliarmus, semuanya merah."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 28,
+      "question": "Apa efek mantra Levioso pada lawan?",
+      "answer": "Mengangkat lawan ke udara sehingga serangannya gagal."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 29,
+      "question": "Mantra Control apa yang membekukan lawan dalam es?",
+      "answer": "Glacius, yang nama resminya Freezing Charm."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 30,
+      "question": "Apa fungsi mantra Arresto Momentum?",
+      "answer": "Memperlambat gerak lawan atau benda yang sedang jatuh."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 31,
+      "question": "Apa efek mantra Transformation dalam duel?",
+      "answer": "Mengubah lawan menjadi benda untuk sementara; tergolong rumpun Control (kuning)."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 32,
+      "question": "Apa nama resmi Accio dan apa fungsinya?",
+      "answer": "Summoning Charm; menarik lawan atau benda ke arah perapal."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 33,
+      "question": "Apa nama resmi Depulso dan apa fungsinya?",
+      "answer": "Banishing Charm; mendorong lawan atau benda menjauh."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 34,
+      "question": "Apa efek Flipendo dan tergolong jenis mantra apa?",
+      "answer": "Menjungkirbalikkan lawan; tergolong jinx (Knockback Jinx)."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 35,
+      "question": "Apa perbedaan Incendio dan Confringo?",
+      "answer": "Incendio semburan api jarak dekat; Confringo proyektil api jarak jauh yang meledak."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 36,
+      "question": "Apa nama resmi mantra Confringo?",
+      "answer": "Blasting Curse; tergolong curse dan masuk rumpun Damage (merah)."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 37,
+      "question": "Apa nama resmi dan fungsi Diffindo?",
+      "answer": "Severing Charm; tebasan yang memotong sasaran, termasuk rumpun Damage."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 38,
+      "question": "Mantra Damage apa yang menghasilkan ledakan kuat dan dapat meruntuhkan batu retak?",
+      "answer": "Bombarda (Exploding Charm)."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 39,
+      "question": "Dalam skema warna, Expelliarmus termasuk rumpun apa?",
+      "answer": "Rumpun Damage (merah), yang mencakup mantra pelukai sekaligus pelucut tongkat."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 40,
+      "question": "Jelaskan taktik rangkaian Accio lalu Incendio!",
+      "answer": "Accio menarik lawan mendekat sehingga semburan api jarak dekat Incendio tepat mengenainya."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 41,
+      "question": "Mantra apa yang melengkapi Levioso dalam rangkaian untuk membanting lawan?",
+      "answer": "Descendo, yang membanting lawan yang sedang melayang ke tanah."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 42,
+      "question": "Mengapa Arresto Momentum atau Glacius sering dirapal lebih dulu dalam rangkaian?",
+      "answer": "Untuk menahan lawan agar mantra berikutnya tepat sasaran."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 43,
+      "question": "Rumpun mantra apa yang disebut rumpun terlarang dalam skema warna?",
+      "answer": "Unforgivable, yaitu Kutukan Tak Termaafkan."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 44,
+      "question": "Apa nama resmi Protego dan apa fungsinya?",
+      "answer": "Shield Charm; perisai tak kasatmata yang menangkis kutukan dan proyektil lawan."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 45,
+      "question": "Serangan balasan apa yang menyusul tangkisan Protego yang tepat waktu?",
+      "answer": "Stupefy: tangkis dulu dengan Protego, lalu balas seketika."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 46,
+      "question": "Kutukan apa yang tidak dapat ditahan oleh Protego?",
+      "answer": "Avada Kedavra (Killing Curse)."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 47,
+      "question": "Apa nama resmi Stupefy dan apa efeknya?",
+      "answer": "Stunning Spell; membuat lawan pingsan atau tak berdaya sesaat tanpa membunuhnya."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 48,
+      "question": "Apa warna cahaya yang dipancarkan mantra Stupefy?",
+      "answer": "Merah; Stupefy adalah pilihan standar untuk menghentikan penyerang tanpa membunuhnya."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 49,
+      "question": "Mantra apa yang paling cepat menghentikan penyihir yang sedang merapal mantra besar?",
+      "answer": "Expelliarmus, karena tongkatnya terlepas."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 50,
+      "question": "Apa nama resmi Expelliarmus?",
+      "answer": "Disarming Charm, yang membuat tongkat lawan terlepas."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 51,
+      "question": "Apa nama resmi mantra Petrificus Totalus?",
+      "answer": "Full Body-Bind Curse; tergolong curse, tetapi tetap dipakai sebagai mantra latihan tak mematikan."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 52,
+      "question": "Apa yang terjadi pada korban Petrificus Totalus?",
+      "answer": "Tubuhnya kaku seketika, lengan dan kaki merapat, lalu roboh."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 53,
+      "question": "Pada lawan seperti apa Petrificus Totalus paling efektif?",
+      "answer": "Pada lawan yang belum menyadari kehadiran perapal."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 54,
+      "question": "Apa fungsi Disillusionment Charm?",
+      "answer": "Membuat tubuh menyatu dengan latar sekitarnya sehingga sulit terlihat."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 55,
+      "question": "Apa fungsi Lumos dan Nox?",
+      "answer": "Lumos menyalakan cahaya di ujung tongkat; Nox memadamkannya."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 56,
+      "question": "Apa nama resmi Revelio dan apa fungsinya?",
+      "answer": "Revealing Charm; mengungkap benda dan jejak tersembunyi."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 57,
+      "question": "Mantra Essential apa yang memperbaiki benda rusak?",
+      "answer": "Reparo, salah satu mantra Essential untuk keperluan sehari-hari."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 58,
+      "question": "Apa fungsi Wingardium Leviosa?",
+      "answer": "Melayangkan dan memindahkan benda; termasuk mantra Essential."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 59,
+      "question": "Mantra apa yang dipakai untuk membuka kunci?",
+      "answer": "Alohomora, mantra Essential pembuka kunci."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 60,
+      "question": "Apa beda Levioso dan Wingardium Leviosa?",
+      "answer": "Levioso mantra Control untuk mengangkat lawan; Wingardium Leviosa mantra Essential untuk melayangkan benda."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 61,
+      "question": "Sebutkan tiga Kutukan Tak Termaafkan!",
+      "answer": "Crucio (menyiksa), Imperio (menguasai kehendak) dan Avada Kedavra (membunuh)."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 62,
+      "question": "Pada tahun berapa ketiga kutukan itu digolongkan Tak Termaafkan?",
+      "answer": "Tahun 1717 ."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 63,
+      "question": "Apa hukuman bagi pemakai Kutukan Tak Termaafkan terhadap sesama manusia?",
+      "answer": "Penjara seumur hidup di Azkaban."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 64,
+      "question": "Makhluk apa yang menjaga penjara Azkaban?",
+      "answer": "Dementor."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 65,
+      "question": "Apa nama resmi Crucio dan apa efeknya?",
+      "answer": "Cruciatus Curse; rasa sakit luar biasa tanpa meninggalkan luka luar."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 66,
+      "question": "Syarat apa yang dibutuhkan agar Crucio bekerja?",
+      "answer": "Perapal harus sungguh-sungguh ingin menyakiti korbannya."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 67,
+      "question": "Apa nama resmi Imperio dan apa efeknya?",
+      "answer": "Imperius Curse; menguasai kehendak korban sehingga ia menuruti perintah."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 68,
+      "question": "Bagaimana korban dapat melawan Imperio?",
+      "answer": "Dengan kemauan yang sangat kuat untuk menolak perintah perapal."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 69,
+      "question": "Mengapa korban Imperio berbahaya bagi kawannya sendiri?",
+      "answer": "Karena ia bisa diperintah untuk menyerang kawannya sendiri."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 70,
+      "question": "Apa nama resmi Avada Kedavra dan apa warna kilatannya?",
+      "answer": "Killing Curse; kilatannya berwarna hijau."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 71,
+      "question": "Apa efek Avada Kedavra pada korbannya?",
+      "answer": "Membunuh seketika tanpa meninggalkan bekas luka."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 72,
+      "question": "Adakah kontra-kutukan Avada Kedavra, dan bagaimana cara selamat darinya?",
+      "answer": "Tidak ada; satu-satunya cara adalah menghindar atau berlindung di balik benda padat."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 73,
+      "question": "Apakah Kutukan Tak Termaafkan dilatihkan di kelas DADA?",
+      "answer": "Tidak pernah; siswa hanya belajar mengenalinya."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 74,
+      "question": "Kepada siapa penggunaan sihir gelap harus dilaporkan?",
+      "answer": "Kepada Auror, penyihir Kementerian yang memburu penyihir gelap."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 75,
+      "question": "Apa itu Inferi?",
+      "answer": "Mayat yang dihidupkan sihir gelap untuk menuruti perintah penyihir gelap."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 76,
+      "question": "Apa yang ditakuti Inferi, dan mantra apa yang dipakai melawannya?",
+      "answer": "Api dan cahaya; bakar dengan Incendio atau Confringo."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 77,
+      "question": "Apa ciri utama seekor troll?",
+      "answer": "Sangat kuat tetapi bodoh, dan membawa pentungan."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 78,
+      "question": "Sebutkan tiga jenis troll dan mana yang terbesar!",
+      "answer": "Troll gunung, troll hutan dan troll sungai; troll gunung yang terbesar."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 79,
+      "question": "Bagaimana cara aman menghadapi troll?",
+      "answer": "Jaga jarak, hindari hantaman pentungannya, dan perlambat dengan Arresto Momentum."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 80,
+      "question": "Apa ciri Acromantula?",
+      "answer": "Laba-laba raksasa bermata delapan dan berbisa yang hidup berkoloni di gua dan hutan gelap."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 81,
+      "question": "Mantra apa yang menggagalkan lompatan Acromantula?",
+      "answer": "Levioso; selain itu, serang Acromantula dari jauh dan jangan biarkan mendekat."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 82,
+      "question": "Siapakah Ashwinders?",
+      "answer": "Komplotan penyihir gelap yang meneror wilayah Highlands."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 83,
+      "question": "Urutan mantra apa yang dianjurkan saat menghadapi penyihir gelap?",
+      "answer": "Protego untuk menangkis, lalu Expelliarmus atau Stupefy; jangan melawan sendirian."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 84,
+      "question": "Apa kejahatan para pemburu liar?",
+      "answer": "Menangkap dan menjual hewan sihir secara ilegal."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 85,
+      "question": "Bagaimana cara menghadapi pemburu liar?",
+      "answer": "Lucuti dan lumpuhkan mereka sambil melindungi hewan tangkapannya."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 86,
+      "question": "Mengapa goblin pemberontak tidak bertongkat?",
+      "answer": "Karena Code of Wand Use melarang makhluk bukan manusia memakai tongkat."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 87,
+      "question": "Dengan apa goblin pemberontak bertarung, dan bagaimana menghadapinya?",
+      "answer": "Dengan senjata, zirah tempaan goblin dan sihir goblin; bertahan dengan Protego dan jaga jarak memakai rumpun Force."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 88,
+      "question": "Larangan tongkat dalam Code of Wand Use menjadi salah satu sumber apa?",
+      "answer": "Sumber ketegangan antara goblin dan penyihir."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 89,
+      "question": "Apa prinsip umum menghadapi lawan atau makhluk berbahaya?",
+      "answer": "Kenali lawan, pilih mantra sesuai kelemahannya, jaga jarak dari makhluk besar, dan mundur bila kalah jumlah."
+    },
+    {
+      "subject": "Defence Against the Dark Arts",
+      "number": 90,
+      "question": "Di toko mana penyihir membeli tongkat dan ramuan penyembuh sebelum menghadapi bahaya?",
+      "answer": "Tongkat di Ollivanders, ramuan penyembuh di J. Pippin's Potions."
+    },
+    {
+      "subject": "Potions",
+      "number": 1,
+      "question": "Bahan dasar ramuan sihir berasal dari tiga kelompok apa saja?",
+      "answer": "Dari tanaman, bagian tubuh makhluk, dan mineral."
+    },
+    {
+      "subject": "Potions",
+      "number": 2,
+      "question": "Menurut dasar ilmu Ramuan, lima hal apa yang menjadi kunci keberhasilan meracik?",
+      "answer": "Takaran yang tepat, urutan bahan, suhu api, waktu, dan adukan."
+    },
+    {
+      "subject": "Potions",
+      "number": 3,
+      "question": "Seberapa penting peran tongkat sihir dalam pelajaran Ramuan?",
+      "answer": "Tongkat hanya sesekali dipakai; inti pelajarannya adalah ketelitian meracik, bukan ayunan tongkat."
+    },
+    {
+      "subject": "Potions",
+      "number": 4,
+      "question": "Kuali seperti apa yang menjadi perlengkapan wajib siswa tahun pertama?",
+      "answer": "Kuali timah (pewter) ukuran standar 2."
+    },
+    {
+      "subject": "Potions",
+      "number": 5,
+      "question": "Selain timah, dari logam apa saja kuali biasanya dibuat?",
+      "answer": "Dari kuningan, tembaga, atau perak."
+    },
+    {
+      "subject": "Potions",
+      "number": 6,
+      "question": "Alat apa yang dipakai untuk menakar berat bahan ramuan dengan tepat?",
+      "answer": "Timbangan kuningan, karena takaran yang tepat adalah kunci ramuan."
+    },
+    {
+      "subject": "Potions",
+      "number": 7,
+      "question": "Alat apa yang digunakan untuk menumbuk bahan ramuan hingga menjadi serbuk?",
+      "answer": "Lumpang dan alu, untuk menumbuk bahan hingga halus."
+    },
+    {
+      "subject": "Potions",
+      "number": 8,
+      "question": "Di wadah apa ramuan yang sudah jadi sebaiknya disimpan?",
+      "answer": "Di botol kecil (phial) dari kaca atau kristal."
+    },
+    {
+      "subject": "Potions",
+      "number": 9,
+      "question": "Perlengkapan apa yang melindungi tangan saat memegang bahan ramuan berbahaya?",
+      "answer": "Sarung tangan kulit naga."
+    },
+    {
+      "subject": "Potions",
+      "number": 10,
+      "question": "Saat menyiapkan akar atau daun yang harus dipotong dan diiris, alat apa yang digunakan?",
+      "answer": "Pisau, untuk memotong dan mengiris bahan sesuai ukuran di resep."
+    },
+    {
+      "subject": "Potions",
+      "number": 11,
+      "question": "Apa sebutan bagi seorang peracik ramuan yang ahli di dunia sihir?",
+      "answer": "Potioneer; adapun guru ramuan bergelar Potions Master."
+    },
+    {
+      "subject": "Potions",
+      "number": 12,
+      "question": "Gelar apa yang disandang guru mata pelajaran Ramuan di sekolah sihir?",
+      "answer": "Potions Master."
+    },
+    {
+      "subject": "Potions",
+      "number": 13,
+      "question": "Di mana letak ruang kelas Ramuan di kastel Hogwarts?",
+      "answer": "Di dekat Library Annex dan Central Hall."
+    },
+    {
+      "subject": "Potions",
+      "number": 14,
+      "question": "Toko apa di Hogsmeade yang menjual bahan, resep, dan ramuan jadi?",
+      "answer": "J. Pippin's Potions."
+    },
+    {
+      "subject": "Potions",
+      "number": 15,
+      "question": "Sebutkan cara-cara menyiapkan bahan sebelum dimasukkan ke kuali!",
+      "answer": "Dipotong, diiris, dicincang, ditumbuk menjadi serbuk, atau dikupas sesuai resep."
+    },
+    {
+      "subject": "Potions",
+      "number": 16,
+      "question": "Buah apa yang menjadi contoh bahan yang harus dikupas dahulu sebelum dipakai?",
+      "answer": "Buah Shrivelfig."
+    },
+    {
+      "subject": "Potions",
+      "number": 17,
+      "question": "Mengapa ukuran potongan dan takaran bahan harus persis seperti resep?",
+      "answer": "Karena keduanya memengaruhi kekuatan ramuan yang dihasilkan."
+    },
+    {
+      "subject": "Potions",
+      "number": 18,
+      "question": "Dua hal apa tentang adukan yang selalu ditentukan oleh resep?",
+      "answer": "Arah adukan (searah atau berlawanan jarum jam) dan jumlah adukannya."
+    },
+    {
+      "subject": "Potions",
+      "number": 19,
+      "question": "Apa akibatnya jika siswa salah arah mengaduk atau mengaduk terlalu banyak?",
+      "answer": "Warna dan kekentalan ramuan bisa berubah, bahkan seluruh ramuan bisa rusak."
+    },
+    {
+      "subject": "Potions",
+      "number": 20,
+      "question": "Dua hal apa tentang pemanasan kuali yang wajib diikuti sesuai resep?",
+      "answer": "Besar api dan lama perebusan."
+    },
+    {
+      "subject": "Potions",
+      "number": 21,
+      "question": "Apakah semua ramuan bisa selesai diracik dalam satu kali pelajaran?",
+      "answer": "Tidak; sebagian ramuan butuh berminggu-minggu atau bahkan berbulan-bulan."
+    },
+    {
+      "subject": "Potions",
+      "number": 22,
+      "question": "Selain takaran, hal apa yang sangat menentukan hasil ramuan terkait waktu memasukkan bahan?",
+      "answer": "Urutan memasukkan bahan dan saat kuali diangkat dari api."
+    },
+    {
+      "subject": "Potions",
+      "number": 23,
+      "question": "Bolehkah kuali yang sedang mendidih ditinggalkan tanpa pengawasan?",
+      "answer": "Tidak boleh; kuali yang mendidih harus selalu diawasi."
+    },
+    {
+      "subject": "Potions",
+      "number": 24,
+      "question": "Bolehkah siswa mencicipi ramuan yang tidak dikenal untuk menebak jenisnya?",
+      "answer": "Tidak; mencicipi ramuan tak dikenal dilarang oleh aturan keselamatan dasar."
+    },
+    {
+      "subject": "Potions",
+      "number": 25,
+      "question": "Apa yang wajib dilakukan pada setiap botol ramuan yang sudah jadi?",
+      "answer": "Memberi label pada setiap botol agar isinya jelas."
+    },
+    {
+      "subject": "Potions",
+      "number": 26,
+      "question": "Tanda-tanda apa yang menunjukkan racikan di dalam kuali mulai bermasalah?",
+      "answer": "Kuali berasap tebal, berdesis, atau mulai meleleh."
+    },
+    {
+      "subject": "Potions",
+      "number": 27,
+      "question": "Apa langkah yang benar ketika kuali tiba-tiba berasap tebal dan berdesis?",
+      "answer": "Hentikan adukan, matikan api, menjauh, lalu laporkan kepada guru."
+    },
+    {
+      "subject": "Potions",
+      "number": 28,
+      "question": "Apa saja bahaya dari racikan ramuan yang gagal?",
+      "answer": "Racikan gagal bisa melelehkan kuali dan melukai kulit."
+    },
+    {
+      "subject": "Potions",
+      "number": 29,
+      "question": "Apa itu bezoar dan dari mana asalnya?",
+      "answer": "Batu yang diambil dari perut kambing."
+    },
+    {
+      "subject": "Potions",
+      "number": 30,
+      "question": "Apa kegunaan bezoar dalam keadaan darurat?",
+      "answer": "Melindungi seseorang dari sebagian besar racun."
+    },
+    {
+      "subject": "Potions",
+      "number": 31,
+      "question": "Tanaman pemulih apa yang menjadi bagian penting kebanyakan penawar?",
+      "answer": "Mandrake, bahan pemulih yang sangat kuat."
+    },
+    {
+      "subject": "Potions",
+      "number": 32,
+      "question": "Untuk memulihkan siapa Mandrake digunakan dalam ramuan?",
+      "answer": "Untuk mengembalikan korban transfigurasi atau kutukan ke wujud asalnya."
+    },
+    {
+      "subject": "Potions",
+      "number": 33,
+      "question": "Apa kegunaan utama Wiggenweld Potion?",
+      "answer": "Menyembuhkan luka dan memulihkan kesehatan peminumnya."
+    },
+    {
+      "subject": "Potions",
+      "number": 34,
+      "question": "Sebutkan dua bahan untuk meracik Wiggenweld Potion!",
+      "answer": "Horklump Juice dan Dittany Leaves."
+    },
+    {
+      "subject": "Potions",
+      "number": 35,
+      "question": "Ramuan apa yang disebut ramuan penyembuh dasar dan sebaiknya selalu dibawa?",
+      "answer": "Wiggenweld Potion."
+    },
+    {
+      "subject": "Potions",
+      "number": 36,
+      "question": "Apa efek Edurus Potion bagi peminumnya?",
+      "answer": "Menguatkan pertahanan tubuh peminumnya untuk sementara."
+    },
+    {
+      "subject": "Potions",
+      "number": 37,
+      "question": "Sebutkan dua bahan untuk meracik Edurus Potion!",
+      "answer": "Ashwinder Eggs dan Mongrel Fur."
+    },
+    {
+      "subject": "Potions",
+      "number": 38,
+      "question": "Dari kata Latin apa nama Edurus berasal, dan apa artinya?",
+      "answer": "Dari kata edurus, yang berarti sangat keras."
+    },
+    {
+      "subject": "Potions",
+      "number": 39,
+      "question": "Apa efek Maxima Potion bagi peminumnya?",
+      "answer": "Memperkuat daya serang mantra untuk sementara."
+    },
+    {
+      "subject": "Potions",
+      "number": 40,
+      "question": "Sebutkan dua bahan untuk meracik Maxima Potion!",
+      "answer": "Leech Juice dan Spider Fang."
+    },
+    {
+      "subject": "Potions",
+      "number": 41,
+      "question": "Apa efek Focus Potion bagi peminumnya?",
+      "answer": "Menajamkan konsentrasi sehingga mantra bisa dirapal ulang lebih cepat."
+    },
+    {
+      "subject": "Potions",
+      "number": 42,
+      "question": "Sebutkan tiga bahan untuk meracik Focus Potion!",
+      "answer": "Lacewing Flies, Fluxweed Stem, dan Dugbog Tongue."
+    },
+    {
+      "subject": "Potions",
+      "number": 43,
+      "question": "Apa yang terjadi ketika seseorang meminum Thunderbrew Potion?",
+      "answer": "Badai petir muncul di sekitarnya, menyambar dan melumpuhkan lawan terdekat."
+    },
+    {
+      "subject": "Potions",
+      "number": 44,
+      "question": "Sebutkan tiga bahan untuk meracik Thunderbrew Potion!",
+      "answer": "Leech Juice, Shrivelfig Fruit, dan Stench of the Dead."
+    },
+    {
+      "subject": "Potions",
+      "number": 45,
+      "question": "Apa efek Invisibility Potion bagi peminumnya?",
+      "answer": "Membuat peminumnya tak terlihat untuk sementara."
+    },
+    {
+      "subject": "Potions",
+      "number": 46,
+      "question": "Sebutkan tiga bahan untuk meracik Invisibility Potion!",
+      "answer": "Leaping Toadstool Caps, Knotgrass Sprig, dan Troll Bogeys."
+    },
+    {
+      "subject": "Potions",
+      "number": 47,
+      "question": "Bahan apa yang dipakai di dua ramuan utama sekaligus, dan ramuan apa saja?",
+      "answer": "Leech Juice, untuk Maxima Potion dan Thunderbrew Potion."
+    },
+    {
+      "subject": "Potions",
+      "number": 48,
+      "question": "Dua ramuan mana yang saling melengkapi sebelum duel, satu untuk bertahan dan satu untuk menyerang?",
+      "answer": "Edurus Potion untuk bertahan dan Maxima Potion untuk menyerang."
+    },
+    {
+      "subject": "Potions",
+      "number": 49,
+      "question": "Di antara enam ramuan utama, mana saja yang memakai tiga bahan?",
+      "answer": "Focus, Thunderbrew, dan Invisibility Potion."
+    },
+    {
+      "subject": "Potions",
+      "number": 50,
+      "question": "Ramuan apa yang memakai Dugbog Tongue sebagai salah satu bahannya?",
+      "answer": "Focus Potion, bersama Lacewing Flies dan Fluxweed Stem."
+    },
+    {
+      "subject": "Potions",
+      "number": 51,
+      "question": "Ramuan apa yang membutuhkan Troll Bogeys sebagai bahannya?",
+      "answer": "Invisibility Potion, bersama Leaping Toadstool Caps dan Knotgrass Sprig."
+    },
+    {
+      "subject": "Potions",
+      "number": 52,
+      "question": "Shrivelfig Fruit dan Stench of the Dead sama-sama dipakai untuk meracik ramuan apa?",
+      "answer": "Thunderbrew Potion."
+    },
+    {
+      "subject": "Potions",
+      "number": 53,
+      "question": "Apakah efek ramuan penguat seperti Edurus dan Maxima bertahan selamanya?",
+      "answer": "Tidak; efek ramuan penguat hanya bersifat sementara."
+    },
+    {
+      "subject": "Potions",
+      "number": 54,
+      "question": "Tanaman apa yang dikenal sebagai herba penyembuh dan sarinya dapat menutup luka?",
+      "answer": "Dittany, yang daunnya juga menjadi bahan Wiggenweld Potion."
+    },
+    {
+      "subject": "Potions",
+      "number": 55,
+      "question": "Kapan Fluxweed untuk Polyjuice Potion harus dipetik?",
+      "answer": "Saat bulan purnama, agar siap dipakai untuk Polyjuice."
+    },
+    {
+      "subject": "Potions",
+      "number": 56,
+      "question": "Dari wilayah mana buah Shrivelfig, bahan Thunderbrew, berasal?",
+      "answer": "Dari Abyssinia."
+    },
+    {
+      "subject": "Potions",
+      "number": 57,
+      "question": "Termasuk jenis apa Leaping Toadstool yang tudungnya dipakai untuk ramuan?",
+      "answer": "Jamur; tudungnya (Leaping Toadstool Caps) adalah bahan Invisibility Potion."
+    },
+    {
+      "subject": "Potions",
+      "number": 58,
+      "question": "Di mana bahan-bahan ramuan dari tanaman bisa diperoleh?",
+      "answer": "Ditanam sendiri di pot dan rumah kaca, atau dipetik di alam Highlands."
+    },
+    {
+      "subject": "Potions",
+      "number": 59,
+      "question": "Makhluk apa yang menghasilkan bahan Horklump Juice?",
+      "answer": "Horklump, makhluk berwarna merah muda yang mirip jamur."
+    },
+    {
+      "subject": "Potions",
+      "number": 60,
+      "question": "Seperti apa rupa Dugbog ketika diam di rawa?",
+      "answer": "Mirip sepotong kayu mati, padahal giginya tajam."
+    },
+    {
+      "subject": "Potions",
+      "number": 61,
+      "question": "Apa makanan kesukaan Dugbog, makhluk rawa yang lidahnya menjadi bahan ramuan?",
+      "answer": "Mandrake, tanaman pemulih yang juga dipakai dalam penawar."
+    },
+    {
+      "subject": "Potions",
+      "number": 62,
+      "question": "Bagian tubuh Dugbog mana yang dipakai sebagai bahan ramuan?",
+      "answer": "Lidahnya, yang dikenal sebagai Dugbog Tongue."
+    },
+    {
+      "subject": "Potions",
+      "number": 63,
+      "question": "Dari makhluk apa Spider Fang biasanya diambil?",
+      "answer": "Dari laba-laba raksasa seperti Acromantula."
+    },
+    {
+      "subject": "Potions",
+      "number": 64,
+      "question": "Dari hewan apa bahan Mongrel Fur berasal?",
+      "answer": "Dari anjing liar (mongrel); bulunya dipakai untuk Edurus Potion."
+    },
+    {
+      "subject": "Potions",
+      "number": 65,
+      "question": "Hewan apa yang menjadi sumber Leech Juice untuk Maxima dan Thunderbrew?",
+      "answer": "Lintah; sarinya disebut Leech Juice."
+    },
+    {
+      "subject": "Potions",
+      "number": 66,
+      "question": "Bahan Troll Bogeys untuk Invisibility Potion berasal dari makhluk apa?",
+      "answer": "Dari Troll; bahan ini dikenal sebagai Troll Bogeys."
+    },
+    {
+      "subject": "Potions",
+      "number": 67,
+      "question": "Lacewing Flies termasuk jenis bahan apa, dan berapa lama direbus untuk Polyjuice?",
+      "answer": "Serangga; untuk Polyjuice direbus selama 21 hari."
+    },
+    {
+      "subject": "Potions",
+      "number": 68,
+      "question": "Mengapa bubuk tanduk Graphorn sangat mahal meski dipakai di banyak ramuan?",
+      "answer": "Karena tanduk Graphorn sangat sulit diambil."
+    },
+    {
+      "subject": "Potions",
+      "number": 69,
+      "question": "Dari mana makhluk Ashwinder lahir?",
+      "answer": "Dari api sihir yang dibiarkan menyala terlalu lama."
+    },
+    {
+      "subject": "Potions",
+      "number": 70,
+      "question": "Berapa lama seekor Ashwinder hidup setelah lahir dari api sihir?",
+      "answer": "Hanya satu jam; telurnya merah terang dan sangat panas."
+    },
+    {
+      "subject": "Potions",
+      "number": 71,
+      "question": "Mengapa telur Ashwinder harus segera ditemukan dan dibekukan dengan mantra?",
+      "answer": "Telurnya merah terang dan sangat panas, sehingga bisa membakar sekitarnya dalam beberapa menit."
+    },
+    {
+      "subject": "Potions",
+      "number": 72,
+      "question": "Untuk apa saja telur Ashwinder yang sudah dibekukan digunakan?",
+      "answer": "Untuk ramuan cinta, atau dimakan utuh sebagai obat demam (ague)."
+    },
+    {
+      "subject": "Potions",
+      "number": 73,
+      "question": "Bagaimana sebaiknya bahan Stench of the Dead ditangani?",
+      "answer": "Dipegang dengan sarung tangan dan disimpan dalam wadah tertutup karena baunya sangat menyengat."
+    },
+    {
+      "subject": "Potions",
+      "number": 74,
+      "question": "Apa efek Polyjuice Potion?",
+      "answer": "Mengubah peminumnya menjadi serupa orang lain selama sekitar satu jam per tegukan."
+    },
+    {
+      "subject": "Potions",
+      "number": 75,
+      "question": "Apa yang harus ditambahkan ke Polyjuice Potion agar peminum berubah menjadi orang tertentu?",
+      "answer": "Sedikit bagian tubuh orang itu, misalnya sehelai rambut."
+    },
+    {
+      "subject": "Potions",
+      "number": 76,
+      "question": "Sebutkan setidaknya empat bahan Polyjuice Potion!",
+      "answer": "Lacewing Flies, lintah, Fluxweed, Knotgrass, bubuk tanduk Bicorn, dan kulit Boomslang."
+    },
+    {
+      "subject": "Potions",
+      "number": 77,
+      "question": "Berapa lama waktu yang dibutuhkan untuk membuat Polyjuice Potion?",
+      "answer": "Sekitar satu bulan, antara lain karena Lacewing Flies harus direbus 21 hari."
+    },
+    {
+      "subject": "Potions",
+      "number": 78,
+      "question": "Apa bahayanya jika Polyjuice Potion diberi bulu hewan?",
+      "answer": "Ramuan ini hanya untuk wujud manusia; peminum bisa terjebak setengah berwujud hewan."
+    },
+    {
+      "subject": "Potions",
+      "number": 79,
+      "question": "Ramuan apa yang dijuluki Liquid Luck?",
+      "answer": "Felix Felicis, ramuan yang memberi keberuntungan untuk sementara."
+    },
+    {
+      "subject": "Potions",
+      "number": 80,
+      "question": "Seperti apa warna cairan Felix Felicis yang diracik dengan benar?",
+      "answer": "Berwarna seperti emas cair."
+    },
+    {
+      "subject": "Potions",
+      "number": 81,
+      "question": "Berapa lama Felix Felicis harus diracik?",
+      "answer": "Enam bulan; racikan yang gagal berakibat buruk."
+    },
+    {
+      "subject": "Potions",
+      "number": 82,
+      "question": "Apa akibat meminum Felix Felicis secara berlebihan?",
+      "answer": "Pusing, ceroboh, dan terlalu percaya diri; dalam jumlah besar ramuan ini beracun."
+    },
+    {
+      "subject": "Potions",
+      "number": 83,
+      "question": "Dalam acara apa saja Felix Felicis dilarang dipakai?",
+      "answer": "Dalam kompetisi resmi, ujian, dan pemilihan."
+    },
+    {
+      "subject": "Potions",
+      "number": 84,
+      "question": "Ramuan cinta apa yang disebut paling kuat di dunia sihir?",
+      "answer": "Amortentia, yang berkilau seperti mutiara."
+    },
+    {
+      "subject": "Potions",
+      "number": 85,
+      "question": "Bagaimana ciri khas tampilan Amortentia?",
+      "answer": "Berkilau seperti mutiara, dengan uap yang naik berpilin."
+    },
+    {
+      "subject": "Potions",
+      "number": 86,
+      "question": "Mengapa bau Amortentia bisa berbeda bagi setiap orang?",
+      "answer": "Karena baunya menyesuaikan hal-hal yang disukai masing-masing orang."
+    },
+    {
+      "subject": "Potions",
+      "number": 87,
+      "question": "Apakah Amortentia dapat menciptakan cinta sejati?",
+      "answer": "Tidak; ramuan ini hanya menimbulkan ketergila-gilaan atau obsesi yang kuat."
+    },
+    {
+      "subject": "Potions",
+      "number": 88,
+      "question": "Apa efek Draught of Living Death?",
+      "answer": "Membuat peminumnya tertidur sangat lelap hingga tampak seperti mati."
+    },
+    {
+      "subject": "Potions",
+      "number": 89,
+      "question": "Dua bahan dasar apa yang menghasilkan Draught of Living Death?",
+      "answer": "Bubuk akar asphodel dan rendaman wormwood."
+    },
+    {
+      "subject": "Potions",
+      "number": 90,
+      "question": "Selain asphodel dan wormwood, bahan apa lagi yang dipakai dalam Draught of Living Death?",
+      "answer": "Sari biji Sopophorous dan akar valerian."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 1,
+      "question": "Kapan kira-kira sekolah sihir Hogwarts didirikan?",
+      "answer": "Sekitar abad ke-10, oleh empat penyihir terhebat pada masanya: Gryffindor, Hufflepuff, Ravenclaw, dan Slytherin."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 2,
+      "question": "Sebutkan keempat pendiri Hogwarts!",
+      "answer": "Godric Gryffindor, Helga Hufflepuff, Rowena Ravenclaw, dan Salazar Slytherin."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 3,
+      "question": "Menurut asal-usul para pendiri, Godric Gryffindor datang dari bentang alam apa?",
+      "answer": "Dari moor, yaitu padang liar; tiap pendiri dikenal dari bentang alam asalnya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 4,
+      "question": "Pendiri Hogwarts mana yang berasal dari fen (rawa)?",
+      "answer": "Salazar Slytherin; Gryffindor dari moor, Hufflepuff dari lembah luas, Ravenclaw dari glen."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 5,
+      "question": "Dari mana asal Rowena Ravenclaw dan apa arti kata glen?",
+      "answer": "Dari glen, yaitu lembah sempit (berbeda dengan Hufflepuff yang berasal dari lembah luas)."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 6,
+      "question": "Di wilayah mana kastil Hogwarts berdiri?",
+      "answer": "Di Highlands, Skotlandia, tersembunyi dari pandangan Muggle."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 7,
+      "question": "Apa yang terlihat oleh Muggle saat memandang kastil Hogwarts?",
+      "answer": "Hanya reruntuhan dengan papan peringatan bahaya, sehingga mereka menjauh."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 8,
+      "question": "Mengapa penyihir tidak bisa tiba-tiba muncul di halaman Hogwarts dengan Apparate?",
+      "answer": "Karena tak seorang pun bisa ber-Apparate di dalam halaman Hogwarts."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 9,
+      "question": "Sifat apa yang paling dihargai asrama Gryffindor, dan apa lambang serta warnanya?",
+      "answer": "Keberanian; lambangnya singa dengan warna merah tua dan emas."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 10,
+      "question": "Nilai-nilai apa yang dijunjung asrama Hufflepuff?",
+      "answer": "Kerja keras, kesetiaan, dan keadilan; Helga Hufflepuff memilih murid dengan sifat itu."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 11,
+      "question": "Apa hewan lambang dan warna asrama Hufflepuff?",
+      "answer": "Luak (badger), dengan warna kuning dan hitam."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 12,
+      "question": "Apa lambang, warna, dan nilai utama asrama Ravenclaw?",
+      "answer": "Lambangnya elang, warnanya biru dan perunggu, dan nilai utamanya kecerdasan."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 13,
+      "question": "Sifat apa yang dihargai Slytherin, dan apa lambang serta warnanya?",
+      "answer": "Ambisi dan kecerdikan; lambangnya ular, warnanya hijau dan perak."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 14,
+      "question": "Milik pendiri siapakah Sorting Hat pada awalnya?",
+      "answer": "Milik Godric Gryffindor, sebelum para pendiri menanamkan kecerdasan ke dalamnya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 15,
+      "question": "Bagaimana Sorting Hat bisa terus memilah murid walau para pendiri sudah tiada?",
+      "answer": "Para pendiri menanamkan kecerdasan ke dalam topi itu agar ia bisa memilah murid sendiri."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 16,
+      "question": "Benda apa yang konon dapat muncul dari Sorting Hat bagi Gryffindor sejati yang membutuhkannya?",
+      "answer": "Pedang Gryffindor, yang ditempa dari perak goblin bertatah rubi."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 17,
+      "question": "Murid seperti apa yang hanya ingin diterima Salazar Slytherin di Hogwarts?",
+      "answer": "Hanya murid berdarah murni; ia tidak ingin menerima murid kelahiran Muggle."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 18,
+      "question": "Apa akibat pertengkaran Slytherin dengan Gryffindor soal penerimaan murid?",
+      "answer": "Slytherin akhirnya meninggalkan sekolah yang ikut ia dirikan."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 19,
+      "question": "Menurut legenda, siapa yang dapat membuka Chamber of Secrets?",
+      "answer": "Hanya pewaris sejati Salazar Slytherin yang konon bisa membukanya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 20,
+      "question": "Untuk apa Chamber of Secrets dibuat menurut legenda?",
+      "answer": "Untuk melepas makhluk yang \"membersihkan\" sekolah dari murid yang dianggap tak layak."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 21,
+      "question": "Apa arti Parselmouth, dan pendiri mana yang memiliki kemampuan itu?",
+      "answer": "Orang yang bisa bicara dengan ular; Salazar Slytherin adalah seorang Parselmouth."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 22,
+      "question": "Apa semboyan Hogwarts dan artinya?",
+      "answer": "Draco Dormiens Nunquam Titillandus: jangan pernah menggelitik naga yang sedang tidur."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 23,
+      "question": "Apa isi Klausul 3 Code of Wand Use?",
+      "answer": "Makhluk non-manusia dilarang membawa atau memakai tongkat sihir."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 24,
+      "question": "Apakah goblin memerlukan tongkat untuk bersihir?",
+      "answer": "Tidak, goblin mampu bersihir tanpa tongkat, meski mereka tetap dilarang membawanya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 25,
+      "question": "Apa yang memicu rentetan Goblin Rebellions?",
+      "answer": "Larangan membawa tongkat bagi makhluk non-manusia dan ketimpangan hak antara goblin dan penyihir."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 26,
+      "question": "Pada abad berapa Goblin Rebellions terjadi?",
+      "answer": "Pada abad ke-17 hingga abad ke-18, termasuk pemberontakan tahun 1612."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 27,
+      "question": "Di mana markas pemberontakan goblin tahun 1612?",
+      "answer": "Di sebuah penginapan di desa Hogsmeade, satu-satunya desa penyihir di Inggris."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 28,
+      "question": "Siapakah Urg the Unclean?",
+      "answer": "Salah satu tokoh pemberontakan goblin pada abad ke-18."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 29,
+      "question": "Menurut pandangan goblin, siapa pemilik sejati sebuah benda buatan goblin?",
+      "answer": "Goblin pembuatnya; pembeli hanya dianggap \"menyewa\"."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 30,
+      "question": "Apa yang harus terjadi pada benda buatan goblin setelah pembelinya wafat, menurut goblin?",
+      "answer": "Benda itu harus kembali kepada goblin pembuatnya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 31,
+      "question": "Bagaimana goblin memandang penyihir yang mewariskan benda buatan goblin kepada ahli warisnya?",
+      "answer": "Goblin menganggapnya sebagai pencurian, karena benda itu seharusnya kembali ke pembuatnya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 32,
+      "question": "Sebutkan dua sifat perak goblin terkait karat dan kebersihan!",
+      "answer": "Perak goblin tidak berkarat dan tidak perlu dibersihkan."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 33,
+      "question": "Zat seperti apa yang mau diserap oleh perak goblin?",
+      "answer": "Hanya zat yang membuatnya semakin kuat; perak goblin juga tak perlu dibersihkan."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 34,
+      "question": "Siapa penempa pedang Gryffindor?",
+      "answer": "Raja goblin Ragnuk the First, dari perak goblin bertatah rubi."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 35,
+      "question": "Terbuat dari apa pedang Gryffindor?",
+      "answer": "Dari perak goblin yang tak berkarat, bertatahkan batu rubi."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 36,
+      "question": "Apa perbedaan klaim goblin dan penyihir atas pedang Gryffindor?",
+      "answer": "Goblin menuduh Gryffindor mencurinya, sedangkan penyihir menyebut pedang itu dipesan dan dibayar."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 37,
+      "question": "Kapan Gringotts Wizarding Bank didirikan, dan oleh siapa?",
+      "answer": "Tahun 1474, oleh goblin bernama Gringott; bank ini dijalankan para goblin."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 38,
+      "question": "Di mana letak bank Gringotts?",
+      "answer": "Di Diagon Alley, London; didirikan goblin Gringott pada 1474."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 39,
+      "question": "Berapa Sickle dalam satu Galleon?",
+      "answer": "Satu Galleon bernilai 17 Sickle; koin-koin ini dicetak oleh goblin."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 40,
+      "question": "Berapa Knut dalam satu Sickle?",
+      "answer": "Satu Sickle bernilai 29 Knut, satuan koin terkecil."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 41,
+      "question": "Apa nama bahasa kaum goblin?",
+      "answer": "Gobbledegook, bahasa yang dipakai goblin di antara sesamanya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 42,
+      "question": "Berapa Knut dalam satu Galleon?",
+      "answer": "493 Knut, karena 1 Galleon = 17 Sickle dan 1 Sickle = 29 Knut."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 43,
+      "question": "Mantra apa yang membuat pembakaran penyihir oleh Muggle nyaris sia-sia?",
+      "answer": "Flame-Freezing Charm, sehingga api tak mampu mencelakai penyihir yang dibakar."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 44,
+      "question": "Jika pembakaran nyaris sia-sia, apa yang akhirnya mendorong dunia sihir bersembunyi?",
+      "answer": "Persekusi oleh Muggle yang berlangsung berabad-abad."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 45,
+      "question": "Kapan International Statute of Wizarding Secrecy ditandatangani dan kapan mulai berlaku?",
+      "answer": "Ditandatangani tahun 1689 dan mulai berlaku tahun 1692."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 46,
+      "question": "Siapa yang bertanggung jawab menjaga kerahasiaan sihir di suatu negara menurut Statuta?",
+      "answer": "Pemerintahan sihir negara itu sendiri, di wilayahnya masing-masing."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 47,
+      "question": "Apa isi Klausul 73 Statuta Kerahasiaan?",
+      "answer": "Tiap pemerintahan sihir wajib menyembunyikan makhluk sihir di wilayahnya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 48,
+      "question": "Badan apa yang mendisiplinkan negara yang lalai menjaga kerahasiaan?",
+      "answer": "International Confederation of Wizards (ICW), badan antarbangsa penyihir."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 49,
+      "question": "Apa gelar pemimpin International Confederation of Wizards?",
+      "answer": "Supreme Mugwump; ICW berwenang mendisiplinkan negara yang lalai menjaga kerahasiaan."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 50,
+      "question": "Kapan Kementerian Sihir Inggris berdiri?",
+      "answer": "Tahun 1707, menggantikan Wizards' Council."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 51,
+      "question": "Badan apa yang digantikan Kementerian Sihir pada 1707?",
+      "answer": "Wizards' Council, dewan lama yang dipimpin seorang Chief."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 52,
+      "question": "Siapa Menteri Sihir pertama?",
+      "answer": "Ulick Gamp, saat Kementerian berdiri tahun 1707."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 53,
+      "question": "Pada tahun berapa Werewolf Code of Conduct dibuat?",
+      "answer": "Tahun 1637, lebih dari setengah abad sebelum Statuta Kerahasiaan berlaku."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 54,
+      "question": "Kapan ketiga Unforgivable Curses diklasifikasikan?",
+      "answer": "Tahun 1717, sepuluh tahun setelah Kementerian Sihir berdiri."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 55,
+      "question": "Sebutkan ketiga Unforgivable Curses!",
+      "answer": "Avada Kedavra, Crucio, dan Imperio."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 56,
+      "question": "Apa efek kutukan Avada Kedavra?",
+      "answer": "Membunuh sasarannya; inilah salah satu dari tiga Unforgivable Curses."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 57,
+      "question": "Kutukan tak termaafkan mana yang dipakai untuk menyiksa?",
+      "answer": "Crucio, salah satu dari tiga Unforgivable Curses."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 58,
+      "question": "Apa efek kutukan Imperio?",
+      "answer": "Mengendalikan orang yang terkena sehingga ia menuruti kehendak perapal."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 59,
+      "question": "Apa hukuman bagi penyihir yang memakai Unforgivable Curse pada manusia?",
+      "answer": "Penjara seumur hidup di Azkaban, baik untuk Avada Kedavra, Crucio, maupun Imperio."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 60,
+      "question": "Kapan definisi resmi being ditetapkan?",
+      "answer": "Tahun 1811, sekaligus membagi makhluk menjadi Beast, Being, dan Spirit."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 61,
+      "question": "Menurut definisi 1811, apa yang dimaksud dengan being?",
+      "answer": "Makhluk yang cukup cerdas memahami hukum dunia sihir dan ikut bertanggung jawab membentuknya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 62,
+      "question": "Ke dalam tiga golongan apa makhluk sihir dibagi sejak 1811?",
+      "answer": "Beast, Being, dan Spirit."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 63,
+      "question": "Status apa yang dipilih kaum centaur setelah definisi 1811?",
+      "answer": "Mereka menolak status being dan memilih tetap berstatus beast."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 64,
+      "question": "Kapan Triwizard Tournament didirikan?",
+      "answer": "Sekitar tahun 1294, sebagai kompetisi persahabatan antara tiga sekolah sihir."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 65,
+      "question": "Tiga sekolah mana yang bertanding dalam Triwizard Tournament?",
+      "answer": "Hogwarts, Beauxbatons (Prancis), dan Durmstrang (Eropa utara)."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 66,
+      "question": "Berapa juara yang mewakili tiap sekolah dalam Triwizard?",
+      "answer": "Satu juara per sekolah, sehingga ada tiga juara tiap turnamen."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 67,
+      "question": "Seberapa sering Triwizard digelar dan bagaimana tuan rumahnya ditentukan?",
+      "answer": "Tiap lima tahun, dengan tuan rumah bergilir di antara ketiga sekolah."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 68,
+      "question": "Mengapa Triwizard Tournament dihentikan?",
+      "answer": "Karena korban jiwa terus bertambah; turnamen terakhir digelar tahun 1792."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 69,
+      "question": "Apa yang terjadi pada Triwizard tahun 1792?",
+      "answer": "Seekor cockatrice mengamuk dan melukai ketiga kepala sekolah yang menjadi juri."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 70,
+      "question": "Di mana dan kapan Quidditch lahir?",
+      "answer": "Di Queerditch Marsh, pada abad ke-11."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 71,
+      "question": "Burung apa yang mulai dilepas dalam pertandingan Quidditch sejak 1269?",
+      "answer": "Golden Snidget, dengan hadiah 150 Galleon bagi penangkapnya."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 72,
+      "question": "Mengapa Golden Snidget tidak lagi dipakai dalam Quidditch?",
+      "answer": "Karena nyaris punah, lalu dilindungi oleh Wizards' Council."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 73,
+      "question": "Siapa pencipta Golden Snitch, dan dari desa mana ia berasal?",
+      "answer": "Bowman Wright dari Godric's Hollow, sebagai pengganti Snidget yang dilindungi."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 74,
+      "question": "Mengapa menangkap Golden Snitch bernilai 150 poin?",
+      "answer": "Untuk meneruskan nilai 150 Galleon yang dulu dihadiahkan bagi penangkap Golden Snidget."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 75,
+      "question": "Sejak tahun berapa Quidditch World Cup digelar, dan seberapa sering?",
+      "answer": "Sejak 1473, tiap empat tahun sekali."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 76,
+      "question": "Siapa pendiri desa Hogsmeade?",
+      "answer": "Hengist of Woodcroft, penyihir abad pertengahan yang lari dari persekusi Muggle."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 77,
+      "question": "Mengapa Hengist of Woodcroft mendirikan Hogsmeade?",
+      "answer": "Ia melarikan diri dari persekusi Muggle dan membangun permukiman khusus penyihir."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 78,
+      "question": "Apa keistimewaan Hogsmeade dibanding desa lain di Inggris?",
+      "answer": "Hogsmeade satu-satunya desa di Inggris yang seluruh penduduknya penyihir."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 79,
+      "question": "Bangunan Hogsmeade mana yang konon dulunya rumah Hengist of Woodcroft?",
+      "answer": "The Three Broomsticks, menurut cerita turun-temurun."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 80,
+      "question": "Pub Hogsmeade mana yang terkenal remang dan tertutup?",
+      "answer": "The Hog's Head, berbeda dengan The Three Broomsticks yang konon bekas rumah Hengist."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 81,
+      "question": "Di negara mana sekolah sihir Beauxbatons berada?",
+      "answer": "Di Prancis; Beauxbatons adalah salah satu peserta Triwizard Tournament."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 82,
+      "question": "Apa yang diketahui tentang letak Durmstrang?",
+      "answer": "Di Eropa utara, tetapi letak pastinya dirahasiakan."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 83,
+      "question": "Sekolah sihir mana yang terbesar di dunia, dan di mana letaknya?",
+      "answer": "Uagadou, di Mountains of the Moon, Uganda."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 84,
+      "question": "Bidang apa saja yang membuat Uagadou terkenal?",
+      "answer": "Sihir tanpa tongkat, Astronomi, Alkimia, dan transfigurasi diri."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 85,
+      "question": "Di mana Ilvermorny berada dan kapan didirikan?",
+      "answer": "Di Gunung Greylock, Massachusetts; berdiri abad ke-17."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 86,
+      "question": "Sebutkan empat asrama Ilvermorny!",
+      "answer": "Horned Serpent, Wampus, Thunderbird, dan Pukwudgie."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 87,
+      "question": "Di mana Castelobruxo berada, dan seperti apa sekolah itu terlihat bagi Muggle?",
+      "answer": "Di hutan Amazon, Brasil; bagi Muggle sekolah itu tampak seperti reruntuhan."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 88,
+      "question": "Dalam bidang apa Castelobruxo unggul?",
+      "answer": "Herbologi dan Magizoologi; sekolah ini berada di hutan Amazon, Brasil."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 89,
+      "question": "Di mana Mahoutokoro berada?",
+      "answer": "Di pulau vulkanik Minami Iwo Jima, Jepang."
+    },
+    {
+      "subject": "History of Magic",
+      "number": 90,
+      "question": "Apa keunikan jubah murid Mahoutokoro?",
+      "answer": "Jubahnya membesar mengikuti tubuh murid dan berubah warna seiring prestasinya."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 1,
+      "question": "Kapan dan di mana kelas Astronomi di Hogwarts diadakan?",
+      "answer": "Pada malam hari di puncak Astronomy Tower, menara tertinggi kastil."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 2,
+      "question": "Alat pengamatan apa yang wajib dimiliki murid Astronomi sejak tahun pertama?",
+      "answer": "Sebuah teleskop ; alat ini wajib dibawa sejak tahun pertama."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 3,
+      "question": "Sampai jenjang apa Astronomi menjadi pelajaran inti, dan apa saja bagian ujiannya?",
+      "answer": "Sampai O.W.L. ; ujiannya terdiri atas teori tertulis dan praktik malam memetakan langit."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 4,
+      "question": "Seorang murid ingin membaca nasibnya dari bintang. Apakah itu termasuk pelajaran Astronomi?",
+      "answer": "Tidak. Membaca nasib dari bintang termasuk Divination, bukan Astronomi."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 5,
+      "question": "Makhluk apa yang terkenal ahli membaca gerak planet untuk menafsirkan nasib?",
+      "answer": "Para centaur ; keahlian mereka itu termasuk Divination."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 6,
+      "question": "Apa perbedaan teleskop refraktor dan teleskop reflektor?",
+      "answer": "Refraktor mengumpulkan cahaya dengan lensa, sedangkan reflektor memakai cermin."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 7,
+      "question": "Siapa ilmuwan yang mengamati langit dengan teleskop refraktor pada tahun 1609?",
+      "answer": "Galileo , dengan teleskop berlensa (refraktor)."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 8,
+      "question": "Siapa pembuat teleskop reflektor pada tahun 1668, dan apa kelebihannya?",
+      "answer": "Isaac Newton ; teleskop bercermin ini bebas dari pinggiran warna."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 9,
+      "question": "Di mana refraktor terbesar di dunia, dan berapa ukuran lensanya?",
+      "answer": "Di observatorium Yerkes (1897), dengan lensa berukuran 40 inci ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 10,
+      "question": "Apa kelebihan pelat foto dibanding mata dalam mengamati bintang?",
+      "answer": "Pelat foto dapat merekam bintang yang terlalu redup untuk dilihat mata."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 11,
+      "question": "Proyek apa yang sejak tahun 1887 memotret seluruh langit?",
+      "answer": "Proyek Carte du Ciel, yang memotret seluruh langit sejak 1887."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 12,
+      "question": "Matahari tergolong benda langit apa, dan apa perannya bagi tata surya?",
+      "answer": "Matahari adalah sebuah bintang dan menjadi pusat tata surya."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 13,
+      "question": "Berapa kira-kira jarak Bumi ke Matahari, dan berapa lama cahayanya sampai ke Bumi?",
+      "answer": "Sekitar 150 juta km ; cahaya Matahari tiba dalam sekitar 8 menit ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 14,
+      "question": "Peristiwa langit apa pada tahun 1874 dan 1882 yang dipakai untuk mengukur ulang jarak Matahari?",
+      "answer": "Transit Venus pada tahun 1874 dan 1882."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 15,
+      "question": "Apa akibat rotasi dan revolusi Bumi?",
+      "answer": "Rotasi (±24 jam) menimbulkan siang dan malam ; revolusi (±365¼ hari) menandai satu tahun ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 16,
+      "question": "Dari mana asal tahun kabisat?",
+      "answer": "Dari sisa ¼ hari pada setiap revolusi Bumi (±365¼ hari) yang dikumpulkan."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 17,
+      "question": "Apa penyebab terjadinya musim di Bumi?",
+      "answer": "Sumbu Bumi yang miring ±23,5° , bukan jarak Bumi ke Matahari."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 18,
+      "question": "Kapan Bumi berada paling dekat dengan Matahari, dan apa artinya bagi penyebab musim?",
+      "answer": "Pada awal Januari ; jadi musim tidak disebabkan oleh jarak ke Matahari."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 19,
+      "question": "Kapan terjadinya solstis?",
+      "answer": "Sekitar 21 Juni dan 21 Desember ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 20,
+      "question": "Apa yang istimewa dari hari ekuinoks, dan kapan terjadinya?",
+      "answer": "Panjang siang sama dengan malam; terjadi sekitar 21 Maret dan 23 September ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 21,
+      "question": "Sebutkan urutan fase Bulan dari bulan baru sampai purnama, dan berapa lama satu siklusnya.",
+      "answer": "Bulan baru → sabit → paruh → cembung → purnama ; satu siklus sekitar 29,5 hari ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 22,
+      "question": "Mengapa dari Bumi kita selalu melihat sisi Bulan yang sama?",
+      "answer": "Karena lama rotasi Bulan sama dengan lama revolusinya mengelilingi Bumi."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 23,
+      "question": "Makhluk apa di dunia sihir yang berubah wujud saat bulan purnama?",
+      "answer": "Manusia serigala ; karena itu fase purnama penting diketahui penyihir."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 24,
+      "question": "Kapan dan bagaimana gerhana Matahari terjadi, dan apa yang tampak saat gerhana total?",
+      "answer": "Saat bulan baru , Bulan di antara Matahari dan Bumi; saat total tampak korona."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 25,
+      "question": "Kapan gerhana Bulan terjadi, dan seperti apa Bulan tampak?",
+      "answer": "Saat purnama , ketika Bumi berada di antara Matahari dan Bulan; Bulan tampak kemerahan ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 26,
+      "question": "Mengapa gerhana tidak terjadi setiap bulan?",
+      "answer": "Karena orbit Bulan miring sekitar 5° , sehingga ketiganya jarang tepat sejajar."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 27,
+      "question": "Apa penyebab utama pasang surut air laut?",
+      "answer": "Terutama gravitasi Bulan ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 28,
+      "question": "Kapan terjadi pasang purnama dan pasang perbani?",
+      "answer": "Pasang purnama (tertinggi) saat bulan baru/purnama ; pasang perbani (terendah) saat paruh ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 29,
+      "question": "Sebutkan urutan delapan planet dari yang terdekat dengan Matahari.",
+      "answer": "Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 30,
+      "question": "Planet mana saja yang termasuk planet kebumian (berbatu), dan mana yang planet raksasa?",
+      "answer": "Kebumian: Merkurius, Venus, Bumi, Mars. Raksasa: Jupiter, Saturnus, Uranus, Neptunus."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 31,
+      "question": "Apa yang terletak di antara orbit planet kebumian dan planet raksasa?",
+      "answer": "Sabuk asteroid , di antara orbit Mars dan Jupiter."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 32,
+      "question": "Siapa penemu Uranus, kapan, dan mengapa penemuannya istimewa?",
+      "answer": "William Herschel (1781); Uranus adalah planet pertama yang ditemukan dengan teleskop."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 33,
+      "question": "Bagaimana Neptunus ditemukan pada tahun 1846?",
+      "answer": "Posisinya diramalkan lewat hitungan dari gangguan orbit Uranus, lalu planetnya dilihat dengan teleskop."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 34,
+      "question": "Siapa yang meramalkan posisi Neptunus, dan siapa yang pertama melihatnya?",
+      "answer": "Diramalkan Le Verrier (juga Adams), lalu dilihat Galle di Berlin."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 35,
+      "question": "Apa yang dimaksud dengan canali di Mars?",
+      "answer": "Garis-garis di Mars yang digambar Schiaparelli pada tahun 1877 ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 36,
+      "question": "Bagaimana Lowell menafsirkan canali Mars pada 1890-an?",
+      "answer": "Ia yakin canali adalah saluran buatan , meski banyak astronom meragukannya."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 37,
+      "question": "Planet apa yang terkecil dan terdekat dengan Matahari, dan berapa lama setahunnya?",
+      "answer": "Merkurius ; satu tahunnya hanya 88 hari ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 38,
+      "question": "Planet apa yang paling terang dan dijuluki \"Bintang Fajar\" atau \"Bintang Senja\"?",
+      "answer": "Venus , planet paling terang di langit."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 39,
+      "question": "Mengapa permukaan Venus tidak pernah terlihat melalui teleskop?",
+      "answer": "Karena Venus tertutup awan tebal ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 40,
+      "question": "Siapa yang mengamati fase-fase Venus, dan pada tahun berapa?",
+      "answer": "Galileo , pada tahun 1610 ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 41,
+      "question": "Apa julukan Mars, dan apa yang tampak putih di kutubnya?",
+      "answer": "\"Planet Merah \"; di kutubnya tampak tudung es ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 42,
+      "question": "Apa nama dua bulan Mars, siapa penemunya, dan kapan?",
+      "answer": "Phobos dan Deimos, ditemukan Asaph Hall pada tahun 1877 ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 43,
+      "question": "Planet apa yang terbesar di tata surya, dan berapa lama rotasinya?",
+      "answer": "Jupiter ; ia berotasi sekali dalam sekitar 10 jam ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 44,
+      "question": "Sebutkan empat bulan Jupiter yang ditemukan Galileo pada tahun 1610.",
+      "answer": "Io, Europa, Ganymede, dan Callisto."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 45,
+      "question": "Bulan Jupiter apa yang ditemukan Barnard pada tahun 1892?",
+      "answer": "Amalthea, bulan kelima Jupiter yang dikenal."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 46,
+      "question": "Ciri apa pada Jupiter yang tampak mencolok sejak tahun 1878?",
+      "answer": "Bintik Merah Besar ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 47,
+      "question": "Terbuat dari apakah cincin Saturnus menurut Maxwell?",
+      "answer": "Dari partikel kecil yang tak terhitung jumlahnya."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 48,
+      "question": "Apa nama bulan Saturnus yang ditemukan Huygens pada tahun 1655?",
+      "answer": "Titan."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 49,
+      "question": "Sebutkan empat bulan Uranus.",
+      "answer": "Titania, Oberon, Ariel, dan Umbriel."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 50,
+      "question": "Planet apa yang terjauh dari Matahari, dan apa nama bulannya?",
+      "answer": "Neptunus ; bulannya bernama Triton."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 51,
+      "question": "Apa yang dimaksud dengan asteroid?",
+      "answer": "Planet kecil yang beredar di sabuk asteroid antara Mars dan Jupiter."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 52,
+      "question": "Asteroid apa yang pertama kali ditemukan, oleh siapa, dan kapan?",
+      "answer": "Ceres , oleh Piazzi pada 1 Januari 1801 ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 53,
+      "question": "Sebutkan tiga asteroid yang ditemukan sesudah Ceres.",
+      "answer": "Pallas, Juno , dan Vesta ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 54,
+      "question": "Apa dua bagian komet yang tampak dari Bumi?",
+      "answer": "Kepala bercahaya (koma) dan ekor ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 55,
+      "question": "Kapan ekor komet tumbuh, dan ke mana arahnya?",
+      "answer": "Saat komet mendekati Matahari ; ekornya selalu menjauhi Matahari ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 56,
+      "question": "Ramalan apa yang membuat nama Halley dipakai untuk sebuah komet?",
+      "answer": "Halley meramalkan komet itu akan kembali tahun 1758 , dan ramalannya terbukti."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 57,
+      "question": "Berapa periode Komet Halley, kapan terakhir terlihat, dan kapan diperkirakan kembali?",
+      "answer": "Sekitar 76 tahun ; terakhir terlihat 1835 , diperkirakan kembali tahun 1910 ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 58,
+      "question": "Apa perbedaan meteoroid, meteor, dan meteorit?",
+      "answer": "Meteoroid: batu angkasa; meteor (\"bintang jatuh\"): jejaknya yang terbakar di udara; meteorit: sisanya di tanah."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 59,
+      "question": "Meteorit umumnya terdiri atas bahan apa?",
+      "answer": "Batu atau besi ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 60,
+      "question": "Apa penyebab terjadinya hujan meteor?",
+      "answer": "Bumi melewati jejak debu komet ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 61,
+      "question": "Apa yang dimaksud dengan radian pada hujan meteor?",
+      "answer": "Satu titik di langit tempat meteor seolah memancar ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 62,
+      "question": "Kapan hujan meteor Perseid dan Leonid terjadi?",
+      "answer": "Perseid pada bulan Agustus , Leonid pada bulan November ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 63,
+      "question": "Apa perbedaan bintang dan planet?",
+      "answer": "Bintang adalah bola gas pijar yang bercahaya sendiri; planet hanya memantulkan cahaya."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 64,
+      "question": "Apa yang ditunjukkan oleh warna sebuah bintang?",
+      "answer": "Suhunya : putih-kebiruan terpanas, kuning (seperti Matahari) sedang, merah lebih dingin."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 65,
+      "question": "Bintang A bermagnitudo 1 dan bintang B bermagnitudo 4. Mana yang lebih terang?",
+      "answer": "Bintang A, karena makin kecil angka magnitudo, makin terang bintangnya."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 66,
+      "question": "Apa yang dimaksud dengan paralaks bintang?",
+      "answer": "Pergeseran kecil posisi bintang saat Bumi berada di sisi berlawanan orbitnya ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 67,
+      "question": "Siapa yang pertama berhasil mengukur jarak sebuah bintang, dan bintang apa?",
+      "answer": "Bessel , untuk bintang 61 Cygni pada tahun 1838."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 68,
+      "question": "Bintang apa yang terdekat yang dikenal, dan berapa jauhnya?",
+      "answer": "Alpha Centauri , lebih dari 4 tahun cahaya."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 69,
+      "question": "Apa itu tahun cahaya?",
+      "answer": "Jarak yang ditempuh cahaya dalam setahun , sekitar 9,46 triliun km."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 70,
+      "question": "Apa itu garis Fraunhofer, dan apa yang ditunjukkannya?",
+      "answer": "Garis-garis pada spektrum cahaya yang diurai prisma; tiap garis menandai unsur kimia ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 71,
+      "question": "Unsur apa yang ditemukan di Matahari pada tahun 1868 sebelum ditemukan di Bumi?",
+      "answer": "Helium ; di Bumi baru ditemukan tahun 1895."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 72,
+      "question": "Apa sebenarnya pita cahaya Bima Sakti?",
+      "answer": "Kumpulan bintang tak terhitung , seperti diamati Galileo."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 73,
+      "question": "Nebula apa yang terbukti berupa awan gas?",
+      "answer": "Nebula Orion ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 74,
+      "question": "Apa yang masih menjadi teka-teki tentang nebula spiral seperti Andromeda?",
+      "answer": "Sifatnya : apa sebenarnya nebula spiral itu belum diketahui."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 75,
+      "question": "Berapa rasi klasik yang dicatat Ptolemeus, dan siapa yang menambah rasi selatan?",
+      "answer": "48 rasi ; rasi selatan ditambahkan pelaut Belanda dan Lacaille."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 76,
+      "question": "Apa itu zodiak dan ekliptika?",
+      "answer": "Zodiak: 12 rasi dari Aries sampai Pisces di sepanjang ekliptika , lintasan tahunan Matahari."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 77,
+      "question": "Bagaimana cara menemukan Polaris di langit?",
+      "answer": "Ikuti garis dua bintang ujung Big Dipper; garis itu menunjuk Polaris."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 78,
+      "question": "Apa hubungan tinggi Polaris di atas cakrawala dengan lintang pengamat?",
+      "answer": "Tinggi Polaris sama dengan lintang pengamat."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 79,
+      "question": "Mengapa bintang kutub tidak selalu Polaris, dan bintang apa yang kelak menggantikannya?",
+      "answer": "Karena presesi sumbu Bumi (±26.000 tahun); kelak Vega menjadi bintang kutub."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 80,
+      "question": "Rasi apa yang memuat Big Dipper, dan apa arti namanya?",
+      "answer": "Ursa Major , artinya Beruang Besar."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 81,
+      "question": "Mengapa Big Dipper di Ursa Major dapat diamati kapan saja di malam cerah dari Skotlandia?",
+      "answer": "Karena di Skotlandia Big Dipper tak pernah terbenam ."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 82,
+      "question": "Di rasi apa Polaris berada?",
+      "answer": "Di Ursa Minor (Beruang Kecil), di ujung ekornya."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 83,
+      "question": "Rasi apa yang berbentuk huruf W atau M, dan apa arti namanya?",
+      "answer": "Cassiopeia , sang Ratu."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 84,
+      "question": "Apa ciri khas rasi Orion sang Pemburu?",
+      "answer": "Sabuk 3 bintang , dengan Betelgeuse yang merah dan Rigel yang biru."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 85,
+      "question": "Bintang apa yang paling terang di langit malam, dan di rasi apa letaknya?",
+      "answer": "Sirius, di rasi Canis Major (Anjing Besar)."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 86,
+      "question": "Di rasi apa terdapat Pleiades (Bintang Tujuh) dan Aldebaran?",
+      "answer": "Di rasi Taurus , sang Banteng."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 87,
+      "question": "Rasi apa yang hewannya menjadi lambang Gryffindor?",
+      "answer": "Leo , sang Singa."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 88,
+      "question": "Bintang merah apa yang terkenal di rasi Scorpius (Kalajengking)?",
+      "answer": "Antares."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 89,
+      "question": "Rasi apa yang dijuluki \"Salib Utara\", dan apa bintang terangnya?",
+      "answer": "Cygnus (Angsa); bintang terangnya Deneb."
+    },
+    {
+      "subject": "Astronomy",
+      "number": 90,
+      "question": "Mengapa Crux (Salib Selatan) tidak bisa dipakai murid Hogwarts sebagai penunjuk arah?",
+      "answer": "Crux memang penunjuk arah selatan, tetapi tak terlihat dari Britania ."
+    }
+  ]
+}
