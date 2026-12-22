@@ -332,6 +332,59 @@
     });
   }
 
+  let journeyModalObserver = null;
+  function setupJourneyModal() {
+    journeyModalObserver?.disconnect();
+    const modal = document.getElementById('journeyModal');
+    if (!modal) return;
+    const dialog = modal.querySelector('.journey-modal-card');
+    const sentinel = document.getElementById('journeyModalSentinel');
+    const open = () => {
+      if (!modal.hidden) return;
+      modal.hidden = false;
+      document.body.classList.add('journey-modal-open');
+      dialog?.focus({ preventScroll: true });
+    };
+    const close = () => {
+      modal.hidden = true;
+      document.body.classList.remove('journey-modal-open');
+    };
+    if ('IntersectionObserver' in window && sentinel) {
+      journeyModalObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          open();
+          journeyModalObserver?.disconnect();
+        }
+      }, { rootMargin: '0px 0px 80px 0px' });
+      journeyModalObserver.observe(sentinel);
+    } else {
+      const checkEnd = () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 180) {
+          open();
+          window.removeEventListener('scroll', checkEnd);
+        }
+      };
+      window.addEventListener('scroll', checkEnd, { passive: true });
+    }
+    if (!document.documentElement.dataset.journeyModalDelegated) {
+      document.documentElement.dataset.journeyModalDelegated = 'true';
+      document.addEventListener('click', event => {
+        const activeModal = document.getElementById('journeyModal');
+        if (activeModal && event.target.closest('[data-journey-close]')) {
+          activeModal.hidden = true;
+          document.body.classList.remove('journey-modal-open');
+        }
+      });
+      document.addEventListener('keydown', event => {
+        const activeModal = document.getElementById('journeyModal');
+        if (event.key === 'Escape' && activeModal && !activeModal.hidden) {
+          activeModal.hidden = true;
+          document.body.classList.remove('journey-modal-open');
+        }
+      });
+    }
+  }
+
   let navigationInProgress = false;
   async function navigateTo(url, push = true, animate = true, force = false) {
     const target = new URL(url, window.location.href);
@@ -368,6 +421,8 @@
         await ensureStudyData(target.href);
         renderStudy();
       }
+      if (document.getElementById('welcomeLetter')) welcomeLetterTurning = false;
+      setupJourneyModal();
       animateCredits(document);
       installReadingCue();
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -419,6 +474,28 @@
   }
   window.addEventListener('scroll', updateReadingRail, { passive: true });
   window.addEventListener('popstate', () => navigateTo(location.href, false, false, true));
+
+  let welcomeLetterTurning = false;
+  const openFromWelcomeLetter = () => {
+    const letter = document.getElementById('welcomeLetter');
+    if (!letter || welcomeLetterTurning) return;
+    welcomeLetterTurning = true;
+    letter.classList.add('letter-is-writing');
+    letter.setAttribute('aria-busy', 'true');
+    document.querySelector('.letter-interaction-hint')?.classList.add('is-fading');
+    window.setTimeout(() => navigateTo('cinematic-rules.html', true, true), 1450);
+  };
+  document.addEventListener('click', event => {
+    if (!event.target.closest('#welcomeLetter')) return;
+    event.preventDefault();
+    openFromWelcomeLetter();
+  });
+  document.addEventListener('keydown', event => {
+    const letter = event.target.closest('#welcomeLetter');
+    if (!letter || !['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    openFromWelcomeLetter();
+  });
 
   document.addEventListener('click', event => {
     const railButton = event.target.closest('[data-reading-dir]');
@@ -539,5 +616,6 @@
     window.setTimeout(proceedToWelcome, 2350);
   }
 
+  setupJourneyModal();
   renderStudy();
 })();

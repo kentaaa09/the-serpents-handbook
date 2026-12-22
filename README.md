@@ -208,3 +208,22 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Kept the subject-specific notes, exercises, and answer keys inside each individual subject page.
 - Kept the underlying library and question-bank files in the project for safety; they are simply no longer promoted from the home page.
 - Renumbered Student Life from Chapter III to Chapter II.
+
+
+## V22 — Paper chapter separators and end-of-rules popup
+- Replaced the full-width “Ready to begin?” block at the bottom of the cinematic/rules page with a centered modal popup.
+- The popup appears when the reader reaches the end of the rules page; it can be dismissed with the close button, backdrop click, or Escape. It no longer occupies document space as a large bottom section.
+- Added a parchment-inspired chapter separator between Chapter I (Classes & Lessons) and Chapter II (Student Life) on the handbook home page.
+- Added the same separator between the cinematic video introduction and the rules section.
+- Styled the separator with fine gold paper lines, small ornamental marks, and a subtle “TURN THE PAGE” label; responsive on mobile.
+- JavaScript syntax and expected markup placement verified.
+
+
+## V23 — Interactive welcome letter and book-like page progression
+- Removed the separate lower “Your Journey Begins Here” CTA from the welcome page. The welcome letter itself is now the interaction surface.
+- Added a visible instruction above the letter: “KLIK SURAT UNTUK MELANJUTKAN”.
+- Clicking or keyboard-activating the letter triggers an ink-reveal animation and a subtle page-lift, then automatically turns to `cinematic-rules.html` using the existing book page-turn transition.
+- Added parchment separators between each OOC/rules chapter and before the server information, in addition to the existing video-to-rules separator and the home page chapter divider.
+- Fixed the “Ready to begin?” popup initialization so it is set up on initial load and after SPA page navigation; it no longer depends on a subject-study page being open.
+- Kept the bottom-of-rules content as a centered popup rather than a full-width bottom section.
+- Verified JavaScript syntax and key markup: welcome letter trigger, removal of lower welcome CTA, modal setup, and all eight rule chapters with page separators.

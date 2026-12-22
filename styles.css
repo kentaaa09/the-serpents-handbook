@@ -1066,3 +1066,111 @@ button,a{ -webkit-tap-highlight-color:transparent}
  .rule-card{padding:17px 16px;grid-template-columns:32px minmax(0,1fr);gap:10px}
  .rule-body p{font-size:15px;line-height:1.6}
 }
+
+/* ===== V22: paper chapter separators and end-of-rules modal ===== */
+.paper-chapter-divider{
+  width:min(1120px,calc(100% - 48px));margin:0 auto;
+  min-height:92px;display:flex;align-items:center;justify-content:center;gap:18px;
+  position:relative;color:#c9b77f;
+}
+.paper-chapter-divider::before,.paper-chapter-divider::after{
+  content:"";position:absolute;left:0;right:0;height:1px;top:50%;
+  background:linear-gradient(90deg,transparent,rgba(193,174,126,.55) 12%,rgba(193,174,126,.55) 88%,transparent);
+}
+.paper-chapter-divider::after{
+  top:calc(50% + 5px);left:8%;right:8%;opacity:.28;
+}
+.paper-divider-line{height:1px;flex:1;max-width:180px;background:rgba(193,174,126,.48)}
+.paper-divider-mark{z-index:1;font-size:13px;color:#d6c28c;background:#0a1c14;padding:0 3px}
+.paper-divider-label{
+  z-index:1;background:#0a1c14;padding:5px 9px;
+  font:9px/1.4 Cinzel,Georgia,serif;letter-spacing:2px;color:#b9b49a;
+}
+.journey-modal[hidden]{display:none!important}
+.journey-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px}
+.journey-modal-backdrop{position:absolute;inset:0;background:rgba(1,8,5,.78)}
+.journey-modal-card{
+  width:min(620px,100%);position:relative;z-index:1;text-align:center;
+  padding:clamp(30px,5vw,54px);border:1px solid rgba(197,174,119,.78);
+  outline:1px solid rgba(197,174,119,.2);outline-offset:6px;
+  background:radial-gradient(ellipse at 50% 0%,#173629 0%,#0b1d15 65%,#08150f 100%);
+  box-shadow:0 24px 80px rgba(0,0,0,.55);
+  animation:journeyModalIn .38s cubic-bezier(.2,.75,.25,1) both;
+}
+.journey-modal-card::before,.journey-modal-card::after{
+  content:"✦";position:absolute;top:50%;transform:translateY(-50%);
+  color:#c9b77f;font-size:13px
+}
+.journey-modal-card::before{left:18px}.journey-modal-card::after{right:18px}
+.journey-modal-card h2{margin:8px 0 14px;color:#f0ecdf;font-family:Georgia,serif;font-variant:small-caps;font-size:clamp(30px,5vw,42px)}
+.journey-modal-card>p:not(.eyebrow){max-width:490px;margin:0 auto 24px;color:#d2d8cf;line-height:1.8}
+.journey-modal-card .eyebrow{color:#c8b783;letter-spacing:2px;font-size:10px}
+.journey-modal-card .intro-continue{display:inline-flex;justify-content:center;align-items:center;gap:22px;min-width:min(100%,300px);padding:16px 22px;border:1px solid #c9b77f;color:#e8e2cf;text-decoration:none;letter-spacing:1.5px;font-size:11px}
+.journey-modal-card .intro-continue:hover{background:#e8e2cf;color:#10251b}
+.journey-modal-close{position:absolute;right:12px;top:9px;border:0;background:transparent;color:#d9d0b5;font-size:27px;line-height:1;cursor:pointer;padding:6px 10px}
+body.journey-modal-open{overflow:hidden}
+@keyframes journeyModalIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){
+ .paper-chapter-divider{width:calc(100% - 30px);min-height:72px;gap:8px}
+ .paper-divider-label{font-size:8px;letter-spacing:1.3px}
+ .journey-modal{padding:16px}
+ .journey-modal-card{padding:38px 24px}
+}
+@media(prefers-reduced-motion:reduce){.journey-modal-card{animation:none}}
+
+/* ===== V23: interactive welcome letter and page separators ===== */
+.letter-interaction-hint{
+  margin:18px auto 14px;text-align:center;
+  color:#c7b783;font:9px/1.6 Cinzel,Georgia,serif;
+  letter-spacing:2px;opacity:.9;transition:opacity .35s,transform .35s;
+}
+.letter-interaction-hint.is-fading{opacity:0;transform:translateY(-5px)}
+.welcome-letter{
+  position:relative;cursor:pointer;outline:none;
+  transform-origin:left center;
+  transition:box-shadow .3s,border-color .3s,transform .3s;
+}
+.welcome-letter::after{
+  content:"";position:absolute;inset:9px;border:1px solid rgba(151,128,82,.18);
+  pointer-events:none;transition:border-color .3s;
+}
+.welcome-letter:hover,.welcome-letter:focus-visible{
+  border-color:#c9b77f;box-shadow:0 14px 38px rgba(0,0,0,.22),0 0 0 2px rgba(201,183,127,.12);
+}
+.welcome-letter:hover::after,.welcome-letter:focus-visible::after{border-color:rgba(151,128,82,.42)}
+.welcome-letter::before{
+  content:"✦";position:absolute;right:24px;bottom:18px;
+  color:#a38d5c;font-size:12px;opacity:.65;transition:transform .4s,opacity .4s;
+}
+.welcome-letter.letter-is-writing{
+  pointer-events:none;animation:letterPageLift 1.35s cubic-bezier(.4,0,.2,1) both;
+}
+.welcome-letter.letter-is-writing::before{transform:translate(16px,-10px) rotate(90deg);opacity:0}
+.welcome-letter.letter-is-writing .page-top,
+.welcome-letter.letter-is-writing .script,
+.welcome-letter.letter-is-writing h2,
+.welcome-letter.letter-is-writing>p:not(.script),
+.welcome-letter.letter-is-writing .page-bottom{
+  animation:inkWrite .55s ease both;
+}
+.welcome-letter.letter-is-writing .script{animation-delay:.05s}
+.welcome-letter.letter-is-writing h2{animation-delay:.14s}
+.welcome-letter.letter-is-writing>p:nth-of-type(2){animation-delay:.22s}
+.welcome-letter.letter-is-writing>p:nth-of-type(3){animation-delay:.30s}
+.welcome-letter.letter-is-writing>p:nth-of-type(4){animation-delay:.38s}
+.welcome-letter.letter-is-writing>p:nth-of-type(5){animation-delay:.46s}
+.welcome-letter.letter-is-writing .sign{animation-delay:.54s}
+.welcome-letter.letter-is-writing .page-bottom{animation-delay:.62s}
+@keyframes inkWrite{from{opacity:.15;filter:blur(1.5px);transform:translateY(5px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@keyframes letterPageLift{0%{transform:perspective(1400px) rotateY(0) translateX(0)}45%{transform:perspective(1400px) rotateY(-5deg) translateX(-8px)}100%{transform:perspective(1400px) rotateY(-13deg) translateX(-22px);opacity:.18}}
+.paper-chapter-divider-compact{min-height:62px;width:min(960px,calc(100% - 40px))}
+.paper-chapter-divider-compact .paper-divider-label{font-size:8px;letter-spacing:1.5px}
+@media(max-width:700px){
+ .letter-interaction-hint{font-size:8px;letter-spacing:1.4px}
+ .welcome-letter::after{inset:6px}
+ .paper-chapter-divider-compact{min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-letter.letter-is-writing{animation:none;opacity:.5}
+ .welcome-letter.letter-is-writing *{animation:none!important}
+}
