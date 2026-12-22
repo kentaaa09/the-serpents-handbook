@@ -1,23 +1,20 @@
 # The Serpent's Handbook
 
-Website statis untuk handbook Slytherin Hogwarts RP.
+Website panduan digital bertema Slytherin, dibangun dengan HTML, CSS, dan JavaScript.
 
-## Menjalankan secara lokal
-1. Ekstrak folder project.
-2. Buka `index.html` di browser, atau jalankan local server (misalnya VS Code Live Server).
+## Halaman
+- `index.html` — halaman utama
+- `welcome.html` — surat sambutan
+- `slytherin.html` — identitas dan nilai Slytherin
+- `subjects.html` — daftar tujuh mata pelajaran
+- `herbology.html`, `transfiguration.html`, `creatures.html`, `defence.html`, `potions.html`, `history.html`, `astronomy.html` — halaman khusus mata pelajaran
+- `student-guide.html` — panduan siswa
+- `library.html` — perpustakaan dan tautan dokumen referensi
+- `styles.css` — desain responsif
+- `app.js` — navigasi mobile
 
-## Deploy ke Vercel
-1. Buat repository GitHub dan unggah seluruh isi folder ini.
-2. Masuk ke Vercel, pilih **Add New → Project**.
-3. Import repository GitHub.
-4. Framework preset: **Other**. Build command dan output directory dapat dikosongkan untuk situs statis.
-5. Klik Deploy.
+## Upload GitHub
+Ekstrak ZIP. Unggah seluruh isi folder `the-serpents-handbook` ke repository GitHub (bukan file ZIP). Jika repository terhubung ke Vercel, deployment akan berjalan setelah commit.
 
-## Mengubah konten
-- Isi halaman buku: edit objek `pages` di `app.js`.
-- Mata pelajaran: edit kartu pada bagian `subjects-section` di `index.html`, lalu deskripsinya di `app.js`.
-- Aturan dan dokumen: ganti placeholder di `index.html` dengan peraturan resmi dan tautan PDF komunitas.
-- Warna dan tampilan: edit variabel CSS di awal `styles.css`.
-
-## Catatan
-Ini adalah versi pertama / starter. Konten aturan, materi, jadwal, dan dokumen masih berupa contoh/placeholder dan harus diverifikasi oleh pengelola Hogwarts RP sebelum dipublikasikan. Lambang dekoratif saat ini berupa simbol tipografi, bukan lambang resmi Hogwarts.
+## Catatan sumber
+Tautan PDF pada `library.html` masih mengarah ke dokumen referensi asli edisi Gryffindor. Materi belum diklaim sebagai edisi Slytherin. Halaman mata pelajaran berisi pengantar awal; rincian lengkap dan bank soal perlu ditransformasikan serta diverifikasi dari dokumen sumber.
