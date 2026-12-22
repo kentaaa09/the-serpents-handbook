@@ -289,16 +289,118 @@
     });
   }
 
-  function navigateTo(url) {
+  let navigationInProgress = false;
+  async function navigateTo(url, push = true, animate = true, force = false) {
     const target = new URL(url, window.location.href);
-    if (target.origin !== window.location.origin) return;
-    if (target.href === window.location.href) return;
-    // Use the browser's native document lifecycle. This guarantees that each page's
-    // scripts, lesson data, and page-specific CSS initialize in their proper order.
-    const turn = showPageTurn();
-    window.setTimeout(() => { window.location.assign(target.href); }, 220);
+    if (target.origin !== window.location.origin || (!force && target.href === window.location.href) || navigationInProgress) return;
+    navigationInProgress = true;
+    try {
+      const response = await fetch(target.href, { headers: { 'X-Requested-With': 'SerpentBook' } });
+      if (!response.ok) throw new Error(`Page request failed: ${response.status}`);
+      const html = await response.text();
+      const parsed = new DOMParser().parseFromString(html, 'text/html');
+      const incomingPlayer = parsed.querySelector('#musicPlayer');
+      const incomingChildren = [...parsed.body.children].filter(node =>
+        !node.matches('#musicPlayer, #pageTurn, script, #readingCue')
+      );
+      const turnPromise = animate ? showPageTurn() : Promise.resolve();
+      // Preserve the current audio element/player; replace only the reading surface.
+      [...document.body.children].forEach(node => {
+        if (!node.matches('#musicPlayer, #pageTurn')) node.remove();
+      });
+      document.body.className = parsed.body.className;
+      if (document.body.classList.contains('slytherin-landing')) introOpened = false;
+      incomingChildren.forEach(node => document.body.appendChild(document.importNode(node, true)));
+      const persistentPlayer = document.getElementById('musicPlayer');
+      if (persistentPlayer) document.body.appendChild(persistentPlayer);
+      document.title = parsed.title || document.title;
+      if (push) history.pushState({ serpentPage: target.href }, '', target.href);
+      studyPage = 1;
+      if (document.getElementById('subjectStudy')) {
+        await ensureStudyData(target.href);
+        renderStudy();
+      }
+      animateCredits(document);
+      installReadingCue();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await turnPromise;
+    } catch (error) {
+      console.error('[Serpent Handbook] Navigation failed:', error);
+      // Native navigation is the safe fallback if fetch/parse fails.
+      window.location.assign(target.href);
+    } finally {
+      navigationInProgress = false;
+    }
   }
   window.navigateSerpentTo = navigateTo;
+
+  function installReadingCue() {
+    document.getElementById('readingCue')?.remove();
+    if (document.body.classList.contains('slytherin-landing')) return;
+    const cue = document.createElement('button');
+    cue.type = 'button';
+    cue.id = 'readingCue';
+    cue.className = 'reading-cue';
+    cue.innerHTML = '<span class="reading-cue-arrow">↓</span><span>SCROLL TO CONTINUE</span>';
+    cue.setAttribute('aria-label', 'Scroll ke bagian berikutnya');
+    document.body.appendChild(cue);
+    updateReadingCue();
+  }
+  function updateReadingCue() {
+    const cue = document.getElementById('readingCue');
+    if (!cue) return;
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 100;
+    cue.classList.toggle('is-hidden', atBottom);
+  }
+  window.addEventListener('scroll', updateReadingCue, { passive: true });
+  installReadingCue();
+
+  window.addEventListener('popstate', () => navigateTo(location.href, false, false, true));
+
+  document.addEventListener('click', event => {
+    const cue = event.target.closest('#readingCue');
+    if (cue) {
+      const candidates = [...document.querySelectorAll('.onboarding-next, .study-integration, .lesson-nav-bottom, .site-footer, main > section')];
+      const next = candidates.find(node => node.getBoundingClientRect().top > 110);
+      if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
+      return;
+    }
+    const openCover = event.target.closest('#openBook, #skipIntro');
+    if (openCover) {
+      revealLanding(openCover.id === 'skipIntro');
+      return;
+    }
+    const continueCover = event.target.closest('#enterHandbook');
+    if (continueCover) { event.preventDefault(); navigateTo('home.html'); return; }
+    const discover = event.target.closest('#discoverHouse');
+    if (discover) { event.preventDefault(); document.getElementById('houseIntro')?.scrollIntoView({behavior:'smooth'}); return; }
+    const menuTrigger = event.target.closest('#menuButton');
+    if (menuTrigger) {
+      const nav = document.getElementById('siteNav');
+      if (nav) {
+        const open = nav.classList.toggle('open');
+        menuTrigger.setAttribute('aria-expanded', String(open));
+      }
+      return;
+    }
+    const pageButton = event.target.closest('[data-page]');
+    if (pageButton) {
+      if (pageButton.dataset.page === 'prev') studyPage--;
+      if (pageButton.dataset.page === 'next') studyPage++;
+      updateQuestionList();
+      return;
+    }
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
+    const href = link.getAttribute('href');
+    if (!href || !/\.html(?:[?#].*)?$/i.test(href)) return;
+    const target = new URL(href, location.href);
+    if (target.origin !== location.origin) return;
+    event.preventDefault();
+    navigateTo(target.href, true, true);
+  });
+
 
   document.addEventListener('click', event => {
     const menuTrigger = event.target.closest('#menuButton');
@@ -329,6 +431,20 @@
 
   document.addEventListener('input', event => {
     if (event.target.id === 'studySearch') { studyPage = 1; updateQuestionList(); }
+    if (event.target.id === 'ruleSearch') {
+      const q = event.target.value.toLocaleLowerCase('id');
+      let shown = 0;
+      document.querySelectorAll('.rule-card').forEach(card => {
+        const visible = (card.dataset.rule || '').toLocaleLowerCase('id').includes(q);
+        card.hidden = !visible;
+        if (visible) shown++;
+      });
+      document.querySelectorAll('.rules-group').forEach(group => {
+        group.hidden = !group.querySelector('.rule-card:not([hidden])');
+      });
+      const count = document.getElementById('ruleCount');
+      if (count) count.textContent = shown + ' aturan ditampilkan';
+    }
   });
   document.addEventListener('change', event => {
     if (event.target.id === 'studyRange') { studyPage = 1; updateQuestionList(); }
@@ -337,18 +453,16 @@
 
 
   // First-load book opening: click the serpent/book to animate the cover and curtains.
-  const intro = document.getElementById('bookIntro');
-  const openBook = document.getElementById('openBook');
-  const skipIntro = document.getElementById('skipIntro');
   let introOpened = false;
   function revealLanding(skipAnimation = false) {
+    const intro = document.getElementById('bookIntro');
     if (introOpened || !intro) return;
     introOpened = true;
     prefetchPage('welcome.html');
     if (audio && audio.paused) {
       audio.play().catch(() => {});
     }
-    const proceedToWelcome = () => navigateTo('welcome.html');
+    const proceedToWelcome = () => navigateTo('welcome.html', true, true);
     if (skipAnimation) {
       intro.classList.add('is-hidden');
       window.setTimeout(proceedToWelcome, 260);
@@ -358,11 +472,6 @@
     // The serpent releases the cover; once the book opens, the first readable page is the welcome letter.
     window.setTimeout(proceedToWelcome, 2350);
   }
-  openBook?.addEventListener('click', () => revealLanding(false));
-  skipIntro?.addEventListener('click', () => revealLanding(true));
-
-  document.getElementById('enterHandbook')?.addEventListener('click', () => navigateTo('home.html', true));
-  document.getElementById('discoverHouse')?.addEventListener('click', () => document.getElementById('houseIntro')?.scrollIntoView({behavior:'smooth'}));
 
   renderStudy();
 })();

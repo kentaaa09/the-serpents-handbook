@@ -948,3 +948,24 @@ body:not(.slytherin-landing) > .site-footer{
  .intro-continue{min-width:0;width:100%;box-sizing:border-box}
  .lesson-nav-bottom{padding:28px 0 38px}
 }
+
+/* ===== V16: persistent reading session + scroll-to-continue cue ===== */
+.reading-cue{
+  position:fixed;z-index:45;left:50%;bottom:18px;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  min-height:48px;padding:10px 22px;border:1px solid #b9a477b8;
+  background:rgba(5,18,13,.94);color:#e2e9df;
+  box-shadow:0 8px 26px #0006;backdrop-filter:blur(8px);
+  font:600 9px/1 Cinzel,Georgia,serif;letter-spacing:2px;
+  cursor:pointer;transition:opacity .22s,transform .22s,background .22s;
+}
+.reading-cue:hover{background:#173a29;transform:translateX(-50%) translateY(-3px)}
+.reading-cue-arrow{font-size:18px;color:#d5c18b;animation:readingCueFloat 1.5s ease-in-out infinite}
+.reading-cue.is-hidden{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
+@keyframes readingCueFloat{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+body.slytherin-landing .reading-cue{display:none}
+#musicPlayer{z-index:60}
+@media(max-width:600px){
+ .reading-cue{bottom:12px;min-height:46px;padding:10px 16px;font-size:8px;letter-spacing:1.4px}
+}
+@media(prefers-reduced-motion:reduce){.reading-cue-arrow{animation:none}}

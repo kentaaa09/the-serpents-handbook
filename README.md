@@ -151,3 +151,14 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Added a return-to-handbook action on the class selection page.
 - Ensured creator credit remains present on every page, including the opening cover; existing footer credits are retained.
 - JavaScript syntax and all 17 page-level music/credit/navigation elements checked.
+
+
+## V16 — Persistent soundtrack and reading cue navigation
+- Replaced full-document page navigation with a lightweight same-origin content swap that preserves the original `#musicPlayer` and its exact audio element for the entire browsing session. The soundtrack no longer needs autoplay to restart after every internal page click.
+- The page header, main reading surface, and footer are replaced from fetched HTML; the audio player is retained and moved to the bottom of the document after each swap.
+- Added History API support for browser Back/Forward while retaining the same audio element.
+- Lesson data is still loaded on demand when a subject page is opened; lesson rendering runs after the dataset is ready.
+- Converted inline rules-search scripts to delegated input handling so the rules filter works after in-page navigation too.
+- Added a discreet fixed “SCROLL TO CONTINUE” reading cue on non-cover pages. Clicking it scrolls smoothly to the next relevant section; it hides near the bottom of the page.
+- Kept the book page-turn transition and creator-credit word animation.
+- JavaScript syntax and all 17 HTML pages' audio elements were checked. Automated browser navigation testing was blocked by the local environment.
