@@ -308,7 +308,7 @@
       <div class="pagination-actions"><button type="button" data-page="prev" ${studyPage<=1?'disabled':''}>← Sebelumnya</button><span>${studyPage} / ${pages}</span><button type="button" data-page="next" ${studyPage>=pages?'disabled':''}>Berikutnya →</button></div>`;
   }
 
-  function showPageTurn() {
+  function showPageTurn(onMidpoint) {
     return new Promise(resolve => {
       let overlay = document.getElementById('pageTurn');
       if (!overlay) {
@@ -328,13 +328,28 @@
           </div>`;
         document.body.appendChild(overlay);
       }
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let swapped = false;
+      const swapAtMidpoint = () => {
+        if (swapped) return;
+        swapped = true;
+        try { onMidpoint?.(); } catch (error) { console.error('[Serpent Handbook] Page swap failed:', error); }
+      };
       overlay.classList.remove('is-turning');
       void overlay.offsetWidth;
       overlay.classList.add('is-turning');
+      if (reduced) {
+        swapAtMidpoint();
+        overlay.classList.remove('is-turning');
+        resolve();
+        return;
+      }
+      // Keep the old page visible until the turning leaf covers the spine.
+      window.setTimeout(swapAtMidpoint, 390);
       window.setTimeout(() => {
         overlay.classList.remove('is-turning');
         resolve();
-      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 760);
+      }, 820);
     });
   }
 
@@ -363,6 +378,12 @@
         }
       }, { rootMargin: '0px 0px 80px 0px' });
       journeyModalObserver.observe(sentinel);
+      requestAnimationFrame(() => {
+        if (sentinel.isConnected && sentinel.getBoundingClientRect().top <= window.innerHeight + 80) {
+          open();
+          journeyModalObserver?.disconnect();
+        }
+      });
     } else {
       const checkEnd = () => {
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 180) {
@@ -371,6 +392,9 @@
         }
       };
       window.addEventListener('scroll', checkEnd, { passive: true });
+      window.addEventListener('resize', checkEnd, { passive: true });
+      // Run once immediately: SPA navigation may land on a short page already at its end.
+      requestAnimationFrame(checkEnd);
     }
     if (!document.documentElement.dataset.journeyModalDelegated) {
       document.documentElement.dataset.journeyModalDelegated = 'true';
@@ -404,35 +428,40 @@
         activeFilm.pause();
         resumeSoundtrack();
       }
-      const incomingPlayer = parsed.querySelector('#musicPlayer');
       const incomingChildren = [...parsed.body.children].filter(node =>
         !node.matches('#musicPlayer, #pageTurn, script, #readingCue')
       );
-      const turnPromise = animate ? showPageTurn() : Promise.resolve();
-      // Preserve the current audio element/player; replace only the reading surface.
-      [...document.body.children].forEach(node => {
-        if (!node.matches('#musicPlayer, #pageTurn')) node.remove();
-      });
-      document.body.className = parsed.body.className;
-      if (document.body.classList.contains('slytherin-landing')) introOpened = false;
-      incomingChildren.forEach(node => document.body.appendChild(document.importNode(node, true)));
-      const arrivingMain = document.querySelector('main');
-      if (animate && arrivingMain) arrivingMain.classList.add('book-page-entering');
-      const persistentPlayer = document.getElementById('musicPlayer');
-      if (persistentPlayer) document.body.appendChild(persistentPlayer);
-      document.title = parsed.title || document.title;
-      if (push) history.pushState({ serpentPage: target.href }, '', target.href);
-      studyPage = 1;
+
+      const swapReadingSurface = () => {
+        // Keep the current audio element alive while replacing the page beneath the turning leaf.
+        [...document.body.children].forEach(node => {
+          if (!node.matches('#musicPlayer, #pageTurn')) node.remove();
+        });
+        document.body.className = parsed.body.className;
+        if (document.body.classList.contains('slytherin-landing')) introOpened = false;
+        incomingChildren.forEach(node => document.body.appendChild(document.importNode(node, true)));
+        const arrivingMain = document.querySelector('main');
+        if (animate && arrivingMain) arrivingMain.classList.add('book-page-entering');
+        const persistentPlayer = document.getElementById('musicPlayer');
+        if (persistentPlayer) document.body.appendChild(persistentPlayer);
+        document.title = parsed.title || document.title;
+        if (push) history.pushState({ serpentPage: target.href }, '', target.href);
+        studyPage = 1;
+        if (document.getElementById('welcomeLetter')) welcomeLetterTurning = false;
+        // Reinitialize observers only after the new page and its sentinel are in the DOM.
+        setupJourneyModal();
+        animateCredits(document);
+        installReadingCue();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      };
+
+      if (animate) await showPageTurn(swapReadingSurface);
+      else swapReadingSurface();
+
       if (document.getElementById('subjectStudy')) {
         await ensureStudyData(target.href);
         renderStudy();
       }
-      if (document.getElementById('welcomeLetter')) welcomeLetterTurning = false;
-      setupJourneyModal();
-      animateCredits(document);
-      installReadingCue();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      await turnPromise;
     } catch (error) {
       console.error('[Serpent Handbook] Navigation failed:', error);
       // Native navigation is the safe fallback if fetch/parse fails.

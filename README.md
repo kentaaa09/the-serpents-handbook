@@ -267,3 +267,25 @@ Design direction: realistic book-cover and chapter-turn moments, with fast, rest
 
 ### Testing limitation
 The live Vercel deployment was inspected for page structure and routes. The web text inspection does not execute the site's browser JavaScript. A full browser runtime test against the live deployment and browser console inspection could not be completed in this environment. Deploy this V25 build and verify menu, study pagination, SPA page turns, and audio/video behavior in a real browser.
+
+
+## V26 — Modal Visibility & Real Page-Turn Fix
+
+### Popup
+- Fixed the root visibility conflict: `.journey-modal { display:grid }` overrode the browser's default `[hidden]` behavior, leaving a dark backdrop visible while the dialog itself remained hidden.
+- Added a global `[hidden] { display:none !important }` rule and an explicit modal hidden-state rule.
+- Reinitialized the modal observer only after the incoming SPA page is inserted.
+- Added an immediate sentinel position check and an initial fallback scroll check so short pages or already-visible sentinels do not wait for a manual refresh/scroll event.
+
+### Book-like page transitions
+- The old page now remains visible while the leaf begins turning.
+- The reading surface swaps at the midpoint of the 3D leaf animation, rather than before the animation begins.
+- The leaf turn runs for approximately 820ms, with a parchment spread, spine, inner shadows, and a lighter overlay so the page underneath remains visible.
+- Reduced-motion preferences remain respected.
+
+### Validation
+- `node --check app.js`: passed.
+- `node --check study-data.js`: passed.
+- Stylesheet parser: no CSS parse errors.
+- All 17 HTML pages checked: no duplicate IDs and no missing local references found.
+- Live Vercel browser execution could not be verified from this environment; deploy and test popup timing and page turns in the actual browser.
