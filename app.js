@@ -422,73 +422,144 @@
     if (!stage) return;
     const left = stage.querySelector('.magazine-page-left');
     const right = stage.querySelector('.magazine-page-right');
-    if (!left || !right) return;
-    left.replaceChildren();
-    right.replaceChildren();
-    const singlePage = window.matchMedia('(max-width: 520px)').matches;
-    const leftIndex = singlePage ? -1 : magazineSpread * 2;
-    const rightIndex = singlePage ? magazineSpread : leftIndex + 1;
-    if (leftIndex >= 0 && magazinePages[leftIndex]) left.appendChild(magazinePages[leftIndex]);
-    else left.classList.add('is-blank');
-    if (magazinePages[rightIndex]) right.appendChild(magazinePages[rightIndex]);
-    else right.classList.add('is-blank');
-    left.classList.toggle('is-blank', !magazinePages[leftIndex]);
-    right.classList.toggle('is-blank', !magazinePages[rightIndex]);
+    const content = stage.querySelector('.magazine-spread-content');
+    if (!left || !right || !content) return;
+    left.classList.remove('is-blank');
+    right.classList.remove('is-blank');
+    content.replaceChildren();
+    if (magazinePages[magazineSpread]) content.appendChild(magazinePages[magazineSpread]);
     const counter = stage.querySelector('.magazine-counter');
-    if (counter) counter.textContent = singlePage
-      ? `${String(Math.min(rightIndex + 1, magazinePages.length)).padStart(2,'0')} / ${String(magazinePages.length).padStart(2,'0')}`
-      : `${String(Math.min(leftIndex + 1, magazinePages.length)).padStart(2,'0')} — ${String(Math.min(rightIndex + 1, magazinePages.length)).padStart(2,'0')} / ${String(magazinePages.length).padStart(2,'0')}`;
+    if (counter) counter.textContent =
+      `${String(Math.min(magazineSpread + 1, magazinePages.length)).padStart(2,'0')} / ${String(magazinePages.length).padStart(2,'0')}`;
     const prev = stage.querySelector('[data-magazine-prev]');
     const next = stage.querySelector('[data-magazine-next]');
     if (prev) prev.disabled = magazineSpread <= 0;
-    if (next) next.disabled = singlePage ? rightIndex >= magazinePages.length - 1 : rightIndex >= magazinePages.length - 1;
+    if (next) next.disabled = magazineSpread >= magazinePages.length - 1;
+    const range = stage.querySelector('[data-magazine-range]');
+    if (range) { range.max = String(Math.max(1, magazinePages.length)); range.value = String(magazineSpread + 1); }
+  }
+
+  function finishMagazineTurn(direction) {
+    const max = Math.max(0, magazinePages.length - 1);
+    magazineSpread = Math.max(0, Math.min(max, magazineSpread + direction));
+    renderMagazineSpread();
   }
 
   function turnMagazine(direction) {
     if (magazineTurning) return;
-    const singlePage = window.matchMedia('(max-width: 520px)').matches;
-    const maxSpread = Math.max(0, singlePage ? magazinePages.length - 1 : Math.ceil(magazinePages.length / 2) - 1);
-    const target = Math.max(0, Math.min(maxSpread, magazineSpread + direction));
-    if (target === magazineSpread) return;
+    const target = magazineSpread + direction;
+    if (target < 0 || target >= magazinePages.length) return;
     const stage = document.querySelector('main.magazine-stage');
-    const turningPage = direction > 0 || window.matchMedia('(max-width: 520px)').matches
-      ? stage?.querySelector('.magazine-page-right .magazine-paper')
-      : stage?.querySelector('.magazine-page-left .magazine-paper');
-    if (!stage || !turningPage) { magazineSpread = target; renderMagazineSpread(); return; }
+    const spread = stage?.querySelector('.magazine-spread');
+    const content = stage?.querySelector('.magazine-spread-content');
+    if (!stage || !spread || !content) { finishMagazineTurn(direction); return; }
     magazineTurning = true;
-    const leaf = turningPage.cloneNode(true);
-    leaf.classList.add('magazine-turn-leaf');
-    leaf.setAttribute('aria-hidden','true');
-    stage.appendChild(leaf);
-    leaf.classList.add(direction > 0 ? 'turn-forward' : 'turn-backward');
-    window.setTimeout(() => {
-      magazineSpread = target;
-      renderMagazineSpread();
-    }, 430);
-    window.setTimeout(() => {
-      leaf.remove();
-      magazineTurning = false;
-    }, 920);
+    const leaf = document.createElement('div');
+    leaf.className = `magazine-turn-leaf ${direction > 0 ? 'turn-forward' : 'turn-backward'}`;
+    const printedPage = content.querySelector('.magazine-paper')?.cloneNode(true);
+    if (printedPage) {
+      printedPage.setAttribute('aria-hidden','true');
+      printedPage.classList.add('magazine-turn-print');
+      leaf.appendChild(printedPage);
+    }
+    spread.appendChild(leaf);
+    requestAnimationFrame(() => leaf.classList.add('is-turning'));
+    window.setTimeout(() => finishMagazineTurn(direction), 430);
+    window.setTimeout(() => { leaf.remove(); magazineTurning = false; }, 920);
   }
+
+  let curlState = null;
+  function beginPageCurl(event) {
+    if (magazineTurning || event.button !== 0 || event.pointerType === 'touch') return;
+    if (event.target.closest('a,button,input,select,textarea,video,audio,[contenteditable="true"]')) return;
+    const spread = document.querySelector('.magazine-spread');
+    if (!spread) return;
+    const rect = spread.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const half = rect.width / 2;
+    const edgeZone = Math.max(78, Math.min(150, half * .23));
+    const nearTop = y <= edgeZone;
+    const nearBottom = y >= rect.height - edgeZone;
+    let direction = 0;
+    if (x >= rect.width - edgeZone && (nearTop || nearBottom)) direction = 1;
+    else if (x <= edgeZone && (nearTop || nearBottom)) direction = -1;
+    if (!direction) return;
+    if ((direction < 0 && magazineSpread <= 0) || (direction > 0 && magazineSpread >= magazinePages.length - 1)) return;
+    const curl = document.createElement('div');
+    curl.className = `magazine-live-curl ${direction > 0 ? 'curl-forward' : 'curl-backward'}`;
+    curl.innerHTML = '<div class="magazine-live-curl-front"></div><div class="magazine-live-curl-back"></div><div class="magazine-curl-shadow"></div>';
+    const printedPage = document.querySelector('.magazine-spread-content .magazine-paper')?.cloneNode(true);
+    if (printedPage) {
+      printedPage.setAttribute('aria-hidden','true');
+      printedPage.classList.add('magazine-curl-print');
+      curl.querySelector('.magazine-live-curl-front').appendChild(printedPage);
+    }
+    spread.appendChild(curl);
+    curlState = { pointerId:event.pointerId, direction, startX:event.clientX, startY:event.clientY, rect:{width:half,height:rect.height,left:rect.left,top:rect.top}, curl, moved:false };
+    event.target.setPointerCapture?.(event.pointerId);
+    event.preventDefault();
+    updatePageCurl(event);
+  }
+
+  function updatePageCurl(event) {
+    if (!curlState || event.pointerId !== curlState.pointerId) return;
+    const s = curlState;
+    const rect = s.rect;
+    const raw = s.direction > 0
+      ? (s.startX - event.clientX) / (rect.width * .92)
+      : (event.clientX - s.startX) / (rect.width * .92);
+    const progress = Math.max(0, Math.min(1, raw));
+    const vertical = (event.clientY - s.startY) / rect.height;
+    const tilt = Math.max(-18, Math.min(18, vertical * 22));
+    s.moved ||= Math.abs(event.clientX-s.startX)>7 || Math.abs(event.clientY-s.startY)>7;
+    s.curl.style.setProperty('--curl-progress', progress.toFixed(3));
+    s.curl.style.setProperty('--curl-angle', `${(s.direction > 0 ? -1 : 1) * progress * 145}deg`);
+    s.curl.style.setProperty('--curl-tilt', `${tilt}deg`);
+    s.curl.style.setProperty('--curl-shadow', `${Math.round(12+progress*38)}px`);
+    s.curl.style.setProperty('--curl-brightness', `${1-progress*.24}`);
+    s.curl.style.setProperty('--curl-light-x', `${Math.max(0,Math.min(100,(event.clientX-s.rect.left)/s.rect.width*100))}%`);
+    s.curl.style.setProperty('--curl-light-y', `${Math.max(0,Math.min(100,(event.clientY-s.rect.top)/s.rect.height*100))}%`);
+    s.curl.classList.toggle('is-dragging', true);
+  }
+
+  function endPageCurl(event) {
+    if (!curlState || (event.pointerId !== undefined && event.pointerId !== curlState.pointerId)) return;
+    const s = curlState;
+    const progress = Number(s.curl.style.getPropertyValue('--curl-progress') || 0);
+    s.curl.classList.remove('is-dragging');
+    if (s.moved && progress > .24) {
+      s.curl.classList.add('curl-complete');
+      magazineTurning = true;
+      window.setTimeout(() => finishMagazineTurn(s.direction), 230);
+      window.setTimeout(() => { s.curl.remove(); magazineTurning = false; }, 760);
+    } else {
+      s.curl.classList.add('curl-cancel');
+      window.setTimeout(() => s.curl.remove(), 360);
+    }
+    curlState = null;
+  }
+
+  function setMagazineZoom(next) {
+    const spread = document.querySelector('.magazine-spread');
+    if (!spread) return;
+    const value = Math.max(1, Math.min(2.4, next));
+    spread.style.setProperty('--magazine-zoom', String(value));
+    spread.classList.toggle('is-zoomed', value > 1.02);
+    const label = document.querySelector('.magazine-zoom-value');
+    if (label) label.textContent = `${Math.round(value*100)}%`;
+  }
+
 
   window.addEventListener('resize', () => { if (document.querySelector('main.magazine-stage')) renderMagazineSpread(); }, { passive: true });
 
   function showMagazineRouteTurn(onMidpoint) {
     return new Promise(resolve => {
-      const currentPage = document.querySelector('.magazine-page-right .magazine-paper') ||
-                          document.querySelector('.magazine-page-right');
-      if (!currentPage) {
-        showPageTurn(onMidpoint).then(resolve);
-        return;
-      }
       const overlay = document.createElement('div');
       overlay.className = 'magazine-route-overlay';
-      const leaf = currentPage.cloneNode(true);
-      leaf.classList.add('magazine-route-leaf');
-      leaf.setAttribute('aria-hidden','true');
-      overlay.appendChild(leaf);
+      overlay.innerHTML = '<div class="magazine-route-sheet"><div class="magazine-route-sheet-front"></div><div class="magazine-route-sheet-back"></div></div>';
       document.body.appendChild(overlay);
-      requestAnimationFrame(() => leaf.classList.add('is-turning'));
+      requestAnimationFrame(() => overlay.querySelector('.magazine-route-sheet')?.classList.add('is-turning'));
       window.setTimeout(() => { try { onMidpoint(); } catch (e) { console.error(e); } }, 430);
       window.setTimeout(() => { overlay.remove(); resolve(); }, 920);
     });
@@ -510,16 +581,23 @@
     book.innerHTML = `
       <div class="magazine-cover-edge" aria-hidden="true"></div>
       <div class="magazine-spread">
-        <div class="magazine-page magazine-page-left"></div>
+        <div class="magazine-page magazine-page-left" aria-label="Left page"></div>
         <div class="magazine-gutter" aria-hidden="true"></div>
-        <div class="magazine-page magazine-page-right"></div>
+        <div class="magazine-page magazine-page-right" aria-label="Right page"></div>
+        <div class="magazine-spread-content"></div>
       </div>
-      <div class="magazine-controls">
-        <button type="button" data-magazine-prev aria-label="Previous spread">‹ <small>PREVIOUS</small></button>
+      <div class="magazine-toolbar" aria-label="Magazine tools">
+        <button type="button" data-magazine-prev aria-label="Previous page">‹</button>
         <span class="magazine-counter"></span>
-        <button type="button" data-magazine-next aria-label="Next spread"><small>NEXT</small> ›</button>
+        <button type="button" data-magazine-next aria-label="Next page">›</button>
+        <span class="magazine-tool-divider"></span>
+        <button type="button" data-zoom-out aria-label="Zoom out">−</button>
+        <span class="magazine-zoom-value">100%</span>
+        <button type="button" data-zoom-in aria-label="Zoom in">+</button>
+        <button type="button" data-zoom-fit aria-label="Fit page">FIT</button>
+        <button type="button" data-magazine-fullscreen aria-label="Fullscreen">⛶</button>
       </div>
-      <p class="magazine-hint">CLICK THE LEFT OR RIGHT PAGE TO TURN · SWIPE TO EXPLORE</p>`;
+      <p class="magazine-hint">DRAG A PAGE CORNER TO TURN · DOUBLE-CLICK TO ZOOM · ESC TO EXIT ZOOM</p>`;
     main.appendChild(book);
     magazineSpread = 0;
     renderMagazineSpread();
@@ -529,9 +607,24 @@
       main.addEventListener('click', event => {
         if (event.target.closest('[data-magazine-prev]')) { turnMagazine(-1); return; }
         if (event.target.closest('[data-magazine-next]')) { turnMagazine(1); return; }
-        if (event.target.closest('a,button,input,select,textarea,video,audio,[contenteditable="true"]')) return;
-        const page = event.target.closest('.magazine-page');
-        if (page) turnMagazine(page.classList.contains('magazine-page-right') ? 1 : -1);
+        if (event.target.closest('[data-zoom-in]')) { setMagazineZoom(Number(getComputedStyle(document.querySelector('.magazine-spread')).getPropertyValue('--magazine-zoom') || 1)+.2); return; }
+        if (event.target.closest('[data-zoom-out]')) { setMagazineZoom(Number(getComputedStyle(document.querySelector('.magazine-spread')).getPropertyValue('--magazine-zoom') || 1)-.2); return; }
+        if (event.target.closest('[data-zoom-fit]')) { setMagazineZoom(1); return; }
+        if (event.target.closest('[data-magazine-fullscreen]')) {
+          if (!document.fullscreenElement) document.querySelector('.magazine-book')?.requestFullscreen?.();
+          else document.exitFullscreen?.();
+          return;
+        }
+      });
+      main.addEventListener('pointerdown', beginPageCurl);
+      main.addEventListener('pointermove', updatePageCurl);
+      main.addEventListener('pointerup', endPageCurl);
+      main.addEventListener('pointercancel', endPageCurl);
+      main.addEventListener('dblclick', event => {
+        if (event.target.closest('a,button,input,select,textarea,video,audio')) return;
+        const spread = document.querySelector('.magazine-spread');
+        const current = Number(getComputedStyle(spread).getPropertyValue('--magazine-zoom') || 1);
+        setMagazineZoom(current > 1.02 ? 1 : 1.7);
       });
       let sx=0, sy=0, suppressTurnTap=false;
       main.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
@@ -820,6 +913,7 @@
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+    if (event.key === 'Escape') setMagazineZoom(1);
     if (event.key === 'ArrowRight') turnMagazine(1);
     if (event.key === 'ArrowLeft') turnMagazine(-1);
   });

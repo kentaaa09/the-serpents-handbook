@@ -345,3 +345,39 @@ The live Vercel deployment was inspected for page structure and routes. The web 
 
 ### Scope note
 - This is a genuine two-page spread shell. Existing major sections become individual leaves; particularly long individual sections can still scroll within their paper leaf. Further editorial pagination of long lesson notes and question-bank content can be added in a later content-layout pass without changing this magazine architecture.
+
+
+## V29 — Interactive Magazine / Realistic Page Curl Reader
+
+### Reading experience
+- Preserved the original Slytherin cover/opening route (`index.html`) and the existing assets/content.
+- Replaced the previous two-card/stacked-page illusion with a full-width two-page spread: continuous content surface across the left and right pages, visible center binding, parchment texture, and edge depth.
+- Every major content section becomes its own magazine spread. This uses the full spread width instead of squeezing content into a narrow half-page column.
+- Replaced click-to-flip behavior with corner drag: drag the outer top/bottom corner of a page inward to pull the sheet; releasing past the threshold completes the turn, otherwise it returns.
+- The curl uses a printed-page clone, perspective rotation, paper-back shading, directional light, and moving fold shadow.
+- Previous/next toolbar controls remain available as accessible alternatives to drag.
+- The CONTENTS navigation still opens each chapter through the existing SPA route transition, now with a full-sheet turn overlay.
+
+### Modern reader tools
+- Zoom in / zoom out buttons.
+- Fit-to-page reset.
+- Double-click toggles zoom.
+- Fullscreen reader mode.
+- Escape resets zoom.
+- Arrow keys and touch swipe remain supported.
+- Mobile layout switches to one-page mode.
+
+### Popup and navigation
+- Retired the old unreliable end-of-page popup mechanism.
+- Chapter selection is available from the CONTENTS menu.
+- No external flipbook library is required; the interaction is implemented in the project's own JavaScript and CSS.
+
+### Validation
+- `node --check app.js`: passed.
+- `node --check study-data.js`: passed.
+- CSS parser: no parse errors.
+- All 17 HTML files: no duplicate IDs and no missing local asset references.
+- Browser interaction still requires final testing after deployment; the browser sandbox previously blocked local navigation, so I do not claim live mouse-drag verification here.
+
+### Scope note
+- Major top-level sections are full-width magazine spreads. Very long content within one section may still scroll inside that spread; automatic editorial pagination of every long note/question list is a separate content pagination pass.
