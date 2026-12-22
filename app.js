@@ -180,6 +180,12 @@
       resumeSoundtrack();
       paintMusic();
     }, true);
+    // If a visitor pauses the film manually, return the ambience immediately.
+    document.addEventListener('pause', event => {
+      if (!(event.target instanceof HTMLVideoElement) || event.target.ended) return;
+      resumeSoundtrack();
+      paintMusic();
+    }, true);
     document.addEventListener('error', event => {
       if (!(event.target instanceof HTMLVideoElement)) return;
       resumeSoundtrack();
@@ -328,7 +334,7 @@
       window.setTimeout(() => {
         overlay.classList.remove('is-turning');
         resolve();
-      }, 520);
+      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 760);
     });
   }
 
@@ -391,9 +397,7 @@
     if (target.origin !== window.location.origin || (!force && target.href === window.location.href) || navigationInProgress) return;
     navigationInProgress = true;
     try {
-      const response = await fetch(target.href, { headers: { 'X-Requested-With': 'SerpentBook' } });
-      if (!response.ok) throw new Error(`Page request failed: ${response.status}`);
-      const html = await response.text();
+      const html = await getPageHTML(target.href);
       const parsed = new DOMParser().parseFromString(html, 'text/html');
       const activeFilm = [...document.querySelectorAll('video')].find(video => !video.paused && !video.ended);
       if (activeFilm) {
@@ -412,6 +416,8 @@
       document.body.className = parsed.body.className;
       if (document.body.classList.contains('slytherin-landing')) introOpened = false;
       incomingChildren.forEach(node => document.body.appendChild(document.importNode(node, true)));
+      const arrivingMain = document.querySelector('main');
+      if (animate && arrivingMain) arrivingMain.classList.add('book-page-entering');
       const persistentPlayer = document.getElementById('musicPlayer');
       if (persistentPlayer) document.body.appendChild(persistentPlayer);
       document.title = parsed.title || document.title;
@@ -496,6 +502,18 @@
     event.preventDefault();
     openFromWelcomeLetter();
   });
+
+  // Warm a page on pointer/focus intent for quicker page turns.
+  const prefetchIntent = event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+    const href = link.getAttribute('href');
+    if (!href || !/\.html(?:[?#].*)?$/i.test(href)) return;
+    const target = new URL(href, location.href);
+    if (target.origin === location.origin) prefetchPage(target.href);
+  };
+  document.addEventListener('pointerover', prefetchIntent, { passive: true });
+  document.addEventListener('focusin', prefetchIntent);
 
   document.addEventListener('click', event => {
     const railButton = event.target.closest('[data-reading-dir]');

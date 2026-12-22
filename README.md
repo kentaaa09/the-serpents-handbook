@@ -227,3 +227,23 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Fixed the “Ready to begin?” popup initialization so it is set up on initial load and after SPA page navigation; it no longer depends on a subject-study page being open.
 - Kept the bottom-of-rules content as a centered popup rather than a full-width bottom section.
 - Verified JavaScript syntax and key markup: welcome letter trigger, removal of lower welcome CTA, modal setup, and all eight rule chapters with page separators.
+
+
+## V24 — Hybrid Realistic + Lightweight
+Design direction: realistic book-cover and chapter-turn moments, with fast, restrained reading pages.
+
+### Experience updates
+- Reworked the page-turn overlay into a single 3D parchment leaf with a visible spine, paper grain, inner shadow, and a measured 760ms turn.
+- Added a subtle content-arrival transition to the incoming reading page. The reading content itself remains static and crisp.
+- Added intent-based prefetching on pointer hover and keyboard focus. Navigation now consumes the same cached HTML request, reducing perceived delay between pages.
+- Added reduced-motion handling for page turns and content transitions.
+- Refined paper surfaces, card hover/focus feedback, chapter dividers, and the right-side reading rail without introducing large animation libraries or external dependencies.
+- Removed backdrop blur from the reading rail to reduce unnecessary compositing work.
+- Background music now also resumes if a visitor manually pauses the house film, provided the visitor has not muted/disabled the soundtrack. Existing end-of-video resume behavior remains.
+- Kept video lazy-loaded (`preload="none"`) and retained its poster image for a lighter initial page load.
+
+### Verification
+- `node --check app.js` passed.
+- Checked local `.html` links across the project; no missing local page targets found.
+- Verified SPA cache/prefetch hooks, page-arrival animation, welcome-letter interaction, chapter divider, and video soundtrack resume listeners.
+- Browser/device testing is still required after deployment for actual playback, responsiveness, and animation feel.
