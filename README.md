@@ -191,3 +191,20 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Changed video preload from metadata to none so the large video file is fetched only when the visitor presses Play.
 - Refined film frame, rules cards, and fixed controls with subtle emerald/gold styling; removed backdrop blur from fixed controls to reduce rendering work.
 - JavaScript syntax and optimized MP4 metadata were checked. Browser playback testing was blocked by the environment's local browser network restriction.
+
+
+## V20 — Music intent/resume fix and readable rule cards
+- Fixed the underlying race: the previous version inferred whether to resume from `audio.paused` at the instant the video `play` event fired. The first click can trigger the initial soundtrack play promise and the video play event in the same gesture, so the soundtrack may still report paused at that instant and the resume flag was incorrectly left false.
+- V20 tracks the visitor's soundtrack intent separately (`serpentsHandbookMusicEnabled`). When the video begins, it pauses the soundtrack and records whether the visitor wants music enabled. When the video ends, it resumes from the existing playback position if music remains enabled and is not muted.
+- If the visitor muted from the beginning, the mute preference prevents automatic restart. If the visitor manually pauses the soundtrack while the film plays, the soundtrack remains off after the film.
+- Corrected rule-card contrast. The cards use warm parchment backgrounds with dark ink text, instead of pale text on pale cards. Headings, descriptions, numbers, and sanctions now have explicit high-contrast colors.
+- Added responsive spacing and text sizing for small screens.
+- JavaScript syntax verified with `node --check`. Browser playback automation remains blocked by the environment's local browser network restriction; test on the deployed site after updating.
+
+
+## V21 — Simplified home page
+- Removed the unused “The Study Archive” section from the home page, including the “Study Notes & Summary” and “Question Bank” cards.
+- Removed the duplicate “Library & Archives” card from the Student Life section to avoid directing visitors to a redundant area.
+- Kept the subject-specific notes, exercises, and answer keys inside each individual subject page.
+- Kept the underlying library and question-bank files in the project for safety; they are simply no longer promoted from the home page.
+- Renumbered Student Life from Chapter III to Chapter II.

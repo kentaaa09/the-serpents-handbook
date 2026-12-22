@@ -73,11 +73,14 @@
 
   // One persistent audio element is retained while the reading surface changes.
   // Resolve the MP3 from the site root so its URL never changes with page navigation.
+  // Persist the visitor's intent separately from the audio element's paused state.
+  // Video playback pauses the soundtrack, but must not erase the visitor's choice.
+  let soundtrackEnabled = localStorage.getItem('serpentsHandbookMusicEnabled') !== 'false';
   let resumeMusicWhenVideoEnds = false;
   const resumeSoundtrack = () => {
     if (!resumeMusicWhenVideoEnds) return;
     resumeMusicWhenVideoEnds = false;
-    if (!audio || audio.muted || localStorage.getItem('serpentsHandbookMuted') === 'true') return;
+    if (!audio || !soundtrackEnabled || audio.muted || localStorage.getItem('serpentsHandbookMuted') === 'true') return;
     const resumeAttempt = audio.play();
     if (resumeAttempt && typeof resumeAttempt.catch === 'function') {
       resumeAttempt.then(() => player?.classList.remove('needs-resume'))
@@ -116,6 +119,8 @@
       }
       // Call play() directly in the click/gesture stack; do not await fetch or animation first.
       audio.muted = localStorage.getItem('serpentsHandbookMuted') === 'true';
+      soundtrackEnabled = true;
+      localStorage.setItem('serpentsHandbookMusicEnabled', 'true');
       const promise = audio.play();
       if (promise && typeof promise.then === 'function') {
         promise.then(() => {
@@ -138,12 +143,25 @@
       musicReveal.setAttribute('aria-expanded', String(expanded));
     });
     playButton.addEventListener('click', () => {
-      if (audio.paused) startMusic();
-      else audio.pause();
+      const filmPlaying = [...document.querySelectorAll('video')].some(video => !video.paused && !video.ended);
+      if (audio.paused && filmPlaying) {
+        soundtrackEnabled = false;
+        localStorage.setItem('serpentsHandbookMusicEnabled', 'false');
+        resumeMusicWhenVideoEnds = false;
+        paintMusic();
+      } else if (audio.paused) startMusic();
+      else {
+        soundtrackEnabled = false;
+        localStorage.setItem('serpentsHandbookMusicEnabled', 'false');
+        audio.pause();
+      }
     });
     muteButton.addEventListener('click', () => {
       audio.muted = !audio.muted;
       localStorage.setItem('serpentsHandbookMuted', String(audio.muted));
+      if (audio.muted) soundtrackEnabled = false;
+      else soundtrackEnabled = true;
+      localStorage.setItem('serpentsHandbookMusicEnabled', String(soundtrackEnabled));
       paintMusic();
     });
     audio.addEventListener('play', paintMusic);
@@ -153,7 +171,7 @@
     // Duck the handbook soundtrack while the cinematic film uses its own audio.
     document.addEventListener('play', event => {
       if (!(event.target instanceof HTMLVideoElement)) return;
-      resumeMusicWhenVideoEnds = !audio.paused && !audio.muted && localStorage.getItem('serpentsHandbookMuted') !== 'true';
+      resumeMusicWhenVideoEnds = soundtrackEnabled && !audio.muted && localStorage.getItem('serpentsHandbookMuted') !== 'true';
       if (!audio.paused) audio.pause();
       paintMusic();
     }, true);
@@ -169,10 +187,18 @@
     }, true);
     // Opening the book is a user gesture: start audio from this direct gesture.
     document.addEventListener('pointerdown', function startOnFirstGesture() {
-      if (audio.paused && localStorage.getItem('serpentsHandbookMusicStarted') !== 'true') startMusic();
+      if (audio.paused && localStorage.getItem('serpentsHandbookMusicStarted') !== 'true' && localStorage.getItem('serpentsHandbookMuted') !== 'true') {
+        soundtrackEnabled = true;
+        localStorage.setItem('serpentsHandbookMusicEnabled', 'true');
+        startMusic();
+      }
     }, { once: true });
     document.addEventListener('keydown', function startOnFirstKey() {
-      if (audio.paused && localStorage.getItem('serpentsHandbookMusicStarted') !== 'true') startMusic();
+      if (audio.paused && localStorage.getItem('serpentsHandbookMusicStarted') !== 'true' && localStorage.getItem('serpentsHandbookMuted') !== 'true') {
+        soundtrackEnabled = true;
+        localStorage.setItem('serpentsHandbookMusicEnabled', 'true');
+        startMusic();
+      }
     }, { once: true });
     paintMusic();
   }
