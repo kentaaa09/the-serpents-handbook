@@ -317,3 +317,31 @@ The live Vercel deployment was inspected for page structure and routes. The web 
 
 ### Scope note
 - V27 treats each existing HTML document as a separate book leaf. Long lesson documents still scroll vertically inside their own page; converting every lesson subsection and question-bank state into individual two-page magazine spreads is a larger content-layout migration and is not silently claimed as completed here.
+
+
+## V28 — Full Digital Magazine Rebuild
+
+### Experience architecture
+- Kept `index.html` and its Slytherin serpent/book opening untouched.
+- Rebuilt all inner HTML routes into a two-page magazine spread with a visible center gutter, parchment paper texture, page folios, book edge, and physical page proportions.
+- Each major content section on a route becomes an individual paper leaf. Existing content nodes are moved rather than cloned, preserving form controls, study-bank interactions, video, anchors, and delegated events.
+- Clicking the left or right paper turns backward or forward. Horizontal touch swipes and ArrowLeft/ArrowRight keyboard navigation are supported.
+- A route selected from the CONTENTS menu uses a page-turn overlay and opens the selected chapter as a new magazine spread.
+- The mobile layout switches to one-page reading with page-by-page controls.
+- The old popup/modal mechanism is retired. Chapter navigation and page turning replace it; no end-of-page popup is needed.
+- Legacy V27 route-as-book controls and gestures are no longer invoked to avoid duplicate navigation.
+
+### Navigation
+- CONTENTS menu now lists the welcome letter, film/rules, handbook, house, all seven lessons, student guide, question bank, and library.
+- Each selected chapter loads through the existing same-origin SPA navigation and is rendered as a magazine spread.
+- Existing landing cover and serpent-opening sequence remain the entry experience.
+
+### Validation
+- `node --check app.js`: passed.
+- `node --check study-data.js`: passed.
+- CSS parser: no parse errors.
+- All 17 HTML files: no duplicate IDs and no missing local references.
+- Live browser interaction could not be verified in this runtime because browser navigation is blocked by the environment. Deploy and test desktop + mobile in the actual browser.
+
+### Scope note
+- This is a genuine two-page spread shell. Existing major sections become individual leaves; particularly long individual sections can still scroll within their paper leaf. Further editorial pagination of long lesson notes and question-bank content can be added in a later content-layout pass without changing this magazine architecture.

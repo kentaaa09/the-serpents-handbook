@@ -353,79 +353,206 @@
     });
   }
 
+  // V28: convert every non-cover document into a real two-page magazine spread.
+  const MAGAZINE_ROUTES = [
+    ['WELCOME LETTER','welcome.html'],['HOUSE FILM & RULES','cinematic-rules.html'],
+    ['OOC & ROLEPLAY RULES','ooc-rules.html'],['THE HANDBOOK','home.html'],
+    ['THE HOUSE OF SLYTHERIN','slytherin.html'],['SUBJECTS & LESSONS','subjects.html'],
+    ['HERBOLOGY','herbology.html'],['TRANSFIGURATION','transfiguration.html'],
+    ['MAGICAL CREATURES','creatures.html'],['DEFENCE AGAINST THE DARK ARTS','defence.html'],
+    ['POTIONS','potions.html'],['HISTORY OF MAGIC','history.html'],
+    ['ASTRONOMY','astronomy.html'],['STUDENT GUIDE','student-guide.html'],
+    ['QUESTION BANK','question-bank.html'],['LIBRARY & ARCHIVES','library.html']
+  ];
+  let magazinePages = [];
+  let magazineSpread = 0;
+  let magazineTurning = false;
+
+  function magazinePageLabel(node, index) {
+    const heading = node.querySelector('h1,h2,h3');
+    return heading?.textContent?.trim() || `CHAPTER ${String(index + 1).padStart(2,'0')}`;
+  }
+
+  function makeMagazinePage(node, index) {
+    const page = document.createElement('article');
+    page.className = 'magazine-paper';
+    page.dataset.pageIndex = String(index);
+    const inner = document.createElement('div');
+    inner.className = 'magazine-paper-content';
+    const source = node.matches?.('.paper-chapter-divider') ? node.cloneNode(true) : node;
+    if (source !== node) source.classList.add('magazine-divider-page');
+    inner.appendChild(source);
+    const folio = document.createElement('footer');
+    folio.className = 'magazine-folio';
+    folio.innerHTML = `<span>THE SERPENT'S HANDBOOK</span><span>${String(index + 1).padStart(2,'0')}</span>`;
+    page.append(inner, folio);
+    return page;
+  }
+
+  function buildMagazineContents(main) {
+    // Each major content section becomes an individual paper leaf. Keeping the
+    // original section node intact preserves forms, question-bank controls,
+    // media, anchors and all existing event delegation.
+    return [...main.children].filter(node =>
+      !node.matches('.journey-modal,.journey-modal-sentinel,#journeyModal,#journeyModalSentinel,script,style')
+    );
+  }
+
+  function createMagazineNavigation() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    const nav = header.querySelector('#siteNav');
+    if (nav) {
+      nav.innerHTML = MAGAZINE_ROUTES.map(([label, href]) =>
+        `<a href="${href}">${label}</a>`).join('');
+      nav.classList.add('magazine-nav');
+      nav.classList.remove('open');
+    }
+    const menu = header.querySelector('#menuButton');
+    if (menu) {
+      menu.style.display = 'inline-flex';
+      menu.textContent = 'CONTENTS';
+      menu.setAttribute('aria-label','Open magazine contents');
+      menu.setAttribute('aria-expanded','false');
+    }
+  }
+
+  function renderMagazineSpread() {
+    const stage = document.querySelector('main.magazine-stage');
+    if (!stage) return;
+    const left = stage.querySelector('.magazine-page-left');
+    const right = stage.querySelector('.magazine-page-right');
+    if (!left || !right) return;
+    left.replaceChildren();
+    right.replaceChildren();
+    const singlePage = window.matchMedia('(max-width: 520px)').matches;
+    const leftIndex = singlePage ? -1 : magazineSpread * 2;
+    const rightIndex = singlePage ? magazineSpread : leftIndex + 1;
+    if (leftIndex >= 0 && magazinePages[leftIndex]) left.appendChild(magazinePages[leftIndex]);
+    else left.classList.add('is-blank');
+    if (magazinePages[rightIndex]) right.appendChild(magazinePages[rightIndex]);
+    else right.classList.add('is-blank');
+    left.classList.toggle('is-blank', !magazinePages[leftIndex]);
+    right.classList.toggle('is-blank', !magazinePages[rightIndex]);
+    const counter = stage.querySelector('.magazine-counter');
+    if (counter) counter.textContent = singlePage
+      ? `${String(Math.min(rightIndex + 1, magazinePages.length)).padStart(2,'0')} / ${String(magazinePages.length).padStart(2,'0')}`
+      : `${String(Math.min(leftIndex + 1, magazinePages.length)).padStart(2,'0')} — ${String(Math.min(rightIndex + 1, magazinePages.length)).padStart(2,'0')} / ${String(magazinePages.length).padStart(2,'0')}`;
+    const prev = stage.querySelector('[data-magazine-prev]');
+    const next = stage.querySelector('[data-magazine-next]');
+    if (prev) prev.disabled = magazineSpread <= 0;
+    if (next) next.disabled = singlePage ? rightIndex >= magazinePages.length - 1 : rightIndex >= magazinePages.length - 1;
+  }
+
+  function turnMagazine(direction) {
+    if (magazineTurning) return;
+    const singlePage = window.matchMedia('(max-width: 520px)').matches;
+    const maxSpread = Math.max(0, singlePage ? magazinePages.length - 1 : Math.ceil(magazinePages.length / 2) - 1);
+    const target = Math.max(0, Math.min(maxSpread, magazineSpread + direction));
+    if (target === magazineSpread) return;
+    const stage = document.querySelector('main.magazine-stage');
+    const turningPage = direction > 0 || window.matchMedia('(max-width: 520px)').matches
+      ? stage?.querySelector('.magazine-page-right .magazine-paper')
+      : stage?.querySelector('.magazine-page-left .magazine-paper');
+    if (!stage || !turningPage) { magazineSpread = target; renderMagazineSpread(); return; }
+    magazineTurning = true;
+    const leaf = turningPage.cloneNode(true);
+    leaf.classList.add('magazine-turn-leaf');
+    leaf.setAttribute('aria-hidden','true');
+    stage.appendChild(leaf);
+    leaf.classList.add(direction > 0 ? 'turn-forward' : 'turn-backward');
+    window.setTimeout(() => {
+      magazineSpread = target;
+      renderMagazineSpread();
+    }, 430);
+    window.setTimeout(() => {
+      leaf.remove();
+      magazineTurning = false;
+    }, 920);
+  }
+
+  window.addEventListener('resize', () => { if (document.querySelector('main.magazine-stage')) renderMagazineSpread(); }, { passive: true });
+
+  function showMagazineRouteTurn(onMidpoint) {
+    return new Promise(resolve => {
+      const currentPage = document.querySelector('.magazine-page-right .magazine-paper') ||
+                          document.querySelector('.magazine-page-right');
+      if (!currentPage) {
+        showPageTurn(onMidpoint).then(resolve);
+        return;
+      }
+      const overlay = document.createElement('div');
+      overlay.className = 'magazine-route-overlay';
+      const leaf = currentPage.cloneNode(true);
+      leaf.classList.add('magazine-route-leaf');
+      leaf.setAttribute('aria-hidden','true');
+      overlay.appendChild(leaf);
+      document.body.appendChild(overlay);
+      requestAnimationFrame(() => leaf.classList.add('is-turning'));
+      window.setTimeout(() => { try { onMidpoint(); } catch (e) { console.error(e); } }, 430);
+      window.setTimeout(() => { overlay.remove(); resolve(); }, 920);
+    });
+  }
+
+  function mountMagazine() {
+    const main = document.querySelector('main');
+    if (!main || document.body.classList.contains('slytherin-landing')) return;
+    document.getElementById('journeyModal')?.remove();
+    document.getElementById('journeyModalSentinel')?.remove();
+    main.classList.add('magazine-stage');
+    const existingShell = main.querySelector('.magazine-book');
+    if (existingShell) existingShell.remove();
+    const pageNodes = buildMagazineContents(main);
+    magazinePages = pageNodes.map((node, i) => makeMagazinePage(node, i));
+    main.replaceChildren();
+    const book = document.createElement('div');
+    book.className = 'magazine-book';
+    book.innerHTML = `
+      <div class="magazine-cover-edge" aria-hidden="true"></div>
+      <div class="magazine-spread">
+        <div class="magazine-page magazine-page-left"></div>
+        <div class="magazine-gutter" aria-hidden="true"></div>
+        <div class="magazine-page magazine-page-right"></div>
+      </div>
+      <div class="magazine-controls">
+        <button type="button" data-magazine-prev aria-label="Previous spread">‹ <small>PREVIOUS</small></button>
+        <span class="magazine-counter"></span>
+        <button type="button" data-magazine-next aria-label="Next spread"><small>NEXT</small> ›</button>
+      </div>
+      <p class="magazine-hint">CLICK THE LEFT OR RIGHT PAGE TO TURN · SWIPE TO EXPLORE</p>`;
+    main.appendChild(book);
+    magazineSpread = 0;
+    renderMagazineSpread();
+    createMagazineNavigation();
+    if (!main.dataset.magazineEvents) {
+      main.dataset.magazineEvents = 'true';
+      main.addEventListener('click', event => {
+        if (event.target.closest('[data-magazine-prev]')) { turnMagazine(-1); return; }
+        if (event.target.closest('[data-magazine-next]')) { turnMagazine(1); return; }
+        if (event.target.closest('a,button,input,select,textarea,video,audio,[contenteditable="true"]')) return;
+        const page = event.target.closest('.magazine-page');
+        if (page) turnMagazine(page.classList.contains('magazine-page-right') ? 1 : -1);
+      });
+      let sx=0, sy=0, suppressTurnTap=false;
+      main.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+      main.addEventListener('touchend',e=>{
+        const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+        if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.2){
+          suppressTurnTap=true;turnMagazine(dx<0?1:-1);
+          window.setTimeout(()=>{suppressTurnTap=false;},420);
+        }
+      },{passive:true});
+      main.addEventListener('click',e=>{
+        if(suppressTurnTap){e.stopPropagation();suppressTurnTap=false;}
+      },true);
+    }
+  }
+
   let journeyModalObserver = null;
-  let journeyModalOpened = false;
   function setupJourneyModal() {
     journeyModalObserver?.disconnect();
-    const modal = document.getElementById('journeyModal');
-    if (!modal) return;
-    const dialog = modal.querySelector('.journey-modal-card');
-    const sentinel = document.getElementById('journeyModalSentinel');
-    journeyModalOpened = !modal.hidden;
-
-    const open = () => {
-      if (journeyModalOpened || !modal.isConnected) return;
-      journeyModalOpened = true;
-      modal.hidden = false;
-      modal.removeAttribute('hidden');
-      document.body.classList.add('journey-modal-open');
-      requestAnimationFrame(() => dialog?.focus({ preventScroll: true }));
-      window.removeEventListener('scroll', checkEnd);
-      window.removeEventListener('resize', checkEnd);
-      journeyModalObserver?.disconnect();
-    };
-
-    const checkEnd = () => {
-      if (journeyModalOpened || !modal.isConnected) return;
-      const doc = document.documentElement;
-      const remaining = doc.scrollHeight - (window.scrollY + window.innerHeight);
-      const sentinelVisible = sentinel?.isConnected &&
-        sentinel.getBoundingClientRect().top <= window.innerHeight + 24;
-      if (remaining <= 140 || sentinelVisible) open();
-    };
-
-    const close = () => {
-      modal.hidden = true;
-      modal.setAttribute('hidden', '');
-      document.body.classList.remove('journey-modal-open');
-    };
-
-    // Use scroll position as the source of truth. IntersectionObserver alone can
-    // miss a sentinel after SPA replacement or when the page is restored mid-scroll.
-    window.addEventListener('scroll', checkEnd, { passive: true });
-    window.addEventListener('resize', checkEnd, { passive: true });
-    document.addEventListener('touchend', checkEnd, { passive: true });
-    if ('IntersectionObserver' in window && sentinel) {
-      journeyModalObserver = new IntersectionObserver(checkEnd, {
-        root: null, rootMargin: '0px 0px 24px 0px', threshold: 0
-      });
-      journeyModalObserver.observe(sentinel);
-    }
-    // Re-check after layout, fonts, and media dimensions settle. This removes
-    // the refresh dependency when a SPA page is injected without a full load.
-    [0, 120, 450, 1000].forEach(delay => window.setTimeout(() => {
-      if (modal.isConnected) checkEnd();
-    }, delay));
-
-    if (!document.documentElement.dataset.journeyModalDelegated) {
-      document.documentElement.dataset.journeyModalDelegated = 'true';
-      document.addEventListener('click', event => {
-        const activeModal = document.getElementById('journeyModal');
-        if (activeModal && event.target.closest('[data-journey-close]')) {
-          activeModal.hidden = true;
-          activeModal.setAttribute('hidden', '');
-          document.body.classList.remove('journey-modal-open');
-        }
-      });
-      document.addEventListener('keydown', event => {
-        const activeModal = document.getElementById('journeyModal');
-        if (event.key === 'Escape' && activeModal && !activeModal.hidden) {
-          activeModal.hidden = true;
-          activeModal.setAttribute('hidden', '');
-          document.body.classList.remove('journey-modal-open');
-        }
-      });
-    }
+    document.getElementById('journeyModal')?.remove();
+    document.getElementById('journeyModalSentinel')?.remove();
   }
 
   let navigationInProgress = false;
@@ -448,7 +575,7 @@
       const swapReadingSurface = () => {
         // Keep the current audio element alive while replacing the page beneath the turning leaf.
         [...document.body.children].forEach(node => {
-          if (!node.matches('#musicPlayer, #pageTurn')) node.remove();
+          if (!node.matches('#musicPlayer, #pageTurn, .magazine-route-overlay')) node.remove();
         });
         document.body.className = parsed.body.className;
         if (document.body.classList.contains('slytherin-landing')) introOpened = false;
@@ -463,13 +590,13 @@
         if (document.getElementById('welcomeLetter')) welcomeLetterTurning = false;
         // Reinitialize observers only after the new page and its sentinel are in the DOM.
         setupJourneyModal();
+        mountMagazine();
         animateCredits(document);
         installReadingCue();
-        installBookControls();
         window.scrollTo({ top: 0, behavior: 'instant' });
       };
 
-      if (animate) await showPageTurn(swapReadingSurface);
+      if (animate) await showMagazineRouteTurn(swapReadingSurface);
       else swapReadingSurface();
 
       if (document.getElementById('subjectStudy')) {
@@ -568,8 +695,6 @@
       if (event.key === 'ArrowLeft') { event.preventDefault(); turnBookLeaf(-1); }
     });
   }
-
-  installBookGestures();
 
   function getReadingSections() {
     return [...document.querySelectorAll('main > section, main .onboarding-next, main .study-integration, main .lesson-nav-bottom')]
@@ -692,6 +817,13 @@
 
 
 
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+    if (event.key === 'ArrowRight') turnMagazine(1);
+    if (event.key === 'ArrowLeft') turnMagazine(-1);
+  });
+
   document.addEventListener('input', event => {
     if (event.target.id === 'studySearch') { studyPage = 1; updateQuestionList(); }
     if (event.target.id === 'ruleSearch') {
@@ -737,6 +869,6 @@
   }
 
   setupJourneyModal();
-  installBookControls();
+  mountMagazine();
   renderStudy();
 })();
