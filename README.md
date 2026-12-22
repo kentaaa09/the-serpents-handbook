@@ -249,24 +249,33 @@ Design direction: realistic book-cover and chapter-turn moments, with fast, rest
 - Browser/device testing is still required after deployment for actual playback, responsiveness, and animation feel.
 
 
-## V32 — Restore Classic Handbook + Reliable End-of-Page Popup
+## V33 — Classic Handbook Reading Flow + Visible Continue Actions
 
-### Scope
-- Restored the V24 Hybrid Realistic + Lightweight project as the baseline.
-- Deliberately removed the later V25–V31 magazine/spread rebuild changes. The familiar classic handbook page layout, existing chapter sections, house film, navigation, lesson pages, study archive, music player, and creator credits remain as they were in V24.
-- Only the end-of-page "Ready to Begin?" popup behavior was updated.
+### Design decision
+Restored the V24 classic handbook baseline. No magazine/flipbook rebuild is included.
 
-### Popup reliability changes
-- Replaced the IntersectionObserver-only trigger with a scroll-position check plus IntersectionObserver as a secondary signal.
-- Checks the page end and the popup sentinel, so the popup can open when the reader reaches the final section.
-- Rechecks after initial render and after SPA route changes at 0, 100, 350, 800, and 1400 ms to account for delayed fonts, images, and inserted content.
-- Explicitly removes `hidden` when opening and reapplies it when closing.
-- Keeps click-to-close, backdrop close, and Escape close behavior.
-- Adds a CSS rule ensuring the hidden modal cannot be accidentally displayed by `.journey-modal { display:grid }`.
+### Welcome letter
+- Replaced the small, easy-to-miss "KLIK SURAT UNTUK MELANJUTKAN" line with a large, high-contrast, animated button.
+- The CTA explicitly says to open the welcome letter; clicking either the CTA or letter starts the same page-turn animation and opens the next section.
+- The letter remains keyboard-accessible.
+
+### House introduction and video sequence
+- Added a dedicated Slytherin introduction section before the film.
+- Explains ambition, ingenuity, determination, and responsibility in Indonesian.
+- Placed the JUGGERF4DE cinematic video in its own distinct section, with a larger 16:9 player.
+- Added visible next-section links between introduction → film → rules.
+- Kept the rules in their existing content structure after the film, separated with chapter dividers.
+
+### Replacing the unreliable automatic popup
+- Removed the scroll/IntersectionObserver auto-trigger, which was unreliable on SPA page changes and dynamic page heights.
+- Added a visible "Ready to Begin?" panel at the end of the rules.
+- Its large "OPEN THE NEXT PAGE" button opens the popup immediately on click.
+- Popup close button, backdrop click, and Escape remain supported.
+- This is intentionally user-triggered instead of unexpectedly interrupting reading.
 
 ### Validation
 - `node --check app.js`: passed.
 - `node --check study-data.js`: passed.
 - CSS parser: no parse errors.
-- All HTML files checked for duplicate IDs and missing local asset references.
-- Browser-level popup timing still needs a quick verification after deployment; this environment cannot execute the live site's browser interactions.
+- All HTML pages checked for duplicate IDs and missing local asset references.
+- Browser-level click/video testing is still required after deployment; no live production interaction is claimed.

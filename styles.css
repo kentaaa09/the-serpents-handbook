@@ -1323,10 +1323,99 @@ main.book-page-entering{
 }
 
 
-/* V32 — preserve the classic handbook layout and guarantee modal hidden state */
-.journey-modal[hidden]{
-  display:none !important;
+/* V33 — clearer Slytherin introduction, separate film chapter, visible next step */
+.slytherin-intro-page{
+  position:relative;isolation:isolate;padding:clamp(54px,8vw,104px) 24px;
+  background:
+    radial-gradient(ellipse at 50% 5%,rgba(43,91,62,.45),transparent 58%),
+    linear-gradient(180deg,#0b1d15,#07120d);
+  border-bottom:1px solid rgba(190,169,113,.34);
 }
-.journey-modal:not([hidden]){
-  display:grid;
+.slytherin-intro-inner{width:min(920px,100%);margin:auto;text-align:center}
+.slytherin-intro-inner>.eyebrow{color:#c5b17b;letter-spacing:2.5px}
+.slytherin-intro-crest{width:86px;height:86px;object-fit:contain;margin:18px auto 22px;filter:drop-shadow(0 8px 18px #0008)}
+.slytherin-intro-inner h1{
+  max-width:900px;margin:0 auto 22px;color:#edf0e8;
+  font:500 clamp(32px,5.5vw,62px)/1.14 Cinzel,Georgia,serif;letter-spacing:.5px
 }
+.slytherin-intro-inner h1 em{color:#afc8b1;font-style:normal}
+.slytherin-intro-lead{
+  max-width:720px;margin:0 auto 32px;color:#d7c89f;
+  font:italic clamp(19px,2.5vw,25px)/1.55 'Crimson Text',Georgia,serif
+}
+.slytherin-intro-copy{
+  max-width:760px;margin:0 auto;text-align:left;padding:clamp(22px,4vw,38px);
+  border:1px solid rgba(194,174,126,.32);
+  background:linear-gradient(135deg,rgba(238,231,211,.07),rgba(238,231,211,.025));
+  box-shadow:inset 0 0 35px rgba(194,174,126,.035)
+}
+.slytherin-intro-copy p{margin:0 0 17px;color:#d2dbd2;font-size:clamp(16px,1.7vw,19px);line-height:1.85}
+.slytherin-intro-copy p:last-child{margin-bottom:0}
+.slytherin-traits{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;
+  margin:28px auto 8px;color:#c7c4ae;font:10px Cinzel,Georgia,serif;letter-spacing:1.4px
+}
+.slytherin-traits span{display:inline-flex;gap:8px;align-items:center}
+.slytherin-traits b{color:#b9a477;font-weight:400}
+.slytherin-next-link{margin:28px auto 0;min-height:52px;padding:15px 24px}
+.rules-film-opening{
+  width:min(1080px,calc(100% - 48px));margin:0 auto;
+  min-height:0;padding:clamp(52px,7vw,84px) 0;
+}
+.rules-film-opening h2{
+  margin:12px 0 14px;color:#edf0e8;
+  font:500 clamp(30px,4.2vw,48px)/1.2 Cinzel,Georgia,serif;text-align:center
+}
+.rules-film-opening h2 em{font-style:normal;color:#b6cbb8}
+.film-introduction{max-width:650px;margin:0 auto 28px;text-align:center;color:#c7d1c8;font-size:18px;line-height:1.7}
+.cinematic-film{max-width:1000px}
+.cinematic-film .film-frame{background:#050b08;border:1px solid #b9a477;padding:12px;box-shadow:0 18px 55px #0008}
+.cinematic-film .house-film-video{display:block;width:100%;aspect-ratio:16/9;max-height: min(66vh,620px);object-fit:contain;background:#000}
+.cinematic-film .film-caption{padding:13px 4px 0}
+.journey-next-panel{
+  width:min(920px,calc(100% - 48px));margin:76px auto 64px;padding:clamp(30px,5vw,54px);
+  text-align:center;position:relative;border:1px solid rgba(190,169,113,.58);
+  background:linear-gradient(145deg,#10271c,#08150f 60%,#10271c);
+  box-shadow:0 20px 55px #0005,inset 0 0 34px rgba(194,174,126,.04)
+}
+.journey-next-panel:before,.journey-next-panel:after{content:"✦";position:absolute;top:50%;transform:translateY(-50%);color:#c9b77f}
+.journey-next-panel:before{left:18px}.journey-next-panel:after{right:18px}
+.journey-next-panel h2{margin:9px 0 12px;color:#f0ecdf;font:500 clamp(28px,4vw,42px) Cinzel,Georgia,serif}
+.journey-next-panel>p:not(.eyebrow){max-width:620px;margin:0 auto 24px;color:#d2d8cf;font-size:18px;line-height:1.75}
+.journey-open-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:54px;
+  padding:15px 26px;border:1px solid #c9b77f;background:#e8e2cf;color:#10251b;
+  font:11px Cinzel,Georgia,serif;letter-spacing:1.5px;cursor:pointer;transition:transform .2s,background .2s
+}
+.journey-open-button:hover{transform:translateY(-2px);background:#f5f0e3}
+.journey-modal[hidden]{display:none!important}
+.journey-modal:not([hidden]){display:grid}
+@media(max-width:700px){
+  .slytherin-intro-page{padding:48px 20px}
+  .slytherin-intro-copy{padding:22px 20px}
+  .slytherin-traits{gap:12px 18px}
+  .rules-film-opening{width:calc(100% - 32px)}
+  .cinematic-film .film-frame{padding:6px}
+  .cinematic-film .film-caption{gap:8px;flex-wrap:wrap}
+  .journey-next-panel{width:calc(100% - 32px);margin:48px auto}
+}
+
+
+.letter-open-cta{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  width:min(560px,100%);margin:18px auto 26px;padding:15px 22px;
+  border:1px solid rgba(195,174,122,.72);border-radius:2px;
+  color:#e8e2cf;background:linear-gradient(110deg,#10291d,#183a29 50%,#10291d);
+  box-shadow:0 8px 26px rgba(0,0,0,.25),inset 0 0 18px rgba(198,177,125,.06);
+  cursor:pointer;text-align:left;transition:transform .22s,border-color .22s,box-shadow .22s;
+  animation:letterCtaPulse 3s ease-in-out infinite;
+}
+.letter-open-cta:hover{transform:translateY(-3px);border-color:#e0ca91;box-shadow:0 12px 32px #0005,0 0 18px #c9b77f22}
+.letter-cta-icon{font-size:27px;color:#d5c18b}
+.letter-open-cta strong,.letter-open-cta small{display:block}
+.letter-open-cta strong{font:11px Cinzel,Georgia,serif;letter-spacing:1.7px}
+.letter-open-cta small{margin-top:5px;color:#c1cbbf;font:14px 'Crimson Text',Georgia,serif;letter-spacing:0}
+.letter-cta-arrow{margin-left:auto;color:#d5c18b;font-size:21px}
+.letter-interaction-hint.is-fading{opacity:0;transform:translateY(-8px);pointer-events:none}
+@keyframes letterCtaPulse{0%,100%{box-shadow:0 8px 26px #0004,0 0 0 0 #c9b77f00}50%{box-shadow:0 8px 26px #0004,0 0 0 5px #c9b77f12}}
+@media(prefers-reduced-motion:reduce){.letter-open-cta{animation:none}}

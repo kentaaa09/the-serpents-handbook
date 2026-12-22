@@ -338,79 +338,28 @@
     });
   }
 
-  let journeyModalObserver = null;
-  let journeyModalOpened = false;
   function setupJourneyModal() {
-    journeyModalObserver?.disconnect();
     const modal = document.getElementById('journeyModal');
     if (!modal) return;
     const dialog = modal.querySelector('.journey-modal-card');
-    const sentinel = document.getElementById('journeyModalSentinel');
-    journeyModalOpened = !modal.hidden;
-
-    const open = () => {
-      if (journeyModalOpened || !modal.isConnected) return;
-      journeyModalOpened = true;
-      modal.hidden = false;
-      modal.removeAttribute('hidden');
-      document.body.classList.add('journey-modal-open');
-      requestAnimationFrame(() => dialog?.focus({ preventScroll: true }));
-      window.removeEventListener('scroll', checkEnd);
-      window.removeEventListener('resize', checkEnd);
-      journeyModalObserver?.disconnect();
-    };
-
-    const checkEnd = () => {
-      if (journeyModalOpened || !modal.isConnected) return;
-      const doc = document.documentElement;
-      const remaining = Math.max(0, doc.scrollHeight - (window.scrollY + window.innerHeight));
-      const sentinelVisible = sentinel?.isConnected &&
-        sentinel.getBoundingClientRect().top <= window.innerHeight + 32;
-      if (remaining <= 150 || sentinelVisible) open();
-    };
-
-    const close = () => {
+    const closeModal = () => {
       modal.hidden = true;
-      modal.setAttribute('hidden', '');
       document.body.classList.remove('journey-modal-open');
     };
-
-    // Scroll position is the fallback source of truth; IntersectionObserver
-    // alone can miss a sentinel after SPA navigation or browser scroll restore.
-    window.addEventListener('scroll', checkEnd, { passive: true });
-    window.addEventListener('resize', checkEnd, { passive: true });
-    document.addEventListener('touchend', checkEnd, { passive: true });
-    if ('IntersectionObserver' in window && sentinel) {
-      journeyModalObserver = new IntersectionObserver(checkEnd, {
-        root: null, rootMargin: '0px 0px 32px 0px', threshold: 0
-      });
-      journeyModalObserver.observe(sentinel);
-    }
-
-    // Recheck after route insertion, font loading and media/layout dimensions.
-    [0, 100, 350, 800, 1400].forEach(delay => window.setTimeout(() => {
-      if (modal.isConnected) checkEnd();
-    }, delay));
-
-    if (!document.documentElement.dataset.journeyModalDelegated) {
-      document.documentElement.dataset.journeyModalDelegated = 'true';
-      document.addEventListener('click', event => {
-        const activeModal = document.getElementById('journeyModal');
-        if (activeModal && event.target.closest('[data-journey-close]')) {
-          activeModal.hidden = true;
-          activeModal.setAttribute('hidden', '');
-          document.body.classList.remove('journey-modal-open');
-        }
-      });
-      document.addEventListener('keydown', event => {
-        const activeModal = document.getElementById('journeyModal');
-        if (event.key === 'Escape' && activeModal && !activeModal.hidden) {
-          activeModal.hidden = true;
-          activeModal.setAttribute('hidden', '');
-          document.body.classList.remove('journey-modal-open');
-        }
-      });
-    }
+    const openModal = () => {
+      modal.hidden = false;
+      document.body.classList.add('journey-modal-open');
+      requestAnimationFrame(() => dialog?.focus({ preventScroll: true }));
+    };
+    if (modal.dataset.bound === 'true') return;
+    modal.dataset.bound = 'true';
+    document.addEventListener('click', event => {
+      if (event.target.closest('[data-journey-open]')) openModal();
+      if (event.target.closest('[data-journey-close]')) closeModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !modal.hidden) closeModal();
+    });
   }
 
   let navigationInProgress = false;
@@ -514,7 +463,7 @@
     window.setTimeout(() => navigateTo('cinematic-rules.html', true, true), 1450);
   };
   document.addEventListener('click', event => {
-    if (!event.target.closest('#welcomeLetter')) return;
+    if (!event.target.closest('#welcomeLetter, .letter-open-cta')) return;
     event.preventDefault();
     openFromWelcomeLetter();
   });
