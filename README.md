@@ -178,3 +178,16 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Up arrow now smoothly jumps to the absolute top of the current page.
 - Down arrow now smoothly jumps to the absolute bottom of the current page.
 - Labels now explicitly read “KE ATAS” and “KE BAWAH”; no intermediate-section navigation.
+
+
+## V19 — Cinematic audio ducking and lightweight visual polish
+- When the cinematic `<video>` starts playing, the handbook soundtrack pauses only if it was actively playing and was not muted.
+- When the video ends, the soundtrack resumes automatically from its previous playback position, provided the user has not muted it.
+- If the soundtrack was muted before the video started, it remains muted and is not auto-started after the film.
+- If the user mutes the soundtrack during the film, it stays muted after the film.
+- If the visitor navigates away while the film is playing, the film is paused and the soundtrack resumes when appropriate.
+- Audio/video coordination uses delegated capture listeners, so it also works when the video page is loaded through the in-app page transition.
+- Changed the cinematic video to 960×402 H.264/AAC with fast-start MP4 metadata. File size reduced from 8.15 MB to 3.31 MB (~59% smaller) while preserving the 27.2-second duration.
+- Changed video preload from metadata to none so the large video file is fetched only when the visitor presses Play.
+- Refined film frame, rules cards, and fixed controls with subtle emerald/gold styling; removed backdrop blur from fixed controls to reduce rendering work.
+- JavaScript syntax and optimized MP4 metadata were checked. Browser playback testing was blocked by the environment's local browser network restriction.

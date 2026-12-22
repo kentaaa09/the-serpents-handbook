@@ -1003,3 +1003,31 @@ body.slytherin-landing .reading-cue{display:none}
  .reading-rail-label{font-size:7px;letter-spacing:1px}
 }
 @media(prefers-reduced-motion:reduce){.reading-rail-btn{transition:none}}
+
+/* ===== V19: restrained, lighter visual finish ===== */
+:root{scroll-behavior:smooth}
+body{background-color:#07110e}
+.site-header{background:rgba(5,16,12,.97);backdrop-filter:none}
+.reading-rail{backdrop-filter:none;box-shadow:0 8px 22px #0005}
+.music-player{backdrop-filter:none;box-shadow:0 8px 24px #0005}
+.house-film{
+  width:min(100%,960px);margin:34px auto 24px;
+  padding:10px;border:1px solid rgba(190,166,111,.7);
+  background:linear-gradient(145deg,#173326,#08150f 62%,#14271d);
+  box-shadow:0 16px 36px rgba(0,0,0,.28);
+}
+.film-frame{overflow:hidden;background:#030806;border:1px solid rgba(220,205,158,.35)}
+.house-film-video{display:block;width:100%;height:auto;aspect-ratio:960/402;object-fit:contain;background:#030806}
+.film-caption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 5px 3px;color:#b9c7bc}
+.film-caption-kicker,.film-credit{font:600 9px/1.5 Cinzel,Georgia,serif;letter-spacing:1.5px}
+.film-credit strong{color:#e0d0a2}
+.rules-group{margin-bottom:42px}
+.rule-card{background:linear-gradient(135deg,#f0ecdf,#e8e3d4);border:1px solid rgba(185,164,119,.45);box-shadow:0 5px 16px rgba(0,0,0,.09)}
+.rule-card:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(0,0,0,.14)}
+button,a{ -webkit-tap-highlight-color:transparent}
+@media(max-width:700px){
+ .house-film{padding:6px;margin:22px auto}
+ .film-caption{align-items:flex-start;flex-direction:column;gap:5px}
+ .film-caption-kicker,.film-credit{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}

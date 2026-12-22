@@ -73,6 +73,21 @@
 
   // One persistent audio element is retained while the reading surface changes.
   // Resolve the MP3 from the site root so its URL never changes with page navigation.
+  let resumeMusicWhenVideoEnds = false;
+  const resumeSoundtrack = () => {
+    if (!resumeMusicWhenVideoEnds) return;
+    resumeMusicWhenVideoEnds = false;
+    if (!audio || audio.muted || localStorage.getItem('serpentsHandbookMuted') === 'true') return;
+    const resumeAttempt = audio.play();
+    if (resumeAttempt && typeof resumeAttempt.catch === 'function') {
+      resumeAttempt.then(() => player?.classList.remove('needs-resume'))
+        .catch(() => {
+          player?.classList.add('needs-resume', 'is-expanded');
+          if (state) state.textContent = 'CLICK PLAY TO RESUME';
+        });
+    }
+  };
+
   if (audio && player && playButton && muteButton && state) {
     const soundtrackURL = new URL('/assets/the-serpents-handbook.mp3', window.location.origin).href;
     const source = audio.querySelector('source');
@@ -94,6 +109,11 @@
       state.textContent = audio.error ? 'AUDIO FILE ERROR' : audio.muted ? 'MUSIC MUTED' : playing ? 'NOW PLAYING' : 'PRESS PLAY TO LISTEN';
     };
     const startMusic = () => {
+      // The film owns the sound channel while it is playing.
+      if ([...document.querySelectorAll('video')].some(video => !video.paused && !video.ended)) {
+        state.textContent = 'HOUSE FILM AUDIO PLAYING';
+        return;
+      }
       // Call play() directly in the click/gesture stack; do not await fetch or animation first.
       audio.muted = localStorage.getItem('serpentsHandbookMuted') === 'true';
       const promise = audio.play();
@@ -130,6 +150,23 @@
     audio.addEventListener('pause', paintMusic);
     audio.addEventListener('volumechange', paintMusic);
     audio.addEventListener('error', paintMusic);
+    // Duck the handbook soundtrack while the cinematic film uses its own audio.
+    document.addEventListener('play', event => {
+      if (!(event.target instanceof HTMLVideoElement)) return;
+      resumeMusicWhenVideoEnds = !audio.paused && !audio.muted && localStorage.getItem('serpentsHandbookMuted') !== 'true';
+      if (!audio.paused) audio.pause();
+      paintMusic();
+    }, true);
+    document.addEventListener('ended', event => {
+      if (!(event.target instanceof HTMLVideoElement)) return;
+      resumeSoundtrack();
+      paintMusic();
+    }, true);
+    document.addEventListener('error', event => {
+      if (!(event.target instanceof HTMLVideoElement)) return;
+      resumeSoundtrack();
+      paintMusic();
+    }, true);
     // Opening the book is a user gesture: start audio from this direct gesture.
     document.addEventListener('pointerdown', function startOnFirstGesture() {
       if (audio.paused && localStorage.getItem('serpentsHandbookMusicStarted') !== 'true') startMusic();
@@ -279,6 +316,11 @@
       if (!response.ok) throw new Error(`Page request failed: ${response.status}`);
       const html = await response.text();
       const parsed = new DOMParser().parseFromString(html, 'text/html');
+      const activeFilm = [...document.querySelectorAll('video')].find(video => !video.paused && !video.ended);
+      if (activeFilm) {
+        activeFilm.pause();
+        resumeSoundtrack();
+      }
       const incomingPlayer = parsed.querySelector('#musicPlayer');
       const incomingChildren = [...parsed.body.children].filter(node =>
         !node.matches('#musicPlayer, #pageTurn, script, #readingCue')
