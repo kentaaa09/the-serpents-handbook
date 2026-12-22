@@ -32,4 +32,20 @@ function showStage(n){stages[stage].classList.remove('active');stage=n;stages[st
 document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>showStage(stage+1)));
 document.querySelector('[data-open-book]').addEventListener('click',()=>{showStage(3);setTimeout(()=>document.getElementById('magicBook').classList.add('opening-book'),250);});
 </script>
+
+<div class="music-player" id="musicPlayer" aria-label="Pemutar musik latar">
+  <audio id="handbookMusic" preload="metadata" loop>
+    <source src="assets/the-serpents-handbook.mp3" type="audio/mpeg">
+  </audio>
+  <span class="music-mark" aria-hidden="true">♫</span>
+  <div class="music-info">
+    <span class="music-overline">AMBIENCE · HOGWARTS</span>
+    <span class="music-track">Let the Mystery Unfold</span>
+    <span class="music-state" id="musicState">MUSIC PAUSED</span>
+  </div>
+  <button class="music-control" id="musicToggle" type="button" aria-label="Putar musik" title="Putar musik">▶</button>
+  <button class="music-control music-mute" id="musicMute" type="button" aria-label="Mute musik" title="Mute musik">♫</button>
+</div>
+
+<script src="app.js"></script>
 </body></html>
