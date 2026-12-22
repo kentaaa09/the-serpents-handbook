@@ -105,3 +105,15 @@ Upload seluruh isi folder ini ke repository/project Vercel. Tidak memerlukan bui
 - Reworked creator attribution so “Sebastian Goldwyn - Kenta” is revealed word by word with a slower ink-writing animation. Animation is reinitialized after internal page navigation.
 - Kept the music player outside the page-turning content so internal navigation does not destroy its audio element.
 - JavaScript syntax, navigation destinations, and logo replacement coverage checked. Automated browser navigation test was blocked by the local browser environment.
+
+
+## V11 — Performance and Welcome usability
+- Added an in-memory page HTML cache and prefetch for the Welcome Letter during the book-cover opening animation.
+- Reduced page-turn transition wait from 1.12s to 0.52s and moved the content swap earlier in the turn.
+- Prefetches same-origin HTML pages on link hover/focus for faster follow-on navigation.
+- Loads `study-data.js` only on the seven subject lesson pages instead of every page.
+- Defers JavaScript execution until HTML parsing is complete.
+- Sets background music to `preload="none"` so the 4 MB audio asset is not fetched until playback is requested.
+- Reduced sticky-header blur and heavy welcome-paper/footer shadows.
+- Added a clear Welcome Letter progress marker and shortened the next-step call to action.
+- JavaScript syntax and page-level asset/script loading were checked. Automated browser testing was blocked by the local browser environment.

@@ -9,6 +9,28 @@
   let studyPage = 1;
   const PAGE_SIZE = 10;
 
+  const pageCache = new Map();
+  function prefetchPage(url) {
+    const target = new URL(url, location.href);
+    if (target.origin !== location.origin || pageCache.has(target.href)) return;
+    const request = fetch(target.href, { headers: { 'X-Requested-With': 'SerpentBook' } })
+      .then(response => {
+        if (!response.ok) throw new Error('Prefetch failed');
+        return response.text();
+      }).catch(() => { pageCache.delete(target.href); return null; });
+    pageCache.set(target.href, request);
+  }
+  async function getPageHTML(url) {
+    if (!pageCache.has(url)) {
+      pageCache.set(url, fetch(url, { headers: { 'X-Requested-With': 'SerpentBook' } })
+        .then(response => {
+          if (!response.ok) throw new Error('Page request failed');
+          return response.text();
+        }).catch(error => { pageCache.delete(url); throw error; }));
+    }
+    return await pageCache.get(url);
+  }
+
   function animateCredits(scope = document) {
     scope.querySelectorAll?.('.credit-signature, .creator-credit strong').forEach(node => {
       const words = node.getAttribute('aria-label') || node.textContent.trim();
@@ -200,7 +222,7 @@
       window.setTimeout(() => {
         overlay.classList.remove('is-turning');
         resolve();
-      }, 1120);
+      }, 520);
     });
   }
 
@@ -209,15 +231,13 @@
     if (target.origin !== window.location.origin) return;
     if (!force && target.pathname === window.location.pathname && target.search === window.location.search) return;
     try {
-      const response = await fetch(target.href, {headers:{'X-Requested-With':'SerpentBook'}});
-      if (!response.ok) throw new Error('Page request failed');
-      const html = await response.text();
+      const html = await getPageHTML(target.href);
       const parsed = new DOMParser().parseFromString(html, 'text/html');
       const nextMain = parsed.querySelector('main');
       const currentMain = document.querySelector('main');
       if (!nextMain || !currentMain) { window.location.href = target.href; return; }
       const pageTurn = showPageTurn();
-      await new Promise(resolve => window.setTimeout(resolve, 545));
+      await new Promise(resolve => window.setTimeout(resolve, 235));
       currentMain.innerHTML = nextMain.innerHTML;
       const nextHeader = parsed.querySelector('header');
       const currentHeader = document.querySelector('header');
@@ -244,6 +264,17 @@
     }
   }
   window.navigateSerpentTo = navigateTo;
+
+  document.addEventListener('pointerover', event => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const target = new URL(link.href, location.href);
+    if (target.origin === location.origin && /\.html$/.test(target.pathname)) prefetchPage(target.href);
+  }, { passive: true });
+  document.addEventListener('focusin', event => {
+    const link = event.target.closest('a[href]');
+    if (link) prefetchPage(link.href);
+  });
 
   document.addEventListener('click', event => {
     const menuTrigger = event.target.closest('#menuButton');
@@ -289,6 +320,7 @@
   function revealLanding(skipAnimation = false) {
     if (introOpened || !intro) return;
     introOpened = true;
+    prefetchPage('welcome.html');
     if (audio && audio.paused) {
       audio.play().catch(() => {});
     }
