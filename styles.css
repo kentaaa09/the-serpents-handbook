@@ -1413,3 +1413,33 @@ main.book-page-entering{
   #pageTurn.page-turn.is-turning .turn-leaf-back{animation:none}
   .journey-modal:not([hidden]){animation:none}
 }
+
+
+/* V27 · Magazine-style book navigation */
+.book-turn-controls{
+  position:fixed;z-index:70;left:50%;bottom:18px;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;padding:7px 10px;
+  border:1px solid rgba(197,174,119,.58);border-radius:3px;
+  background:rgba(5,18,12,.94);box-shadow:0 8px 28px rgba(0,0,0,.3);
+  color:#d7c99f;backdrop-filter:blur(8px);
+}
+.book-turn-btn{
+  display:flex;align-items:center;gap:7px;border:0;background:transparent;
+  color:#e6dfc9;padding:4px 8px;cursor:pointer;min-width:92px;
+}
+.book-turn-btn span{font:34px/24px Georgia,serif;color:#d1bc83}
+.book-turn-btn small{font:9px Cinzel,Georgia,serif;letter-spacing:1.1px}
+.book-turn-btn:disabled{opacity:.25;cursor:not-allowed}
+.book-turn-btn:not(:disabled):hover span{transform:translateX(3px);color:#fff0bd}
+.book-turn-prev:not(:disabled):hover span{transform:translateX(-3px)}
+.book-turn-count{font:9px Cinzel,Georgia,serif;letter-spacing:1.5px;color:#b9aa82;min-width:52px;text-align:center}
+main{cursor:default}
+@media(max-width:700px){
+  .book-turn-controls{bottom:10px;gap:2px;padding:5px 6px}
+  .book-turn-btn{min-width:78px;padding:3px 5px}
+  .book-turn-btn small{font-size:8px}
+  .book-turn-btn span{font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){
+  .book-turn-btn span{transition:none}
+}

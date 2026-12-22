@@ -289,3 +289,31 @@ The live Vercel deployment was inspected for page structure and routes. The web 
 - Stylesheet parser: no CSS parse errors.
 - All 17 HTML pages checked: no duplicate IDs and no missing local references found.
 - Live Vercel browser execution could not be verified from this environment; deploy and test popup timing and page turns in the actual browser.
+
+
+## V27 — Reliable End-of-Page Popup + Route Flipbook Controls
+
+### Popup reliability
+- Replaced the IntersectionObserver-only trigger with a deterministic end-of-page check based on document scroll position.
+- Retained IntersectionObserver as a secondary signal, not the only trigger.
+- Re-checks after DOM insertion, layout, font/media sizing, scroll, resize, and touch interactions.
+- Explicitly toggles the modal `hidden` attribute and removes the `hidden` state only when the dialog opens.
+- Prevents clicks inside the popup/backdrop from also triggering a book-page turn.
+
+### Flipbook navigation
+- Added a defined sequence of separate HTML leaves covering the cover, welcome, house film/rules, handbook, lessons, study archive, and library.
+- Added persistent previous/next page controls and a visible page counter.
+- Clicking the left or right half of the reading surface turns to the previous/next HTML leaf, excluding interactive controls, links, forms, video/audio, and the popup.
+- Added horizontal swipe and keyboard ArrowLeft/ArrowRight navigation.
+- Kept the existing 3D page-turn overlay and swaps the incoming document at the middle of the leaf rotation.
+- Prevents a swipe from also firing a second click-based page turn.
+
+### Validation
+- `node --check app.js`: passed.
+- `node --check study-data.js`: passed.
+- CSS parser: no parse errors.
+- All 17 HTML documents: no duplicate IDs or missing local references.
+- A local Playwright browser smoke test was attempted but the runtime blocked navigation to both local HTTP and file URLs (`ERR_BLOCKED_BY_ADMINISTRATOR`). Therefore the modal and flipbook interactions still require a real-browser check after deployment.
+
+### Scope note
+- V27 treats each existing HTML document as a separate book leaf. Long lesson documents still scroll vertically inside their own page; converting every lesson subsection and question-bank state into individual two-page magazine spreads is a larger content-layout migration and is not silently claimed as completed here.

@@ -354,54 +354,66 @@
   }
 
   let journeyModalObserver = null;
+  let journeyModalOpened = false;
   function setupJourneyModal() {
     journeyModalObserver?.disconnect();
     const modal = document.getElementById('journeyModal');
     if (!modal) return;
     const dialog = modal.querySelector('.journey-modal-card');
     const sentinel = document.getElementById('journeyModalSentinel');
+    journeyModalOpened = !modal.hidden;
+
     const open = () => {
-      if (!modal.hidden) return;
+      if (journeyModalOpened || !modal.isConnected) return;
+      journeyModalOpened = true;
       modal.hidden = false;
+      modal.removeAttribute('hidden');
       document.body.classList.add('journey-modal-open');
-      dialog?.focus({ preventScroll: true });
+      requestAnimationFrame(() => dialog?.focus({ preventScroll: true }));
+      window.removeEventListener('scroll', checkEnd);
+      window.removeEventListener('resize', checkEnd);
+      journeyModalObserver?.disconnect();
     };
+
+    const checkEnd = () => {
+      if (journeyModalOpened || !modal.isConnected) return;
+      const doc = document.documentElement;
+      const remaining = doc.scrollHeight - (window.scrollY + window.innerHeight);
+      const sentinelVisible = sentinel?.isConnected &&
+        sentinel.getBoundingClientRect().top <= window.innerHeight + 24;
+      if (remaining <= 140 || sentinelVisible) open();
+    };
+
     const close = () => {
       modal.hidden = true;
+      modal.setAttribute('hidden', '');
       document.body.classList.remove('journey-modal-open');
     };
+
+    // Use scroll position as the source of truth. IntersectionObserver alone can
+    // miss a sentinel after SPA replacement or when the page is restored mid-scroll.
+    window.addEventListener('scroll', checkEnd, { passive: true });
+    window.addEventListener('resize', checkEnd, { passive: true });
+    document.addEventListener('touchend', checkEnd, { passive: true });
     if ('IntersectionObserver' in window && sentinel) {
-      journeyModalObserver = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          open();
-          journeyModalObserver?.disconnect();
-        }
-      }, { rootMargin: '0px 0px 80px 0px' });
-      journeyModalObserver.observe(sentinel);
-      requestAnimationFrame(() => {
-        if (sentinel.isConnected && sentinel.getBoundingClientRect().top <= window.innerHeight + 80) {
-          open();
-          journeyModalObserver?.disconnect();
-        }
+      journeyModalObserver = new IntersectionObserver(checkEnd, {
+        root: null, rootMargin: '0px 0px 24px 0px', threshold: 0
       });
-    } else {
-      const checkEnd = () => {
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 180) {
-          open();
-          window.removeEventListener('scroll', checkEnd);
-        }
-      };
-      window.addEventListener('scroll', checkEnd, { passive: true });
-      window.addEventListener('resize', checkEnd, { passive: true });
-      // Run once immediately: SPA navigation may land on a short page already at its end.
-      requestAnimationFrame(checkEnd);
+      journeyModalObserver.observe(sentinel);
     }
+    // Re-check after layout, fonts, and media dimensions settle. This removes
+    // the refresh dependency when a SPA page is injected without a full load.
+    [0, 120, 450, 1000].forEach(delay => window.setTimeout(() => {
+      if (modal.isConnected) checkEnd();
+    }, delay));
+
     if (!document.documentElement.dataset.journeyModalDelegated) {
       document.documentElement.dataset.journeyModalDelegated = 'true';
       document.addEventListener('click', event => {
         const activeModal = document.getElementById('journeyModal');
         if (activeModal && event.target.closest('[data-journey-close]')) {
           activeModal.hidden = true;
+          activeModal.setAttribute('hidden', '');
           document.body.classList.remove('journey-modal-open');
         }
       });
@@ -409,6 +421,7 @@
         const activeModal = document.getElementById('journeyModal');
         if (event.key === 'Escape' && activeModal && !activeModal.hidden) {
           activeModal.hidden = true;
+          activeModal.setAttribute('hidden', '');
           document.body.classList.remove('journey-modal-open');
         }
       });
@@ -452,6 +465,7 @@
         setupJourneyModal();
         animateCredits(document);
         installReadingCue();
+        installBookControls();
         window.scrollTo({ top: 0, behavior: 'instant' });
       };
 
@@ -471,6 +485,91 @@
     }
   }
   window.navigateSerpentTo = navigateTo;
+
+  // Route-level flipbook: each content document is treated as a separate leaf.
+  // Interactive controls and links keep their normal behavior; tapping the paper
+  // surface, swiping, or using arrow keys turns to the adjacent leaf.
+  const BOOK_LEAVES = [
+    'index.html', 'welcome.html', 'cinematic-rules.html', 'ooc-rules.html',
+    'home.html', 'slytherin.html', 'subjects.html', 'herbology.html',
+    'transfiguration.html', 'creatures.html', 'defence.html', 'potions.html',
+    'history.html', 'astronomy.html', 'student-guide.html',
+    'question-bank.html', 'library.html'
+  ];
+
+  function currentBookLeafIndex() {
+    const file = location.pathname.split('/').pop() || 'index.html';
+    const index = BOOK_LEAVES.indexOf(file);
+    return index < 0 ? BOOK_LEAVES.indexOf('home.html') : index;
+  }
+
+  function turnBookLeaf(direction) {
+    const next = currentBookLeafIndex() + direction;
+    if (next < 0 || next >= BOOK_LEAVES.length) return;
+    navigateTo(BOOK_LEAVES[next], true, true);
+  }
+
+  function installBookControls() {
+    document.getElementById('bookTurnControls')?.remove();
+    if (document.body.classList.contains('slytherin-landing')) return;
+    const index = currentBookLeafIndex();
+    const controls = document.createElement('nav');
+    controls.id = 'bookTurnControls';
+    controls.className = 'book-turn-controls';
+    controls.setAttribute('aria-label', 'Balik halaman buku');
+    controls.innerHTML = `
+      <button type="button" class="book-turn-btn book-turn-prev" aria-label="Halaman sebelumnya" ${index <= 0 ? 'disabled' : ''}>
+        <span aria-hidden="true">‹</span><small>SEBELUMNYA</small>
+      </button>
+      <span class="book-turn-count">${String(index + 1).padStart(2,'0')} / ${String(BOOK_LEAVES.length).padStart(2,'0')}</span>
+      <button type="button" class="book-turn-btn book-turn-next" aria-label="Halaman berikutnya" ${index >= BOOK_LEAVES.length - 1 ? 'disabled' : ''}>
+        <span aria-hidden="true">›</span><small>BERIKUTNYA</small>
+      </button>`;
+    document.body.appendChild(controls);
+    controls.querySelector('.book-turn-prev')?.addEventListener('click', () => turnBookLeaf(-1));
+    controls.querySelector('.book-turn-next')?.addEventListener('click', () => turnBookLeaf(1));
+  }
+
+  function installBookGestures() {
+    if (document.documentElement.dataset.bookGesturesInstalled) return;
+    document.documentElement.dataset.bookGesturesInstalled = 'true';
+    let startX = 0, startY = 0, startedOnPaper = false, suppressPaperClick = false;
+    const interactive = 'a,button,input,select,textarea,video,audio,[role="button"],[contenteditable="true"],[data-journey-close],#journeyModal,#welcomeLetter,#bookIntro,.music-player,.reading-rail,.book-turn-controls';
+    document.addEventListener('pointerdown', event => {
+      const main = event.target.closest('main');
+      startedOnPaper = !!main && !event.target.closest(interactive);
+      startX = event.clientX;
+      startY = event.clientY;
+    }, { passive: true });
+    document.addEventListener('pointerup', event => {
+      if (!startedOnPaper) return;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      startedOnPaper = false;
+      if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        suppressPaperClick = true;
+        turnBookLeaf(dx < 0 ? 1 : -1);
+        window.setTimeout(() => { suppressPaperClick = false; }, 350);
+      }
+    }, { passive: true });
+    document.addEventListener('click', event => {
+      if (suppressPaperClick) { suppressPaperClick = false; return; }
+      const main = event.target.closest('main');
+      if (!main || event.target.closest(interactive) || window.getSelection()?.toString()) return;
+      if (document.body.classList.contains('slytherin-landing')) return;
+      const bounds = main.getBoundingClientRect();
+      const midpoint = bounds.left + bounds.width / 2;
+      turnBookLeaf(event.clientX >= midpoint ? 1 : -1);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      if (event.key === 'ArrowRight') { event.preventDefault(); turnBookLeaf(1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); turnBookLeaf(-1); }
+    });
+  }
+
+  installBookGestures();
 
   function getReadingSections() {
     return [...document.querySelectorAll('main > section, main .onboarding-next, main .study-integration, main .lesson-nav-bottom')]
@@ -638,5 +737,6 @@
   }
 
   setupJourneyModal();
+  installBookControls();
   renderStudy();
 })();
